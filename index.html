@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riseria – Demo e-commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#home">Riseria</a>
+      <nav>
+        <a href="#home" data-pagina="home">Home</a>
+        <a href="#shop" data-pagina="shop">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <div class="pagina" id="pagina-home">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Riso coltivato e lavorato in casa</h1>
+          <p>Dal campo alla tavola, senza passaggi in mezzo. Scopri i nostri risi e ordinali direttamente online.</p>
+          <a class="btn" href="#shop">Vai allo shop</a>
+        </div>
+      </section>
+
+      <section class="sezione">
+        <div class="wrap">
+          <h2>In evidenza</h2>
+          <div id="griglia-evidenza" class="griglia">
+            <p class="stato">Caricamento prodotti…</p>
+          </div>
+          <p class="nota">Metodo 1 – griglia fatta in casa: i primi 2 prodotti della collezione, un Buy Button per card.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SHOP ============ -->
+    <div class="pagina" id="pagina-shop">
+      <section class="intro-pagina">
+        <div class="wrap">
+          <h1>Shop</h1>
+          <p>Tutti i nostri prodotti.</p>
+        </div>
+      </section>
+      <section class="sezione">
+        <div class="wrap">
+          <h2>Tutti i prodotti</h2>
+          <div id="collezione-shop"></div>
+          <p class="nota">Metodo 2 – componente <code>collection</code>: mostra in automatico tutti i prodotti della collezione.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PRODOTTO ============ -->
+    <div class="pagina" id="pagina-prodotto">
+      <section class="intro-pagina">
+        <div class="wrap">
+          <p><a href="#shop">← Torna allo shop</a></p>
+        </div>
+      </section>
+      <section class="sezione">
+        <div class="wrap">
+          <div class="box-prodotto">
+            <div id="prodotto-singolo"></div>
+          </div>
+          <p class="nota">Pagina di dettaglio: si apre cliccando una card. Componente <code>product</code> con foto, descrizione e quantità.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Riseria · Demo e-commerce</div>
+  </footer>
+
+<script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

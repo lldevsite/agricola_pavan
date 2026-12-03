@@ -1,0 +1,353 @@
+:root {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --ink: #2a2620;
+  --muted: #6f675b;
+  --accent: #5b6b2f;
+  --accent-dark: #4a5826;
+  --line: #e3dccd;
+  --radius: 8px;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Work Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+a { color: inherit; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.logo { font-family: var(--serif); font-weight: 600; font-size: 1.4rem; text-decoration: none; }
+nav a {
+  margin-left: 24px; text-decoration: none; color: var(--muted);
+  font-size: .95rem; padding-bottom: 4px; border-bottom: 2px solid transparent;
+}
+nav a:hover { color: var(--ink); }
+nav a.attivo { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- Pagine ---------- */
+.pagina { display: none; }
+.pagina.attiva { display: block; }
+
+.hero { padding: 72px 0 48px; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15;
+  margin: 0 0 16px; max-width: 18ch;
+}
+.hero p { color: var(--muted); max-width: 52ch; margin: 0 0 28px; font-size: 1.05rem; }
+
+.btn {
+  display: inline-block; background: var(--accent); color: #fff;
+  text-decoration: none; padding: 12px 22px; border-radius: 4px; font-weight: 500;
+}
+.btn:hover { background: var(--accent-dark); }
+
+.sezione { padding: 24px 0 80px; }
+.sezione h2 {
+  font-family: var(--serif); font-weight: 600; font-size: 1.5rem;
+  margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.intro-pagina { padding: 56px 0 8px; }
+.intro-pagina h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 8px; }
+.intro-pagina p { color: var(--muted); margin: 0; max-width: 60ch; }
+
+.stato { color: var(--muted); }
+.nota {
+  margin-top: 40px; padding: 14px 18px;
+  border: 1px dashed var(--line); border-radius: 6px;
+  color: var(--muted); font-size: .85rem;
+}
+.nota code { font-size: .85em; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .85rem; }
+
+/* =========================================================
+   BUY BUTTON (iframe: false)
+   Tutto quello che segue stila i pezzi generati da Shopify.
+   Il posizionamento di carrello, finestra e pulsante carrello
+   lo gestisce Shopify; qui definiamo solo l'aspetto.
+   ========================================================= */
+
+.visuallyhidden, .shopify-buy--visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Pulsanti */
+.shopify-buy__btn {
+  display: block; width: 100%;
+  font-family: var(--sans); font-size: .95rem; font-weight: 600;
+  color: #fff; background: var(--accent);
+  border: 0; border-radius: 4px; padding: 12px 18px;
+  cursor: pointer; transition: background .15s;
+}
+.shopify-buy__btn:hover, .shopify-buy__btn:focus-visible { background: var(--accent-dark); }
+.shopify-buy__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.shopify-buy__btn-disabled, .shopify-buy__btn:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+
+/* Scheda prodotto (card) */
+.shopify-buy__product { display: flex; flex-direction: column; height: 100%; }
+.shopify-buy__product-img-wrapper {
+  aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px;
+  background: var(--bg); margin-bottom: 14px;
+}
+.shopify-buy__product-img-wrapper > img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s;
+}
+.shopify-buy__product:hover .shopify-buy__product-img-wrapper > img { transform: scale(1.03); }
+.shopify-buy__product__title {
+  font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.25;
+  margin: 0 0 4px;
+}
+.shopify-buy__product__price { margin-bottom: 16px; color: var(--muted); }
+.shopify-buy__product__actual-price { color: var(--ink); font-weight: 500; }
+.shopify-buy__product__compare-price { text-decoration: line-through; margin-left: 8px; }
+.shopify-buy__product .shopify-buy__btn-wrapper { margin-top: auto; }
+.shopify-buy__product-description { color: var(--muted); font-size: .95rem; margin-top: 20px; }
+.shopify-buy__product-description p { margin: 0 0 .8em; }
+
+/* Badge "Esaurito" */
+.shopify-buy__product-img-wrapper { position: relative; }
+.badge-esaurito {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--ink); color: var(--surface);
+}
+.shopify-buy__product.is-esaurito .shopify-buy__product__variant-img { filter: grayscale(1); opacity: .55; }
+.shopify-buy__product.is-esaurito .shopify-buy__product__actual-price { color: var(--muted); text-decoration: line-through; }
+
+/* Quantità + pulsante */
+.shopify-buy__btn-and-quantity { display: flex; gap: 10px; align-items: stretch; }
+.shopify-buy__btn-and-quantity .shopify-buy__btn-wrapper { flex: 1; margin: 0; }
+.shopify-buy__quantity-container { display: flex; align-items: stretch; }
+.shopify-buy__quantity {
+  width: 56px; text-align: center; font: inherit;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 4px; -moz-appearance: textfield;
+}
+.shopify-buy__quantity::-webkit-outer-spin-button,
+.shopify-buy__quantity::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.shopify-buy__btn--seamless {
+  width: 34px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; cursor: pointer;
+}
+.shopify-buy__btn--seamless:hover { background: var(--bg); }
+.shopify-buy__quantity-decrement { border-radius: 4px 0 0 4px; border-right: 0; }
+.shopify-buy__quantity-increment { border-radius: 0 4px 4px 0; border-left: 0; }
+.shopify-buy__quantity-with-btns .shopify-buy__quantity { border-radius: 0; }
+/* nel carrello i pulsanti +/- usano piccole icone SVG di Shopify */
+.shopify-buy__btn--seamless { display: grid; place-items: center; padding: 0; }
+.shopify-buy__btn--seamless svg { width: 10px; height: 10px; fill: currentColor; display: block; }
+
+/* Griglia collezione (Shop) */
+.shopify-buy__collection-products {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+.shopify-buy__collection-products > .shopify-buy__product,
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px;
+}
+/* Card cliccabili: portano alla pagina prodotto */
+.scheda-cliccabile {
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.scheda-cliccabile:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(42, 38, 32, .08);
+  transform: translateY(-2px);
+}
+.scheda-cliccabile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scheda-cliccabile .shopify-buy__btn { position: relative; z-index: 1; }
+
+.shopify-buy__collection-pagination-button { display: none; width: auto; margin: 32px auto 0; }
+.shopify-buy__collection-pagination-button.is-active { display: block; }
+
+/* Card "in evidenza" (Home) */
+.griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; }
+.card > div { flex: 1; }
+.card .etichetta {
+  display: inline-block; margin-bottom: 12px;
+  font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+
+/* Pagina prodotto: due colonne */
+.box-prodotto {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 24px;
+}
+@media (min-width: 760px) {
+  .box-prodotto .shopify-buy__product {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px;
+    align-content: start;
+  }
+  .box-prodotto .shopify-buy__product > .shopify-buy__product-img-wrapper { grid-row: 1 / span 6; }
+  .box-prodotto .shopify-buy__product__title { font-size: 2rem; font-weight: 400; margin-top: 8px; }
+}
+
+/* Carosello immagini (pagina prodotto e finestra) */
+.box-prodotto .shopify-buy__product-img-wrapper,
+.shopify-buy__modal .shopify-buy__product-img-wrapper { aspect-ratio: auto; background: none; overflow: visible; }
+.main-image-wrapper { position: relative; border-radius: 6px; overflow: hidden; background: var(--bg); }
+.main-image-wrapper > .shopify-buy__product__variant-img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.carousel-button {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 0; background: rgba(255,253,248,.9); cursor: pointer;
+  font-size: 0; display: grid; place-items: center;
+}
+.carousel-button--previous { left: 10px; }
+.carousel-button--next { right: 10px; }
+.carousel-button-arrow { display: none; } /* usiamo una freccia CSS al posto dell'immagine di Shopify */
+.carousel-button::before {
+  content: ""; width: 9px; height: 9px;
+  border-top: 2px solid var(--ink); border-right: 2px solid var(--ink);
+}
+.carousel-button--next::before { transform: translateX(-2px) rotate(45deg); }
+.carousel-button--previous::before { transform: translateX(2px) rotate(-135deg); }
+.carousel-button:hover { background: var(--surface); }
+/* con una sola foto: niente frecce né miniature */
+.shopify-buy__product-img-wrapper:has(.shopify-buy__carousel-item:only-child) .carousel-button,
+.shopify-buy__carousel:has(.shopify-buy__carousel-item:only-child) { display: none; }
+.shopify-buy__carousel { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.shopify-buy__carousel-item {
+  width: 56px; height: 56px; border-radius: 4px;
+  background-size: cover; background-position: center;
+  border: 2px solid transparent; opacity: .7;
+}
+.shopify-buy__carousel-item--selected { border-color: var(--accent); opacity: 1; }
+
+/* Finestra prodotto (modal) */
+html.shopify-buy-modal-is-active, body.shopify-buy-modal-is-active { overflow: hidden; }
+.shopify-buy-frame--modal.is-active { background: rgba(42,38,32,.55) !important; }
+.shopify-buy__modal-overlay {
+  height: 100%; overflow-y: auto; padding: 40px 16px;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+.shopify-buy__modal {
+  position: relative; width: 100%; max-width: 860px;
+  background: var(--surface); border-radius: var(--radius);
+  padding: 32px; margin: auto 0;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  animation: entra .2s ease-out;
+}
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+@media (min-width: 700px) {
+  .shopify-buy__modal .shopify-buy__product {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-content: start;
+  }
+  .shopify-buy__modal .shopify-buy__product > .shopify-buy__product-img-wrapper { grid-row: 1 / span 6; }
+}
+.shopify-buy__modal .shopify-buy__product__title { font-size: 1.7rem; font-weight: 400; }
+
+/* Pulsante X (finestra e carrello) */
+.shopify-buy__btn--close {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted);
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.shopify-buy__btn--close:hover { background: var(--bg); color: var(--ink); }
+.shopify-buy__btn--close:focus { outline: none; }
+.shopify-buy__btn--close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Pulsante carrello laterale */
+.shopify-buy__cart-toggle {
+  background: var(--accent); color: #fff;
+  border-radius: 6px 0 0 6px; padding: 12px 10px;
+  cursor: pointer; text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+}
+.shopify-buy__cart-toggle:hover { background: var(--accent-dark); }
+.shopify-buy__cart-toggle__count { font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+.shopify-buy__icon-cart { width: 22px; height: 22px; fill: currentColor; display: block; margin: 0 auto; }
+
+/* Carrello */
+.shopify-buy-frame--cart { box-shadow: -10px 0 40px rgba(0,0,0,.15); }
+.shopify-buy__cart {
+  height: 100%; display: flex; flex-direction: column;
+  background: var(--surface); position: relative;
+}
+.shopify-buy__cart__header { padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.shopify-buy__cart__title { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; margin: 0; }
+.shopify-buy__cart__header .shopify-buy__btn--close { top: 16px; }
+.shopify-buy__cart-scroll { flex: 1; overflow-y: auto; padding: 8px 24px; }
+.shopify-buy__cart-empty-text { color: var(--muted); text-align: center; margin-top: 40px; }
+.shopify-buy__cart-items { list-style: none; margin: 0; padding: 0; }
+.shopify-buy__cart-item {
+  display: grid; grid-template-columns: 64px 1fr auto; column-gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start;
+}
+.shopify-buy__cart-item__image {
+  grid-row: 1 / span 3; width: 64px; height: 64px; border-radius: 4px;
+  background-size: cover; background-position: center;
+}
+.shopify-buy__cart-item__title { font-weight: 500; }
+.shopify-buy__cart-item__variant-title { color: var(--muted); font-size: .85rem; }
+.shopify-buy__cart-item__variant-title:empty { display: none; }
+.shopify-buy__cart-item__price-and-discounts { grid-column: 3; grid-row: 1; text-align: right; font-weight: 500; }
+.shopify-buy__cart-item .shopify-buy__quantity-container { grid-column: 2; margin-top: 8px; height: 32px; }
+.shopify-buy__cart-item .shopify-buy__quantity { width: 44px; border-radius: 0; }
+
+/* Rimozione di una riga. Shopify aggiunge .is-hidden e toglie la riga solo
+   quando l'animazione finisce ("animationend"): senza questa animazione la
+   riga resterebbe bloccata nel carrello. Non toglierla. */
+.shopify-buy__cart-item.is-hidden {
+  animation: rimuovi-riga .25s ease forwards;
+  pointer-events: none;
+}
+@keyframes rimuovi-riga {
+  to { opacity: 0; transform: translateX(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shopify-buy__cart-item.is-hidden { animation-duration: .01s; }
+}
+
+/* Cestino */
+.btn-cestino {
+  grid-column: 3; grid-row: 2 / span 2; align-self: end; justify-self: end;
+  width: 32px; height: 32px; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 4px; background: transparent;
+  color: var(--muted); cursor: pointer;
+}
+.btn-cestino:hover { background: var(--bg); color: #a3352b; }
+.btn-cestino:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn-cestino:disabled { opacity: .4; cursor: default; }
+.btn-cestino svg { width: 18px; height: 18px; display: block; }
+.shopify-buy__cart-bottom {
+  padding: 20px 24px 24px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr auto; row-gap: 6px;
+}
+.shopify-buy__cart__subtotal__text, .shopify-buy__cart__subtotal__price { margin: 0; font-weight: 600; }
+.shopify-buy__cart__notice { grid-column: 1 / -1; margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+.shopify-buy__btn--cart-checkout { grid-column: 1 / -1; padding: 14px; }
+
+@media (max-width: 600px) {
+  nav a { margin-left: 14px; }
+  .hero { padding: 48px 0 32px; }
+  .box-prodotto { padding: 14px; }
+  .shopify-buy__modal { padding: 20px; padding-top: 48px; }
+  .shopify-buy__modal-overlay { padding: 16px; }
+}
