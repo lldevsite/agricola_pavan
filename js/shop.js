@@ -1,9 +1,9 @@
 // ================= Impostazioni =================
 var SHOPIFY = {
-  domain: 'muxjt3-0k.myshopify.com',
-  storefrontAccessToken: '25d0483dc1062693dd5751562aaddca6'
+  domain: 'agricola-pavan.myshopify.com',
+  storefrontAccessToken: '714535834dee8c4055278b7a9ccc1a51'
 };
-var COLLEZIONE_ID = '677705253192';   // collezione usata da Home e Shop
+var COLLEZIONE_ID = '1796393753613';   // collezione usata da Home e Shop
 var QUANTI_IN_EVIDENZA = 2;           // prodotti in Home
 var PRODOTTI_EVIDENZA_FISSI = [];     // oppure ID scelti a mano, es. ['10967680483656']
 var FORMATO_PREZZO = '%E2%82%AC%7B%7Bamount_with_comma_separator%7D%7D'; // €10,00
