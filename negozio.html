@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il negozio | Azienda Agricola Pavan</title>
+  <meta name="description" content="Negozio in azienda a Garbagna Novarese: riso, farine, pasta, preparati e bomboniere. Orari, mercatini e spedizioni.">
+  <meta name="theme-color" content="#3d5a24">
+  <link rel="icon" href="assets/img/logo-pavan.png">
+  <link rel="preload" href="assets/fonts/castoro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-carrello" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-posizione" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-furgone" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-piantina" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12C12 8.5 9.5 6 5 6c0 4 2.8 6 7 6z"/><path d="M12 14.5c0-3.8 2.7-6.5 7-6.5 0 4.2-2.8 6.5-7 6.5z"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-riseria" viewBox="0 0 24 24"><path d="M5 20V8.5L8.5 5 12 8.5V20"/><path d="M12 20v-8h7v8"/><path d="M3 20h18M5 12h7M5 16h7M15 15h1"/></symbol>
+  <symbol id="i-negozio" viewBox="0 0 24 24"><path d="M4.5 11v9h15v-9"/><path d="M3 10.5L5 4h14l2 6.5"/><path d="M3 10.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-tavola" viewBox="0 0 24 24"><path d="M3 12.5h18a9 8 0 0 1-18 0z"/><path d="M9 9c0-1.6 1.2-2 1.2-3.6M13.5 9c0-1.6 1.2-2 1.2-3.6"/></symbol>
+  <symbol id="i-spiga" viewBox="0 0 24 24"><path d="M12 22V9"/><path d="M12 9c-2-1-3.2-3-3.2-5.2C10.8 4 12 5.8 12 9zM12 9c2-1 3.2-3 3.2-5.2C13.2 4 12 5.8 12 9z"/><path d="M12 14.5c-2.2-.8-3.6-2.7-3.8-5 2.2.3 3.6 2 3.8 5zM12 14.5c2.2-.8 3.6-2.7 3.8-5-2.2.3-3.6 2-3.8 5z"/></symbol>
+  <symbol id="i-vento" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/></symbol>
+  <symbol id="i-silo" viewBox="0 0 24 24"><path d="M7 21V7.5C7 5.6 9.2 4 12 4s5 1.6 5 3.5V21"/><path d="M7 11h10M7 15h10M4 21h16"/></symbol>
+  <symbol id="i-pacco" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5l8.5 4 8.5-4M12 11.5v9"/></symbol>
+  <symbol id="i-pagamento" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="M10.5 18h3"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10.5 6.5L8 18.5z"/></symbol>
+</svg>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata testata--sopra">
+  <div class="contenitore testata__riga">
+    <a class="marchio" href="index.html">
+      <img class="marchio__scuro" src="assets/img/logo-pavan.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436">
+      <img class="marchio__chiaro" src="assets/img/logo-pavan-chiaro.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principale">
+        <a href="index.html">Home</a>
+        <a href="azienda.html">Azienda</a>
+        <a href="riseria.html">Riseria</a>
+        <a href="negozio.html" aria-current="page">Negozio</a>
+        <a class="menu__shop" href="shop.html">Shop</a>
+    </nav>
+    <div class="testata__azioni">
+      <button class="icona-btn" type="button" data-carrello aria-label="Apri il carrello">
+        <svg class="icona" aria-hidden="true"><use href="#i-carrello"/></svg>
+        <span class="carrello-conta" data-conta hidden>0</span>
+      </button>
+      <button class="icona-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <svg class="icona" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<p class="nascosto" id="annuncio-carrello" aria-live="polite"></p>
+
+<main id="contenuto">
+<section class="copertina">
+  <img src="assets/img/negozio-sala.jpg" alt="Sala del negozio aziendale con travi a vista, tavolo apparecchiato e scaffali" fetchpriority="high">
+  <div class="contenitore copertina__testo">
+    <h1>Il negozio</h1>
+    <p>In cascina, a Garbagna Novarese. Trovi il nostro riso e tutto quello che ne facciamo.</p>
+    <ul class="indice-pagina" aria-label="In questa pagina">
+        <li><a href="#chi-siamo">Chi siamo</a></li>
+        <li><a href="#cosa-facciamo">Cosa facciamo</a></li>
+        <li><a href="#bomboniere">Bomboniere</a></li>
+        <li><a href="#mercatini">Mercatini</a></li>
+        <li><a href="#dove">Dove ci trovi</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sezione" id="chi-siamo">
+  <div class="contenitore">
+    <div class="racconto">
+      <div class="racconto__testo">
+        <h2>Chi siamo</h2>
+        <p>Il negozio è dentro l'azienda: vendiamo quello che coltiviamo, senza intermediari. Dietro il banco c'è la famiglia.</p>
+        <p>Puoi venire di persona, ordinare per telefono o scriverci per una spedizione. Accettiamo anche Satispay.</p>
+        <a class="btn" href="#dove">Orari e indirizzo <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </div>
+      <div class="racconto__foto">
+        <figure><img src="assets/img/negozio-ingresso.jpg" alt="Angolo del negozio con credenza bianca e scaffali in mattoni" loading="lazy"></figure>
+        <figure><img src="assets/img/negozio-verticale.jpg" alt="Corridoio del negozio con scaffali di legno pieni di prodotti" loading="lazy"></figure>
+        <figure><img src="assets/img/negozio-cane.jpg" alt="Un pastore tedesco seduto in negozio, davanti agli scaffali" loading="lazy"><figcaption>In negozio</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="cosa-facciamo" style="padding-top:0">
+  <div class="contenitore">
+    <div class="sezione__testa sezione__testa--centro">
+      <h2>Cosa facciamo</h2>
+      <p>Vendiamo il nostro riso e quello che ne facciamo: farine, paste, risotti pronti e preparati. Prepariamo bomboniere su ordinazione e portiamo il banco ai mercatini. Una parte dei prodotti è anche nello shop online.</p>
+    </div>
+    <ul class="categorie">
+      <li class="categoria"><a href="shop.html"><img src="assets/img/riso-apollo.jpg" alt="" loading="lazy"><span>Riso</span><small>Sei varietà</small></a></li>
+      <li class="categoria"><a href="index.html#razza77"><img src="assets/img/razza77-scatola.jpg" alt="" loading="lazy"><span>Razza 77</span><small>Comunità Slow Food</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/risotti-pronti.jpg" alt="" loading="lazy"><span>Risotti pronti</span><small>Con le verdure</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/preparati-dolci.jpg" alt="" loading="lazy"><span>Preparati</span><small>Dolci e salati</small></a></li>
+      <li class="categoria"><a href="#bomboniere"><img src="assets/img/bomboniera-scatola.jpg" alt="" loading="lazy"><span>Bomboniere</span><small>Su ordinazione</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/confezioni-regalo.jpg" alt="" loading="lazy"><span>Regali</span><small>Confezioni pronte</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sezione sezione--fascia" id="bomboniere">
+  <div class="contenitore">
+    <div class="racconto racconto--invertito" style="background:var(--carta)">
+      <div class="racconto__testo">
+        <h2>Bomboniere di riso</h2>
+        <p>Per matrimoni e battesimi prepariamo bomboniere con il nostro riso: scatoline decorate e sacchetti da regalare agli invitati.</p>
+        <p>Chiamaci o scrivici con la data e il numero di invitati, e ti diciamo tempi e prezzi.</p>
+        <a class="btn" href="mailto:risopavan@gmail.com?subject=Bomboniere">Chiedi un preventivo <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </div>
+      <div class="racconto__foto">
+        <figure><img src="assets/img/bomboniera-azzurra.jpg" alt="Scatola di riso Carnaroli con nastro azzurro e cuore, bomboniera per battesimo" loading="lazy"></figure>
+        <figure><img src="assets/img/bomboniera-rosa.jpg" alt="Scatola di riso Carnaroli con nastro rosa e fiori" loading="lazy"></figure>
+        <figure><img src="assets/img/bomboniera-scatola.jpg" alt="Scatola regalo Pavan con foto d'epoca della risaia" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="mercatini">
+  <div class="contenitore capitolo">
+    <div class="capitolo__titolo">
+      <h2>Ai mercatini</h2>
+      <p>Da settembre a maggio portiamo il negozio in piazza.</p>
+    </div>
+    <div class="prosa">
+      <img src="assets/img/mercatino.jpg" alt="Il banco Pavan a un mercatino, sotto un gazebo bianco, con confezioni di riso e foto della risaia" loading="lazy" style="border-radius:var(--r-m);width:100%">
+      <table class="mercatini">
+        <thead><tr><th scope="col">Città</th><th scope="col">Dove</th><th scope="col">Quando</th></tr></thead>
+        <tbody>
+          <tr><td>Savona</td><td>Via Paleocapa, mercatino</td><td>Prima domenica del mese</td></tr>
+          <tr><td>Torino</td><td>Piazza Palazzo di Città, mercatino CIA</td><td>Seconda domenica del mese</td></tr>
+          <tr><td>Torino</td><td>Piazza Bodoni, mercatino CIA</td><td>Terza domenica del mese</td></tr>
+          <tr><td>Arona</td><td>Lungolago, mercatino</td><td>Quarto sabato del mese</td></tr>
+          <tr><td>Saronno</td><td>Mercatino</td><td>Ultima domenica del mese</td></tr>
+          <tr><td>Chiavari</td><td>Via Rivarola, mercato "Tipicamente Chiavari"</td><td>Ultimo fine settimana del mese</td></tr>
+        </tbody>
+      </table>
+      <p class="nota-piccola">Le date possono cambiare: prima di venire chiamaci al <a href="tel:+393483648609">348 364 8609</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="dove">
+  <div class="contenitore">
+    <div class="dove">
+      <div class="dove__info">
+        <h2>Dove ci trovi</h2>
+        <p>Il negozio è in azienda, nel paese di Garbagna Novarese.</p>
+        <ul class="recapiti">
+          <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Indirizzo</b><span>Via Giacomo Matteotti 36<br>28070 Garbagna Novarese (NO)</span></div></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><b>Orari del negozio</b>
+            <table class="orari">
+              <tr><th scope="row">Lun-ven</th><td>9-12:30 e 15-19</td></tr>
+              <tr><th scope="row">Sabato</th><td>chiama per info</td></tr>
+            </table></div></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><b>Telefono</b><a href="tel:+393483648609">348 364 8609</a></div></li>
+          <li><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></div></li>
+        </ul>
+        <div class="dove__azioni">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Indicazioni stradali <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+          <a class="btn btn--bordo" href="tel:+393483648609">Chiama</a>
+        </div>
+      </div>
+      <div class="dove__mappa">
+        <iframe src="https://www.google.com/maps?q=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO&output=embed" title="Mappa: Via Giacomo Matteotti 36, Garbagna Novarese" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="fascia-verde" aria-label="Ordini e spedizioni">
+  <div class="contenitore fascia-verde__riga">
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg>
+      <div><strong>Spediamo con corriere o Poste</strong><p>Consegna in 5-10 giorni lavorativi, costo comunicato all'ordine.</p></div>
+    </div>
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-pagamento"/></svg>
+      <div><strong>Paghi anche con Satispay</strong><p>In negozio e per gli ordini spediti.</p></div>
+    </div>
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg>
+      <div><strong>Ordina per telefono</strong><p><a href="tel:+393483648609">348 364 8609</a> o <a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></p></div>
+    </div>
+  </div>
+</section>
+<footer class="piede">
+  <div class="contenitore piede__griglia">
+    <div class="piede__marchio">
+      <img src="assets/img/logo-pavan-chiaro.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436" loading="lazy">
+      <p>Riso coltivato, essiccato e venduto dalla famiglia Pavan a Garbagna Novarese.</p>
+    </div>
+    <div>
+      <h2>Pagine</h2>
+      <ul>
+        <li><a href="azienda.html">Azienda</a></li>
+        <li><a href="riseria.html">Riseria</a></li>
+        <li><a href="negozio.html">Negozio</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="negozio.html#mercatini">Mercatini</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Negozio</h2>
+      <ul>
+        <li>Via Giacomo Matteotti 36<br>28070 Garbagna Novarese (NO)</li>
+        <li>Lun-ven 9-12:30 e 15-19<br>Sabato: chiama per info</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contatti</h2>
+      <ul>
+        <li><a href="tel:+393483648609">348 364 8609</a></li>
+        <li><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></li>
+        <li><a href="index.html#contatti">Scrivici un messaggio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenitore piede__fondo">
+    <span>&copy; 2026 Azienda Agricola Pavan</span>
+    <span>Foto: archivio Azienda Agricola Pavan</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

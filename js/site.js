@@ -1,0 +1,80 @@
+// Comportamenti comuni a tutte le pagine
+(function () {
+  var testata = document.querySelector('.testata');
+
+  // Testata: diventa piena quando si scorre la pagina
+  if (testata && testata.classList.contains('testata--sopra')) {
+    var aggiorna = function () { testata.classList.toggle('is-scrollata', window.scrollY > 40); };
+    aggiorna();
+    window.addEventListener('scroll', aggiorna, { passive: true });
+  }
+
+  // Menu su telefono
+  var menuBtn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  if (menuBtn && menu) {
+    var chiudi = function () {
+      menu.classList.remove('is-aperto');
+      document.body.classList.remove('menu-aperto');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Apri il menu');
+    };
+    menuBtn.addEventListener('click', function () {
+      var aperto = menu.classList.toggle('is-aperto');
+      document.body.classList.toggle('menu-aperto', aperto);
+      menuBtn.setAttribute('aria-expanded', String(aperto));
+      menuBtn.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu');
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) chiudi(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-aperto')) { chiudi(); menuBtn.focus(); } });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', chiudi);
+  }
+
+  // Video di apertura: si ferma se l'utente preferisce meno movimento, e ha un pulsante pausa
+  var video = document.querySelector('.apertura video');
+  var videoBtn = document.querySelector('.apertura__video-btn');
+  if (video) {
+    var ferma = function () {
+      video.pause();
+      if (videoBtn) { videoBtn.setAttribute('aria-pressed', 'true'); videoBtn.setAttribute('aria-label', 'Riproduci il video'); }
+    };
+    var avvia = function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      if (videoBtn) { videoBtn.setAttribute('aria-pressed', 'false'); videoBtn.setAttribute('aria-label', 'Metti in pausa il video'); }
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) ferma(); else avvia();
+    if (videoBtn) videoBtn.addEventListener('click', function () { video.paused ? avvia() : ferma(); });
+  }
+
+  // Modulo contatti: prepara una email già scritta (il sito non ha un server)
+  var modulo = document.querySelector('[data-modulo-email]');
+  if (modulo) {
+    var errore = function (campo, testo) {
+      var box = document.getElementById(campo.id + '-errore');
+      campo.setAttribute('aria-invalid', testo ? 'true' : 'false');
+      if (box) box.textContent = testo || '';
+    };
+    modulo.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nome = modulo.elements.nome, email = modulo.elements.email, msg = modulo.elements.messaggio;
+      var tel = modulo.elements.telefono, arg = modulo.elements.argomento;
+      var primo = null;
+      errore(nome, nome.value.trim() ? '' : 'Scrivi il tuo nome.');
+      if (!nome.value.trim()) primo = primo || nome;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      errore(email, emailOk ? '' : 'Serve un indirizzo email valido, per risponderti.');
+      if (!emailOk) primo = primo || email;
+      errore(msg, msg.value.trim() ? '' : 'Scrivi il messaggio.');
+      if (!msg.value.trim()) primo = primo || msg;
+      if (primo) { primo.focus(); return; }
+
+      var oggetto = (arg && arg.value ? arg.value : 'Informazioni') + ' - ' + nome.value.trim();
+      var corpo = msg.value.trim() + '\n\n' + nome.value.trim() + '\n' + email.value.trim() + (tel && tel.value.trim() ? '\nTel. ' + tel.value.trim() : '');
+      window.location.href = 'mailto:risopavan@gmail.com?subject=' + encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(corpo);
+    });
+    modulo.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true') errore(e.target, '');
+    });
+  }
+})();

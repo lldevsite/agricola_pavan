@@ -3,85 +3,295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riseria – Demo e-commerce</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Azienda Agricola Pavan | Riso di Garbagna Novarese, dal campo alla tavola</title>
+  <meta name="description" content="Riso coltivato, essiccato e venduto dalla famiglia Pavan a Garbagna Novarese (NO). Carnaroli, Vialone Nano, Razza 77. Negozio in azienda e shop online.">
+  <meta name="theme-color" content="#3d5a24">
+  <link rel="icon" href="assets/img/logo-pavan.png">
+  <link rel="preload" href="assets/fonts/castoro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <header>
-    <div class="wrap">
-      <a class="logo" href="#home">Riseria</a>
-      <nav>
-        <a href="#home" data-pagina="home">Home</a>
-        <a href="#shop" data-pagina="shop">Shop</a>
-      </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-carrello" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-posizione" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-furgone" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-piantina" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12C12 8.5 9.5 6 5 6c0 4 2.8 6 7 6z"/><path d="M12 14.5c0-3.8 2.7-6.5 7-6.5 0 4.2-2.8 6.5-7 6.5z"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-riseria" viewBox="0 0 24 24"><path d="M5 20V8.5L8.5 5 12 8.5V20"/><path d="M12 20v-8h7v8"/><path d="M3 20h18M5 12h7M5 16h7M15 15h1"/></symbol>
+  <symbol id="i-negozio" viewBox="0 0 24 24"><path d="M4.5 11v9h15v-9"/><path d="M3 10.5L5 4h14l2 6.5"/><path d="M3 10.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-tavola" viewBox="0 0 24 24"><path d="M3 12.5h18a9 8 0 0 1-18 0z"/><path d="M9 9c0-1.6 1.2-2 1.2-3.6M13.5 9c0-1.6 1.2-2 1.2-3.6"/></symbol>
+  <symbol id="i-spiga" viewBox="0 0 24 24"><path d="M12 22V9"/><path d="M12 9c-2-1-3.2-3-3.2-5.2C10.8 4 12 5.8 12 9zM12 9c2-1 3.2-3 3.2-5.2C13.2 4 12 5.8 12 9z"/><path d="M12 14.5c-2.2-.8-3.6-2.7-3.8-5 2.2.3 3.6 2 3.8 5zM12 14.5c2.2-.8 3.6-2.7 3.8-5-2.2.3-3.6 2-3.8 5z"/></symbol>
+  <symbol id="i-vento" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/></symbol>
+  <symbol id="i-silo" viewBox="0 0 24 24"><path d="M7 21V7.5C7 5.6 9.2 4 12 4s5 1.6 5 3.5V21"/><path d="M7 11h10M7 15h10M4 21h16"/></symbol>
+  <symbol id="i-pacco" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5l8.5 4 8.5-4M12 11.5v9"/></symbol>
+  <symbol id="i-pagamento" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="M10.5 18h3"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10.5 6.5L8 18.5z"/></symbol>
+</svg>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata testata--sopra">
+  <div class="contenitore testata__riga">
+    <a class="marchio" href="index.html">
+      <img class="marchio__scuro" src="assets/img/logo-pavan.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436">
+      <img class="marchio__chiaro" src="assets/img/logo-pavan-chiaro.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principale">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="azienda.html">Azienda</a>
+        <a href="riseria.html">Riseria</a>
+        <a href="negozio.html">Negozio</a>
+        <a class="menu__shop" href="shop.html">Shop</a>
+    </nav>
+    <div class="testata__azioni">
+      <button class="icona-btn" type="button" data-carrello aria-label="Apri il carrello">
+        <svg class="icona" aria-hidden="true"><use href="#i-carrello"/></svg>
+        <span class="carrello-conta" data-conta hidden>0</span>
+      </button>
+      <button class="icona-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <svg class="icona" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
+<p class="nascosto" id="annuncio-carrello" aria-live="polite"></p>
 
-  <main>
-    <!-- ============ HOME ============ -->
-    <div class="pagina" id="pagina-home">
-      <section class="hero">
-        <div class="wrap">
-          <h1>Riso coltivato e lavorato in casa</h1>
-          <p>Dal campo alla tavola, senza passaggi in mezzo. Scopri i nostri risi e ordinali direttamente online.</p>
-          <a class="btn" href="#shop">Vai allo shop</a>
-        </div>
-      </section>
-
-      <section class="sezione">
-        <div class="wrap">
-          <h2>In evidenza</h2>
-          <div id="griglia-evidenza" class="griglia">
-            <p class="stato">Caricamento prodotti…</p>
-          </div>
-          <p class="nota">Metodo 1 – griglia fatta in casa: i primi 2 prodotti della collezione, un Buy Button per card.</p>
-        </div>
-      </section>
+<main id="contenuto">
+<section class="apertura">
+  <div class="apertura__media">
+    <video muted loop playsinline preload="metadata" poster="assets/img/semina-poster.jpg" aria-hidden="true">
+      <!-- Video segnaposto (Wikimedia Commons). Sostituire con un video dell'azienda: assets/video/apertura.mp4 -->
+      <source src="assets/video/semina.webm" type="video/webm">
+    </video>
+  </div>
+  <div class="contenitore apertura__testo">
+    <h1>Dalla filiera alla tavola.</h1>
+    <p>Seminiamo il riso a Garbagna Novarese, lo essicchiamo nella nostra riseria e lo vendiamo nel nostro negozio. Lo fa la stessa famiglia da quattro generazioni.</p>
+    <div class="apertura__azioni">
+      <a class="btn" href="shop.html">Vai allo shop <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      <a class="btn btn--chiaro" href="negozio.html#dove">Vieni in negozio</a>
     </div>
+  </div>
+  <button class="icona-btn apertura__video-btn" type="button" aria-pressed="false" aria-label="Metti in pausa il video">
+    <svg class="icona icona-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icona icona-play" aria-hidden="true"><use href="#i-play"/></svg>
+  </button>
+</section>
 
-    <!-- ============ SHOP ============ -->
-    <div class="pagina" id="pagina-shop">
-      <section class="intro-pagina">
-        <div class="wrap">
-          <h1>Shop</h1>
-          <p>Tutti i nostri prodotti.</p>
-        </div>
-      </section>
-      <section class="sezione">
-        <div class="wrap">
-          <h2>Tutti i prodotti</h2>
-          <div id="collezione-shop"></div>
-          <p class="nota">Metodo 2 – componente <code>collection</code>: mostra in automatico tutti i prodotti della collezione.</p>
-        </div>
-      </section>
+<section class="striscia" aria-label="Informazioni utili">
+  <div class="contenitore striscia__riga">
+    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><strong>Via Matteotti 36</strong><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Garbagna Novarese (NO)</a></div></div>
+    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><strong>Lun-ven 9-12:30, 15-19</strong><span>Sabato: chiama per info</span></div></div>
+    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><strong><a class="striscia__tel" href="tel:+393483648609">348 364 8609</a></strong><span>Ordini anche per telefono</span></div></div>
+    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg><div><strong>Spedizioni</strong><span>Corriere o Poste, 5-10 giorni</span></div></div>
+  </div>
+</section>
+
+<section class="sezione" aria-labelledby="t-galleria">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <div>
+        <h2 id="t-galleria">Un anno in risaia</h2>
+        <p>Dalla risaia allagata alla mietitura, fino agli scaffali del negozio. Sono i nostri campi, a sud di Novara.</p>
+      </div>
+      <a class="link-freccia" href="azienda.html"><span>Conosci l'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
     </div>
-
-    <!-- ============ PRODOTTO ============ -->
-    <div class="pagina" id="pagina-prodotto">
-      <section class="intro-pagina">
-        <div class="wrap">
-          <p><a href="#shop">← Torna allo shop</a></p>
-        </div>
-      </section>
-      <section class="sezione">
-        <div class="wrap">
-          <div class="box-prodotto">
-            <div id="prodotto-singolo"></div>
-          </div>
-          <p class="nota">Pagina di dettaglio: si apre cliccando una card. Componente <code>product</code> con foto, descrizione e quantità.</p>
-        </div>
-      </section>
+    <div class="galleria">
+      <figure><img src="assets/img/risaia-allagata.jpg" alt="Risaia allagata in primavera, con le Alpi innevate all'orizzonte" loading="lazy"><figcaption><b>Primavera</b>Le risaie si allagano</figcaption></figure>
+      <figure><img src="assets/img/risaia-verde.jpg" alt="Piantine di riso verdi fitte, accanto a un argine di terra" loading="lazy"><figcaption><b>Estate</b>Il riso cresce</figcaption></figure>
+      <figure><img src="assets/img/spighe-mature.jpg" alt="Spighe di riso mature e dorate sotto il cielo azzurro" loading="lazy"><figcaption><b>Fine estate</b>Le spighe maturano</figcaption></figure>
+      <figure><img src="assets/img/mietitura.jpg" alt="Mietitrebbia al lavoro nel campo di riso, con un trattore e un rimorchio rosso" loading="lazy"><figcaption><b>Autunno</b>La mietitura</figcaption></figure>
+      <figure><img src="assets/img/negozio-scaffali.jpg" alt="Interno del negozio aziendale con scaffali di legno pieni di confezioni" loading="lazy"><figcaption><b>Tutto l'anno</b>In negozio</figcaption></figure>
     </div>
-  </main>
+  </div>
+</section>
 
-  <footer>
-    <div class="wrap">© 2026 Riseria · Demo e-commerce</div>
-  </footer>
+<section class="sezione sezione--fascia" aria-labelledby="t-filiera">
+  <div class="contenitore">
+    <div class="sezione__testa sezione__testa--centro">
+      <h2 id="t-filiera">Dal campo alla tavola, senza passare di mano</h2>
+      <p>Quattro passaggi, tutti nella nostra azienda di Garbagna Novarese.</p>
+    </div>
+    <ol class="filiera">
+      <li class="passo">
+        <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-piantina"/></svg></span>
+        <h3>Il campo</h3>
+        <p>In primavera seminiamo sei varietà di riso nei campi del basso novarese, più il mais per la polenta, e le seguiamo fino all'estate.</p>
+        <a class="link-freccia" href="azienda.html#cosa-facciamo"><span>L'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </li>
+      <li class="passo">
+        <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-riseria"/></svg></span>
+        <h3>La riseria</h3>
+        <p>In autunno, dopo la mietitura, il risone arriva nella nostra riseria: lo essicchiamo e lo conserviamo. Solo riso nostro.</p>
+        <a class="link-freccia" href="riseria.html"><span>La riseria</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </li>
+      <li class="passo">
+        <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-negozio"/></svg></span>
+        <h3>Il negozio</h3>
+        <p>Lo confezioniamo con il nostro marchio e lo vendiamo tutto l'anno in cascina, ai mercatini e online.</p>
+        <a class="link-freccia" href="negozio.html"><span>Il negozio</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </li>
+      <li class="passo">
+        <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-tavola"/></svg></span>
+        <h3>La tua tavola</h3>
+        <p>Te lo spediamo a casa, o passi a prenderlo. Per il risotto della domenica o per le bomboniere.</p>
+        <a class="link-freccia" href="shop.html"><span>Lo shop</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </li>
+    </ol>
+  </div>
+</section>
 
+<section class="sezione" aria-labelledby="t-categorie">
+  <div class="contenitore">
+    <div class="sezione__testa sezione__testa--centro">
+      <h2 id="t-categorie">Cosa trovi da noi</h2>
+    </div>
+    <ul class="categorie">
+      <li class="categoria"><a href="shop.html"><img src="assets/img/riso-carnaroli.jpg" alt="" loading="lazy"><span>Riso</span><small>Carnaroli, Vialone Nano, Baldo</small></a></li>
+      <li class="categoria"><a href="#razza77"><img src="assets/img/razza77-chicchi.jpg" alt="" loading="lazy"><span>Razza 77</span><small>La varietà storica</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/risotti-pronti.jpg" alt="" loading="lazy"><span>Risotti pronti</span><small>Radicchio, porri, asparagi</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/preparati-dolci.jpg" alt="" loading="lazy"><span>Preparati</span><small>Farine, pasta, dessert</small></a></li>
+      <li class="categoria"><a href="negozio.html#bomboniere"><img src="assets/img/bomboniera-azzurra.jpg" alt="" loading="lazy"><span>Bomboniere</span><small>Matrimoni e battesimi</small></a></li>
+      <li class="categoria"><a href="shop.html"><img src="assets/img/confezioni-regalo.jpg" alt="" loading="lazy"><span>Regali</span><small>Confezioni e cesti</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sezione" id="razza77" style="padding-top:0" aria-labelledby="t-razza">
+  <div class="contenitore">
+    <div class="racconto">
+      <div class="racconto__testo">
+        <h2 id="t-razza">Razza 77, un riso che stava sparendo</h2>
+        <p>È una varietà italiana seminata per la prima volta alla fine degli anni Trenta. Insieme ad altre aziende del basso novarese l'abbiamo riportata nei campi, e da questo lavoro è nata la Comunità Slow Food del riso Razza 77.</p>
+        <p>La coltiviamo, la essicchiamo e la confezioniamo qui, come tutto il nostro riso.</p>
+        <a class="link-freccia" href="https://www.razza77.it" target="_blank" rel="noopener"><span>Il progetto su razza77.it</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </div>
+      <div class="racconto__foto">
+        <figure><img src="assets/img/spighe-verdi.jpg" alt="Spighe di riso verdi in controluce" loading="lazy"><figcaption><b>In campo</b>Spighe in estate</figcaption></figure>
+        <figure><img src="assets/img/razza77-chicchi.jpg" alt="Confezione di riso Razza 77 appoggiata su un mucchio di chicchi" loading="lazy"><figcaption><b>Il chicco</b>Riso italiano</figcaption></figure>
+        <figure><img src="assets/img/razza77-scatola.jpg" alt="Scatola di Razza 77, il riso, 500 grammi" loading="lazy"><figcaption><b>La scatola</b>500 g</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione sezione--fascia" aria-labelledby="t-scaffale">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <div>
+        <h2 id="t-scaffale">Dal nostro scaffale</h2>
+        <p>Ordina online, lo prepariamo e lo spediamo noi.</p>
+      </div>
+      <a class="link-freccia" href="shop.html"><span>Tutti i prodotti</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+    </div>
+    <div class="prodotti prodotti--riga" data-prodotti="4"></div>
+  </div>
+</section>
+
+<section class="sezione" id="contatti" aria-labelledby="t-contatti">
+  <div class="contenitore contatti">
+    <div>
+      <h2 id="t-contatti">Contatti</h2>
+      <p class="contatti__intro">Per un ordine, per le bomboniere o solo per sapere quando passare: chiamaci o scrivici.</p>
+      <ul class="recapiti contatti__lista">
+        <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Azienda e negozio</b><span>Via Giacomo Matteotti 36, 28070 Garbagna Novarese (NO)</span></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><b>Telefono</b><a href="tel:+393483648609">348 364 8609</a></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><b>Orari del negozio</b>
+            <table class="orari">
+              <tr><th scope="row">Lun-ven</th><td>9-12:30 e 15-19</td></tr>
+              <tr><th scope="row">Sabato</th><td>chiama per info</td></tr>
+            </table></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-calendario"/></svg><div><b>Ai mercatini</b><span>Da settembre a maggio a Torino, Savona, Arona, Saronno e Chiavari. <a href="negozio.html#mercatini">Vedi il calendario</a></span></div></li>
+      </ul>
+      <div class="dove__azioni">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Indicazioni stradali <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+        <a class="btn btn--bordo" href="tel:+393483648609">Chiama</a>
+      </div>
+    </div>
+    <form class="modulo" data-modulo-email novalidate>
+      <h3>Scrivici</h3>
+      <p>Per domande, ordini e preventivi.</p>
+      <div class="due-campi">
+        <div class="campo"><label for="c-nome">Nome</label><input id="c-nome" name="nome" autocomplete="name" aria-describedby="c-nome-errore"><span class="campo__errore" id="c-nome-errore"></span></div>
+        <div class="campo"><label for="c-tel">Telefono <span style="font-weight:400">(se vuoi)</span></label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="campo"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" aria-describedby="c-email-errore"><span class="campo__errore" id="c-email-errore"></span></div>
+      <div class="campo"><label for="c-arg">Argomento</label>
+        <select id="c-arg" name="argomento">
+          <option>Ordine</option>
+          <option>Bomboniere</option>
+          <option>Spedizione</option>
+          <option selected>Informazioni</option>
+        </select>
+      </div>
+      <div class="campo"><label for="c-msg">Messaggio</label><textarea id="c-msg" name="messaggio" aria-describedby="c-msg-errore"></textarea><span class="campo__errore" id="c-msg-errore"></span></div>
+      <button class="btn" type="submit">Prepara l'email <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></button>
+      <p class="modulo__nota">Si apre il tuo programma di posta con il messaggio già scritto, indirizzato a risopavan@gmail.com.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<section class="fascia-verde" aria-label="Ordini e spedizioni">
+  <div class="contenitore fascia-verde__riga">
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg>
+      <div><strong>Spediamo con corriere o Poste</strong><p>Consegna in 5-10 giorni lavorativi, costo comunicato all'ordine.</p></div>
+    </div>
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-pagamento"/></svg>
+      <div><strong>Paghi anche con Satispay</strong><p>In negozio e per gli ordini spediti.</p></div>
+    </div>
+    <div class="fascia-verde__voce">
+      <svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg>
+      <div><strong>Ordina per telefono</strong><p><a href="tel:+393483648609">348 364 8609</a> o <a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></p></div>
+    </div>
+  </div>
+</section>
+<footer class="piede">
+  <div class="contenitore piede__griglia">
+    <div class="piede__marchio">
+      <img src="assets/img/logo-pavan-chiaro.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436" loading="lazy">
+      <p>Riso coltivato, essiccato e venduto dalla famiglia Pavan a Garbagna Novarese.</p>
+    </div>
+    <div>
+      <h2>Pagine</h2>
+      <ul>
+        <li><a href="azienda.html">Azienda</a></li>
+        <li><a href="riseria.html">Riseria</a></li>
+        <li><a href="negozio.html">Negozio</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="negozio.html#mercatini">Mercatini</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Negozio</h2>
+      <ul>
+        <li>Via Giacomo Matteotti 36<br>28070 Garbagna Novarese (NO)</li>
+        <li>Lun-ven 9-12:30 e 15-19<br>Sabato: chiama per info</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contatti</h2>
+      <ul>
+        <li><a href="tel:+393483648609">348 364 8609</a></li>
+        <li><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></li>
+        <li><a href="index.html#contatti">Scrivici un messaggio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenitore piede__fondo">
+    <span>&copy; 2026 Azienda Agricola Pavan</span>
+    <span>Foto: archivio Azienda Agricola Pavan. Video di apertura (provvisorio): <a href="https://commons.wikimedia.org/wiki/File:Sowing_rice_in_Italy.webm">Nicola Quirico</a>, CC BY-SA 4.0</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
 <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
 <script src="js/shop.js"></script>
 </body>
