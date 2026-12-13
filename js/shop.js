@@ -163,44 +163,87 @@ var METAFIELD_SCHEDA = [
   });
 
   // ---------- Card prodotto ----------
+  // Card: foto su fondo chiaro, nome, formati,
+  // prezzo del formato scelto, quantità e pulsante "Aggiungi" squadrato.
   function schedaHTML(p, i) {
-    var v = p.variants && p.variants[0];
-    var prezzo = importo(v && v.price);
-    var confronto = importo(v && v.compareAtPrice);
-    var esaurito = !disponibile(p) && !disponibile(v);
-    var piuFormati = p.variants && p.variants.length > 1;
+    var varianti = p.variants || [];
+    var opzioni = (p.options || []).filter(function (o) { return !(o.name === 'Title' && o.values.length === 1); });
+    var v = varianti.filter(disponibile)[0] || varianti[0];
+    var esaurito = !varianti.some(disponibile);
     var url = 'prodotto.html?id=' + idNumerico(p.id);
     var foto = p.images && p.images[0];
-    var sotto = p.productType || (v && v.title && v.title !== 'Default Title' ? v.title : '');
-    if (piuFormati) sotto = (sotto ? sotto + ', ' : '') + p.variants.length + ' formati';
+    // formati scelti dalla card solo con un'unica opzione (es. peso); altrimenti si sceglie nella scheda
+    var formati = opzioni.length === 1 && varianti.length > 1 && varianti.length <= 4;
+    var complesso = opzioni.length > 1 || (varianti.length > 4);
 
     var etichetta = esaurito
       ? '<span class="etichetta etichetta--esaurito">Esaurito</span>'
       : (p.productType ? '<span class="etichetta">' + esc(p.productType) + '</span>' : '');
 
-    var bottone;
+    var scelta = formati ? '<div class="scheda__formati" role="group" aria-label="Formato di ' + esc(p.title) + '">' +
+      varianti.map(function (x, k) {
+        return '<button type="button" data-variante="' + k + '" aria-pressed="' + (x === v) + '"' + (disponibile(x) ? '' : ' disabled') + '>' + esc(x.title) + '</button>';
+      }).join('') + '</div>' : '';
+
+    var compra;
     if (esaurito) {
-      bottone = '<button class="aggiungi" type="button" disabled aria-label="' + esc(p.title) + ': esaurito">' + ICONE.piu + '</button>';
-    } else if (piuFormati) {
-      bottone = '<a class="aggiungi" href="' + url + '" aria-label="Scegli il formato di ' + esc(p.title) + '">' + ICONE.freccia + '</a>';
+      compra = '<button class="btn scheda__btn" type="button" disabled>Esaurito</button>';
+    } else if (complesso) {
+      compra = '<a class="btn scheda__btn" href="' + url + '">Scegli</a>';
     } else {
-      bottone = '<button class="aggiungi" type="button" data-aggiungi="' + i + '" aria-label="Aggiungi ' + esc(p.title) + ' al carrello">' + ICONE.piu + ICONE.ok + '</button>';
+      compra = '<div class="mini-q" role="group" aria-label="Quantità di ' + esc(p.title) + '">' +
+          '<button type="button" data-q="-1" aria-label="Una in meno" disabled><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
+          '<output data-q-val aria-live="polite">1</output>' +
+          '<button type="button" data-q="1" aria-label="Una in più"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>' +
+        '</div>' +
+        '<button class="btn scheda__btn" type="button" data-aggiungi="' + i + '" aria-label="Aggiungi ' + esc(p.title) + ' al carrello">' +
+          '<svg class="icona" aria-hidden="true"><use href="#i-carrello"/></svg><span>Aggiungi</span></button>';
     }
 
-    return '<article class="scheda' + (esaurito ? ' is-esaurito' : '') + '" data-tipo="' + esc(p.productType || '') + '">' +
+    return '<article class="scheda' + (esaurito ? ' is-esaurito' : '') + '" data-tipo="' + esc(p.productType || '') + '" data-indice="' + i + '">' +
       '<div class="scheda__foto' + (foto ? '' : ' scheda__foto--vuota') + '">' + etichetta +
         (foto ? '<img src="' + esc(fotoPiccola(foto.src)) + '" alt="" loading="lazy" decoding="async">' : ICONE.foto) +
       '</div>' +
       '<div class="scheda__corpo">' +
         '<h3 class="scheda__titolo"><a href="' + url + '">' + esc(p.title) + '</a></h3>' +
-        (sotto ? '<p class="scheda__sotto">' + esc(sotto) + '</p>' : '') +
+        scelta +
         '<div class="scheda__piede">' +
-          '<p class="prezzo">' + (piuFormati ? '<small>da </small>' : '') + formatta(prezzo) +
-            (confronto && confronto.valore > prezzo.valore ? '<s>' + formatta(confronto) + '</s>' : '') + '</p>' +
-          bottone +
+          '<p class="prezzo" data-prezzo>' + prezzoHTML(v, complesso) + '</p>' +
+          '<div class="scheda__compra">' + compra + '</div>' +
         '</div>' +
       '</div>' +
     '</article>';
+  }
+  function prezzoHTML(v, da) {
+    var prezzo = importo(v && v.price), confronto = importo(v && v.compareAtPrice);
+    return (da ? '<small>da </small>' : '') + formatta(prezzo) +
+      (confronto && prezzo && confronto.valore > prezzo.valore ? '<s>' + formatta(confronto) + '</s>' : '');
+  }
+
+  function attivaScheda(scheda, p) {
+    var varianti = p.variants || [];
+    var v = varianti.filter(disponibile)[0] || varianti[0];
+    var q = 1;
+    var val = scheda.querySelector('[data-q-val]');
+    var meno = scheda.querySelector('[data-q="-1"]');
+    var piu = scheda.querySelector('[data-q="1"]');
+    scheda.querySelectorAll('[data-variante]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        v = varianti[+b.dataset.variante];
+        scheda.querySelectorAll('[data-variante]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        scheda.querySelector('[data-prezzo]').innerHTML = prezzoHTML(v, false);
+      });
+    });
+    scheda.querySelectorAll('[data-q]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        q = Math.min(99, Math.max(1, q + +b.dataset.q));
+        val.textContent = q;
+        meno.disabled = q <= 1;
+        piu.disabled = q >= 99;
+      });
+    });
+    var btn = scheda.querySelector('[data-aggiungi]');
+    if (btn) btn.addEventListener('click', function () { aggiungi(btn, p, v, q); });
   }
 
   function scheletri(n) {
@@ -247,12 +290,7 @@ var METAFIELD_SCHEDA = [
       griglia.removeAttribute('aria-busy');
       griglia.innerHTML = lista.map(schedaHTML).join('');
 
-      griglia.querySelectorAll('[data-aggiungi]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var p = lista[+btn.dataset.aggiungi];
-          aggiungi(btn, p);
-        });
-      });
+      griglia.querySelectorAll('.scheda[data-indice]').forEach(function (sc) { attivaScheda(sc, lista[+sc.dataset.indice]); });
 
       if (griglia.dataset.filtri !== undefined) montaFiltri(griglia, lista);
     }).catch(function (err) {
@@ -261,16 +299,19 @@ var METAFIELD_SCHEDA = [
     });
   }
 
-  function aggiungi(btn, p) {
+  function aggiungi(btn, p, v, q) {
     if (btn.classList.contains('is-attesa')) return;
+    var testo = btn.querySelector('span');
     btn.classList.add('is-attesa');
     carrelloPronto.then(function (cart) {
-      return cart.addVariantToCart(p.variants[0], 1, false);
+      return cart.addVariantToCart(v || p.variants[0], q || 1, false);
     }).then(function () {
       btn.classList.remove('is-attesa');
       btn.classList.add('is-aggiunto');
-      annuncia(p.title + ' aggiunto al carrello.');
-      setTimeout(function () { btn.classList.remove('is-aggiunto'); }, 1800);
+      if (testo) testo.textContent = 'Aggiunto';
+      var nome = p.title + (v && v.title !== 'Default Title' ? ', ' + v.title : '');
+      annuncia((q > 1 ? q + ' × ' : '') + nome + ' nel carrello.');
+      setTimeout(function () { btn.classList.remove('is-aggiunto'); if (testo) testo.textContent = 'Aggiungi'; }, 1800);
     }).catch(function (err) {
       console.error(err);
       btn.classList.remove('is-attesa');
@@ -377,6 +418,11 @@ var METAFIELD_SCHEDA = [
     });
     return out;
   }
+  // una voce = una cella della griglia; i valori lunghi prendono tutta la riga
+  function cellaVoce(voce, valore, classe) {
+    var cl = (classe ? [classe] : []).concat(valore.length > 38 ? ['pd-voci__lunga'] : []).join(' ');
+    return '<div' + (cl ? ' class="' + cl + '"' : '') + '><dt>' + esc(voce) + '</dt><dd>' + esc(valore) + '</dd></div>';
+  }
   function htmlSezione(sez) {
     var corpo = '', voci = [];
     function versaVoci() {
@@ -390,8 +436,8 @@ var METAFIELD_SCHEDA = [
       var valore = m[2];
       var dicui = /\(\s*(di cui[^:]*):\s*([^)]*)\)/i.exec(valore);
       if (dicui) valore = valore.replace(dicui[0], '').trim();
-      voci.push('<div><dt>' + esc(m[1]) + '</dt><dd>' + esc(valore) + '</dd></div>');
-      if (dicui) voci.push('<div class="pd-voci__dicui"><dt>' + esc(dicui[1]) + '</dt><dd>' + esc(dicui[2].trim()) + '</dd></div>');
+      voci.push(cellaVoce(m[1], valore, ''));
+      if (dicui) voci.push(cellaVoce(dicui[1], dicui[2].trim(), 'pd-voci__dicui'));
     });
     versaVoci();
     return corpo;
@@ -441,7 +487,7 @@ var METAFIELD_SCHEDA = [
       var righe = [];
       campi.forEach(function (m, i) {
         var valori = valoriMetafield(m);
-        if (valori.length) righe.push('<div><dt>' + esc(METAFIELD_SCHEDA[i].nome) + '</dt><dd>' + valori.map(esc).join(', ') + '</dd></div>');
+        if (valori.length) righe.push(cellaVoce(METAFIELD_SCHEDA[i].nome, valori.join(', '), ''));
       });
       if (!righe.length) return;
       box.querySelector('dl').innerHTML = righe.join('');
@@ -537,16 +583,25 @@ var METAFIELD_SCHEDA = [
       '</ul>' +
     '</div>';
 
-    // ---- descrizione: introduzione e sezioni, in colonne bilanciate ----
+    // ---- descrizione: una riga per sezione, titolo a sinistra e contenuto a destra.
+    // Ogni sezione si apre e si chiude dal titolo; la prima parte aperta. ----
+    var nBlocchi = 0;
+    var blocco = function (titolo, corpo, classe, aperto, extra) {
+      var k = ++nBlocchi;
+      return '<div class="pd-blocco' + (aperto ? ' is-aperto' : '') + '"' + (extra || '') + '>' +
+        '<h2 class="pd-blocco__titolo"><button type="button" id="pd-t' + k + '" aria-expanded="' + !!aperto + '" aria-controls="pd-c' + k + '">' +
+          '<span>' + esc(titolo) + '</span>' +
+          '<span class="pd-blocco__segno" aria-hidden="true"><svg class="icona" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span>' +
+        '</button></h2>' +
+        '<div class="pd-blocco__corpo" id="pd-c' + k + '" role="region" aria-labelledby="pd-t' + k + '"' + (aperto ? '' : ' inert') + '>' +
+          '<div class="pd-blocco__dentro' + (classe ? ' ' + classe : '') + '">' + corpo + '</div></div></div>';
+    };
     var blocchi = [];
-    if (descr.intro.length) blocchi.push('<div class="pd-blocco pd-testo"><h2 class="pd-blocco__titolo">Descrizione</h2>' +
-      descr.intro.map(function (r) { return '<p>' + r.html + '</p>'; }).join('') + '</div>');
-    descr.sezioni.forEach(function (sz) {
-      blocchi.push('<div class="pd-blocco"><h2 class="pd-blocco__titolo">' + esc(sz.titolo) + '</h2>' + htmlSezione(sz) + '</div>');
-    });
+    if (descr.intro.length) blocchi.push(blocco('Descrizione', descr.intro.map(function (r) { return '<p>' + r.html + '</p>'; }).join(''), 'pd-testo', true));
+    descr.sezioni.forEach(function (sz) { blocchi.push(blocco(sz.titolo, htmlSezione(sz), '', !blocchi.length)); });
     var dettagli = '<section class="pd-dettagli" aria-label="Dettagli del prodotto"' + (blocchi.length ? '' : ' hidden') + ' data-dettagli>' +
       blocchi.join('') +
-      '<div class="pd-blocco" hidden data-scheda><h2 class="pd-blocco__titolo">Altre informazioni</h2><dl class="pd-voci"></dl></div>' +
+      blocco('Altre informazioni', '<dl class="pd-voci"></dl>', '', false, ' hidden data-scheda') +
     '</section>';
 
     nodo.innerHTML = '<div class="pd' + (tutteEsaurite ? ' is-esaurito' : '') + '">' + galleria + info + '</div>' + dettagli;
@@ -636,6 +691,17 @@ var METAFIELD_SCHEDA = [
 
     impostaQ(1);
     caricaScheda(nodo, p.id);
+
+    // apri / chiudi le sezioni della descrizione
+    nodo.querySelectorAll('.pd-blocco__titolo button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var riga = b.closest('.pd-blocco');
+        var aperto = riga.classList.toggle('is-aperto');
+        b.setAttribute('aria-expanded', String(aperto));
+        var corpo = document.getElementById(b.getAttribute('aria-controls'));
+        if (aperto) corpo.removeAttribute('inert'); else corpo.setAttribute('inert', '');
+      });
+    });
   }
 
   var dettaglio = document.getElementById('prodotto-singolo');

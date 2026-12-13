@@ -2,16 +2,19 @@
 name: Azienda Agricola Pavan
 description: Riso coltivato, essiccato e venduto da una sola famiglia a Garbagna Novarese, dal campo alla tavola.
 colors:
-  fondo: "#f4f5ef"
-  fondo-2: "#e7ebdc"
-  carta: "#fbfcf8"
-  inchiostro: "#1d2618"
-  inchiostro-2: "#4a5443"
-  linea: "#d6dbc9"
-  verde: "#3d5a24"
-  verde-scuro: "#2e4519"
-  verde-notte: "#21321a"
-  foglia: "#8db85a"
+  fondo: "#f9fbf4"
+  fondo-2: "#d9efc0"
+  carta: "#ffffff"
+  inchiostro: "#17280f"
+  inchiostro-2: "#43543a"
+  linea: "#d3e2c0"
+  verde: "#2f6d1e"
+  verde-scuro: "#245717"
+  verde-notte: "#183a10"
+  foglia: "#7cc142"
+  azione: "#36840f"
+  azione-scuro: "#2b6c0b"
+  su-azione: "#ffffff"
   paglia-chiaro: "#f1e7c6"
   paglia-testo: "#6b4f10"
   errore: "#9b2f22"
@@ -78,14 +81,14 @@ spacing:
   testata: "76px"
 components:
   button-primary:
-    backgroundColor: "{colors.verde}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.azione}"
+    textColor: "{colors.su-azione}"
     typography: "{typography.label}"
     rounded: "{rounded.s}"
     padding: "0 22px"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.verde-scuro}"
+    backgroundColor: "{colors.azione-scuro}"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.verde}"
@@ -104,12 +107,12 @@ components:
     padding: "0 22px"
     height: "48px"
   add-button:
-    backgroundColor: "{colors.verde}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.azione}"
+    textColor: "{colors.su-azione}"
     rounded: "{rounded.round}"
     size: "40px"
   add-button-hover:
-    backgroundColor: "{colors.verde-scuro}"
+    backgroundColor: "{colors.azione-scuro}"
   add-button-disabled:
     backgroundColor: "{colors.linea}"
     textColor: "{colors.inchiostro-2}"
@@ -209,7 +212,7 @@ A cool, green-tinted neutral field with one deep green for action and a straw ac
 - **Errore** (`errore`): field error border and message, cart remove hover. Nothing else.
 
 ### Named Rules
-**The One Green Rule.** Anything clickable that commits (buy, add, go, call) is `verde`; anything that is not an action does not use `verde` as a fill. Icons and arrow links may carry it as stroke or text.
+**The Bright Green Rule.** (Dec 2026: replaces the One Green Rule, then a short-lived yellow CTA; the user wanted more vitality.) Anything clickable that commits or leads to buying (primary buttons, the card "Aggiungi" button, the Shop nav pill when hovered or current, the cart count, Shopify checkout) is `azione` (#36840f, white label, about 4.7:1), hovering to `azione-scuro`. It is never decorative and never a surface. `verde` (#2f6d1e) stays the site's voice: icons, arrow links, step markers, selected chips and formats, outline secondary buttons, the green band.
 
 **The Rice, Not Cream Rule.** The page ground stays cool (`fondo`, `fondo-2`, `carta`). Warm straw appears only as `paglia-chiaro` on a single highlighted cell; it never becomes a section or page background.
 
@@ -290,20 +293,19 @@ Text link in `verde`, 600, 0.9375rem, underlined by a 1px border on the text onl
 - **Anchor chips (photo covers):** pills in 14% white with a 35% white border over the scrim; hover to 26% white.
 
 ### Product card
-The shop's unit. `carta` ground, 1px `linea` border, 10px radius, overflow hidden.
-- **Photo:** 4:3, cover; zooms to 1.04 on card hover. Empty state shows a thin photo icon on `fondo-2`.
-- **Tag:** top-left on the photo, `carta` pill-ish (4px) with uppercase 700 0.6875rem text; product type, or "Esaurito" inverted to `inchiostro` ground.
-- **Body:** Castoro name (1.1875rem), small secondary line, then a footer row with tabular price left and a 40px round `verde` add button right (plus icon, swaps to a check when added; disabled in `linea`). The whole card is a link via the title's stretched pseudo-element; the add button sits above it.
-- **Hover:** border darkens slightly, card lift shadow, -3px.
-- **Loading:** skeleton cards with a shimmering `fondo-2` gradient.
-- **Sold out:** photo grayscale at 60% opacity.
+The shop's unit, modeled on a packshot card.
+- **Frame:** white `carta`, 1px `linea`, 18px radius, 8px inner padding; the photo sits inset in a 10px-radius square panel (`fondo-foto`, #f2f2ef) with the packshot contained (multiply blend), zooming to 1.04 on hover. Tag top-left on the photo; "Esaurito" inverted.
+- **Body:** Castoro name (1.25rem), no description, then format chips (one option, up to 4 values: 30px, 4px radius, selected ringed in `verde`), price 1.25rem 700 for the chosen format.
+- **Buy row:** a bordered quantity stepper (−, count, +) and a squared primary button "Aggiungi" with cart icon, the same family as the product page's "Aggiungi al carrello". Under 270px of card width the price takes its own line and the button stretches; under 200px the button shows the icon only (it keeps its aria-label). Products with several options or more than 4 variants get a "Scegli" button to the product page instead.
+- **Hover:** border darkens slightly, card lift shadow, -3px. The whole card links via the title's stretched pseudo-element; chips and buy row sit above it.
+- **Loading / sold out:** skeleton shimmer; sold-out photo grayscale at 60% and a disabled "Esaurito" button.
 
 ### Product page
 Built by us from Shopify data (`client.product.fetch`), not the Buy Button product component.
 - **Layout:** two columns (1.15fr gallery / 1fr info), stacked under 900px. No panel around it: it sits on `fondo`.
-- **Gallery:** 5:4 photo on `fondo-2`, 10px radius; images under 700px wide are shown whole (contain, multiply) instead of being enlarged. Thumbnails 4:3, 4px radius, selected one ringed in `verde`.
+- **Gallery:** 5:4 photo on `fondo-foto` (#f2f2ef, neutral: product photos never sit on green), 10px radius; images under 700px wide are shown whole (contain, multiply) instead of being enlarged. Thumbnails 4:3, 4px radius, selected one ringed in `verde`.
 - **Info:** Castoro name, then the description's first line, whole, as a Castoro lede; price 2rem 700 with per-kg or pack size beside it, format chips (radio inputs; selected = `verde` 2px ring and `verde` text, never a green fill, because choosing is not committing), quantity stepper, subtotal, full-width primary button that adds and opens the cart, two facts with line icons above a hairline.
-- **Description:** the Shopify description is read line by line, whatever its markup (paragraphs, line breaks, lists). Line 1 is the subtitle. Lines before the first section become "Descrizione". A section starts at a short line with no "Voce: valore" shape and no final period, followed by a "Voce: valore" line; its lines become hairline-ruled rows (label in `inchiostro-2`, value in `inchiostro`), with "(di cui …: …)" split into an indented sub-row. Blocks flow in two balanced CSS columns under a hairline (one column under 900px). Category metafields from `METAFIELD_SCHEDA` (`js/shop.js`) add an "Altre informazioni" block when they can be read.
+- **Description:** the Shopify description is read line by line, whatever its markup. Line 1 is the subtitle. Lines before the first section become "Descrizione". A section starts at a short line with no "Voce: valore" shape and no final period, followed by a "Voce: valore" line. No panel, no background: one row per section, Castoro title in a 1fr left column and content in a 3fr right column (stacked under 900px), rows separated by 1px `linea` hairlines (one above the first, one under each). Every row is collapsible: the title is a button (aria-expanded) with a 36px white circle chevron at the far right that flips when open; the first section starts open, the rest closed; a closed row is clickable across its whole width, an open one only on title and chevron (so text stays selectable); the content opens with a grid-rows 0fr→1fr transition and is `inert` while closed. "Voce: valore" lines become a grid of cells (min 150px, 118px on phones): small uppercase `inchiostro-2` label above, 600-weight value below; values over 38 characters span the whole row at regular weight; "(di cui …: …)" becomes its own cell in lighter text. The "Altri prodotti" section after it keeps the page ground and drops its top padding (`sezione--dopo`).
 
 ### Inputs / Fields
 - **Style:** white ground, 1px light green-grey border, 4px radius, 12px 14px padding, body font at 1rem. Labels above in 600 0.875rem.
@@ -326,8 +328,8 @@ Four steps in a row, each with a 64px circle marker (2px `verde` ring, `verde` l
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `verde` (#3d5a24) for every primary action and nothing decorative; hover to `verde-scuro`.
-- **Do** keep the ground cool: `fondo` (#f4f5ef) for pages, `fondo-2` (#e7ebdc) for alternating bands, `carta` (#fbfcf8) for raised surfaces.
+- **Do** use `azione` (#36840f, white label) for every primary action and nothing else; `verde` (#2f6d1e) for icons, links, selection and the band.
+- **Do** keep the ground cool: `fondo` (#f9fbf4) for pages, `fondo-2` (#d9efc0) for alternating bands, `carta` (#ffffff) for raised surfaces.
 - **Do** set every Castoro heading at weight 400; carry emphasis with size, color or position.
 - **Do** draw icons as inline SVG line art (24px viewBox, 1.25-1.5 stroke, round caps and joins, `currentColor`).
 - **Do** use circles for categories, step markers and add-to-cart; 4/10/18px radii for everything else.
