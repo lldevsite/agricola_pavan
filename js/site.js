@@ -117,4 +117,85 @@
       if (fig && galleria.contains(fig)) attiva(fig);
     });
   });
+
+  // Indice laterale fisso (TOC): evidenzia la sezione in lettura nella colonna destra,
+  // centra la voce attiva su mobile e aggiorna la barra di avanzamento lettura
+  document.querySelectorAll('[data-toc]').forEach(function (toc) {
+    var lista = toc.querySelector('.toc__lista');
+    var contenitore = toc.closest('.pagina-toc');
+    var corpo = contenitore && contenitore.querySelector('.pagina-toc__corpo');
+    var link = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var coppie = link.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { a: a, sez: document.getElementById(id) };
+    }).filter(function (c) { return c.sez; });
+    if (!coppie.length) return;
+
+    var attuale = -1;
+    var imposta = function (idx) {
+      if (idx === attuale) return;
+      attuale = idx;
+      coppie.forEach(function (c, i) {
+        var on = i === idx;
+        c.a.classList.toggle('is-attiva', on);
+        if (on) c.a.setAttribute('aria-current', 'location');
+        else c.a.removeAttribute('aria-current');
+      });
+      if (lista && lista.scrollWidth > lista.clientWidth) {
+        var target = coppie[idx].a.parentElement;
+        lista.scrollTo({
+          left: Math.max(0, target.offsetLeft - (lista.clientWidth - target.offsetWidth) / 2),
+          behavior: riduci ? 'auto' : 'smooth'
+        });
+      }
+    };
+
+    var aggiorna = function () {
+      var testataH = testata ? testata.offsetHeight : 76;
+      var tocH = window.innerWidth <= 900 ? toc.offsetHeight : 0;
+      if (corpo) {
+        var r = corpo.getBoundingClientRect();
+        var tot = Math.max(1, r.height - window.innerHeight + testataH + tocH);
+        var p = Math.min(1, Math.max(0, (testataH + tocH - r.top) / tot));
+        toc.style.setProperty('--progresso', p.toFixed(4));
+      }
+      var fine = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      if (fine) { imposta(coppie.length - 1); return; }
+      var soglia = Math.max(testataH + tocH + 36, window.innerHeight * 0.28);
+      var idx = 0;
+      for (var i = 0; i < coppie.length; i++) {
+        if (coppie[i].sez.getBoundingClientRect().top <= soglia) idx = i;
+      }
+      imposta(idx);
+    };
+
+    var inCoda = false;
+    var suScroll = function () {
+      if (inCoda) return;
+      inCoda = true;
+      requestAnimationFrame(function () { inCoda = false; aggiorna(); });
+    };
+
+    window.addEventListener('scroll', suScroll, { passive: true });
+    window.addEventListener('resize', suScroll, { passive: true });
+    window.addEventListener('hashchange', aggiorna);
+    aggiorna();
+  });
+
+  // Tappe della famiglia: compaiono progressivamente allo scroll
+  document.querySelectorAll('[data-rivela]').forEach(function (lista) {
+    if (riduci || !('IntersectionObserver' in window)) return;
+    var voci = lista.querySelectorAll(':scope > li');
+    if (!voci.length) return;
+    lista.classList.add('is-armed');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-on');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    voci.forEach(function (v) { io.observe(v); });
+  });
 })();
