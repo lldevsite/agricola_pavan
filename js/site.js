@@ -78,4 +78,18 @@
     });
   }
 
+
+  // Filiera: le tappe si accendono una dopo l'altra la prima volta che la
+  // sezione entra in vista (lo stile è in css/style.css, "Filiera")
+  var riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-filiera]').forEach(function (filiera) {
+    if (riduci || !('IntersectionObserver' in window)) return;
+    filiera.classList.add('is-armed');
+    var io = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (v.isIntersecting) { filiera.classList.add('is-on'); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(filiera);
+  });
 })();
