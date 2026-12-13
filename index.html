@@ -86,7 +86,7 @@
   <div class="contenitore">
     <div class="sezione__testa scaffale__testa">
       <div>
-        <p class="scaffale__occhietto">Vendita diretta · Garbagna Novarese</p>
+        <span class="occhietto"><svg class="icona" aria-hidden="true"><use href="#i-carrello"/></svg>Vendita diretta</span>
         <h2 id="t-scaffale">Dal nostro scaffale</h2>
         <p>Riso coltivato, essiccato e confezionato nella nostra azienda. Scegli il formato, aggiungi al carrello e te lo spediamo direttamente da casa nostra.</p>
       </div>
@@ -106,6 +106,7 @@
       <li class="passo" style="--i:0">
         <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-piantina"/></svg></span>
         <div class="passo__scheda">
+          <span class="passo__tappa">01 · Primavera</span>
           <h3>Il campo</h3>
           <p>In primavera seminiamo sei varietà di riso nei campi del basso novarese, più il mais per la polenta, e le seguiamo fino all'estate.</p>
           <a class="link-freccia" href="azienda.html#cosa-facciamo"><span>L'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
@@ -114,6 +115,7 @@
       <li class="passo" style="--i:1">
         <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-riseria"/></svg></span>
         <div class="passo__scheda">
+          <span class="passo__tappa">02 · Autunno</span>
           <h3>La riseria</h3>
           <p>In autunno, dopo la mietitura, il risone arriva nella nostra riseria: lo essicchiamo e lo conserviamo. Solo riso nostro.</p>
           <a class="link-freccia" href="riseria.html"><span>La riseria</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
@@ -122,6 +124,7 @@
       <li class="passo" style="--i:2">
         <span class="passo__segno"><svg class="icona" aria-hidden="true"><use href="#i-negozio"/></svg></span>
         <div class="passo__scheda">
+          <span class="passo__tappa">03 · Tutto l'anno</span>
           <h3>Il negozio</h3>
           <p>Lo confezioniamo con il nostro marchio e lo vendiamo tutto l'anno in cascina, ai mercatini e online.</p>
           <a class="link-freccia" href="negozio.html"><span>Il negozio</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
@@ -130,6 +133,7 @@
       <li class="passo" style="--i:3">
         <span class="passo__segno"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 8 0 0 1-18 0z"/><path class="fumo" pathLength="10" d="M8.6 10.6c-.8-1.2.8-2.1 0-3.4s.8-2.3 0-3.7"/><path class="fumo" pathLength="10" d="M12 10.6c-.8-1.2.8-2.1 0-3.4s.8-2.3 0-3.7"/><path class="fumo" pathLength="10" d="M15.4 10.6c-.8-1.2.8-2.1 0-3.4s.8-2.3 0-3.7"/></svg></span>
         <div class="passo__scheda">
+          <span class="passo__tappa">04 · A casa tua</span>
           <h3>La tua tavola</h3>
           <p>Te lo spediamo a casa, o passi a prenderlo. Per il risotto della domenica o per le bomboniere.</p>
           <a class="link-freccia" href="shop.html"><span>Lo shop</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
@@ -142,7 +146,12 @@
 <section class="sezione" aria-labelledby="t-categorie">
   <div class="contenitore">
     <div class="sezione__testa">
-      <h2 id="t-categorie">Cosa trovi da noi</h2>
+      <div>
+        <span class="occhietto"><svg class="icona" aria-hidden="true"><use href="#i-negozio"/></svg>In cascina e online</span>
+        <h2 id="t-categorie">Cosa trovi da noi</h2>
+        <p>Dalle sei varietà di riso ai risotti pronti, fino alle bomboniere e alle confezioni regalo.</p>
+      </div>
+      <a class="link-freccia" href="shop.html"><span>Esplora lo shop</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
     </div>
     <ul class="mosaico">
       <li><a href="shop.html"><img src="assets/img/riso-carnaroli.jpg" alt="" loading="lazy"><span class="mosaico__testo"><b>Riso</b><small>Carnaroli, Vialone Nano, Baldo</small></span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
@@ -155,30 +164,11 @@
   </div>
 </section>
 
-<section class="sezione sezione--dopo" aria-labelledby="t-galleria">
-  <div class="contenitore">
-    <div class="sezione__testa">
-      <div>
-        <h2 id="t-galleria">Un anno in risaia</h2>
-        <p>Dalla risaia allagata alla mietitura, fino agli scaffali del negozio. Sono i nostri campi, a sud di Novara.</p>
-      </div>
-      <a class="link-freccia" href="azienda.html"><span>Conosci l'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
-    </div>
-    <div class="galleria" data-galleria>
-      <figure class="is-attiva" tabindex="0"><img src="assets/img/risaia-allagata.jpg" alt="Risaia allagata in primavera, con le Alpi innevate all'orizzonte" loading="lazy"><figcaption><b>Primavera</b><span>Le risaie si allagano</span></figcaption></figure>
-      <figure tabindex="0"><img src="assets/img/risaia-verde.jpg" alt="Piantine di riso verdi fitte, accanto a un argine di terra" loading="lazy"><figcaption><b>Estate</b><span>Il riso cresce</span></figcaption></figure>
-      <figure tabindex="0"><img src="assets/img/spighe-mature.jpg" alt="Spighe di riso mature e dorate sotto il cielo azzurro" loading="lazy"><figcaption><b>Fine estate</b><span>Le spighe maturano</span></figcaption></figure>
-      <figure tabindex="0"><img src="assets/img/mietitura.jpg" alt="Mietitrebbia al lavoro nel campo di riso, con un trattore e un rimorchio rosso" loading="lazy"><figcaption><b>Autunno</b><span>La mietitura</span></figcaption></figure>
-      <figure tabindex="0"><img src="assets/img/negozio-scaffali.jpg" alt="Interno del negozio aziendale con scaffali di legno pieni di confezioni" loading="lazy"><figcaption><b>Tutto l'anno</b><span>In negozio</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="sezione sezione--razza" id="razza77" aria-labelledby="t-razza">
   <div class="contenitore">
     <div class="razza">
       <div class="razza__testo">
-        <span class="razza__badge"><svg class="icona" aria-hidden="true"><use href="#i-spiga"/></svg>Comunità Slow Food</span>
+        <span class="occhietto occhietto--paglia"><svg class="icona" aria-hidden="true"><use href="#i-spiga"/></svg>Comunità Slow Food</span>
         <h2 id="t-razza">Razza 77, un riso che stava sparendo</h2>
         <p>È una varietà italiana seminata per la prima volta alla fine degli anni Trenta. Insieme ad altre aziende del basso novarese l'abbiamo riportata nei campi, e da questo lavoro è nata la Comunità Slow Food del riso Razza 77.</p>
         <p>La coltiviamo, la essicchiamo e la confezioniamo qui, come tutto il nostro riso.</p>
@@ -201,7 +191,27 @@
   </div>
 </section>
 
-<section class="sezione" id="contatti" aria-labelledby="t-contatti">
+<section class="sezione" aria-labelledby="t-galleria">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <div>
+        <span class="occhietto"><svg class="icona" aria-hidden="true"><use href="#i-calendario"/></svg>Quattro stagioni</span>
+        <h2 id="t-galleria">Un anno in risaia</h2>
+        <p>Dalla risaia allagata alla mietitura, fino agli scaffali del negozio. Sono i nostri campi, a sud di Novara.</p>
+      </div>
+      <a class="link-freccia" href="azienda.html"><span>Conosci l'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+    </div>
+    <div class="galleria" data-galleria>
+      <figure class="is-attiva" tabindex="0"><img src="assets/img/risaia-allagata.jpg" alt="Risaia allagata in primavera, con le Alpi innevate all'orizzonte" loading="lazy"><figcaption><b>Primavera</b><span>Le risaie si allagano</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/risaia-verde.jpg" alt="Piantine di riso verdi fitte, accanto a un argine di terra" loading="lazy"><figcaption><b>Estate</b><span>Il riso cresce</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/spighe-mature.jpg" alt="Spighe di riso mature e dorate sotto il cielo azzurro" loading="lazy"><figcaption><b>Fine estate</b><span>Le spighe maturano</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/mietitura.jpg" alt="Mietitrebbia al lavoro nel campo di riso, con un trattore e un rimorchio rosso" loading="lazy"><figcaption><b>Autunno</b><span>La mietitura</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/negozio-scaffali.jpg" alt="Interno del negozio aziendale con scaffali di legno pieni di confezioni" loading="lazy"><figcaption><b>Tutto l'anno</b><span>In negozio</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sezione sezione--dopo" id="contatti" aria-labelledby="t-contatti">
   <div class="contenitore contatti">
     <div>
       <h2 id="t-contatti">Contatti</h2>
