@@ -130,7 +130,18 @@ var METAFIELD_SCHEDA = [
   var opzioniComuni = {
     cart: {
       iframe: false,
-      events: { afterRender: function (cart) { aggiungiCestini(cart); aggiornaConta(cart); } },
+      popup: false,
+      events: {
+        afterInit: function (cart) {
+          if (cart && cart.checkout) {
+            cart.checkout.open = function (url) {
+              var dest = url || (cart.model && cart.model.webUrl);
+              if (dest) window.location.assign(dest);
+            };
+          }
+        },
+        afterRender: function (cart) { aggiungiCestini(cart); aggiornaConta(cart); }
+      },
       text: {
         title: 'Carrello',
         total: 'Subtotale',
