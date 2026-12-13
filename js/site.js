@@ -92,4 +92,29 @@
     }, { threshold: 0.35 });
     io.observe(filiera);
   });
+
+  // Galleria "Un anno in risaia": la prima foto parte allargata, con hover/focus/tap
+  // si allarga quella scelta senza scatti passando sugli spazi tra le foto
+  document.querySelectorAll('[data-galleria]').forEach(function (galleria) {
+    var voci = galleria.querySelectorAll('figure');
+    if (!voci.length) return;
+    galleria.classList.add('is-pronta');
+    var attiva = function (el) {
+      voci.forEach(function (v) { v.classList.toggle('is-attiva', v === el); });
+    };
+    galleria.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'touch') return;
+      var fig = e.target.closest('figure');
+      if (fig && galleria.contains(fig)) attiva(fig);
+    });
+    galleria.addEventListener('mouseleave', function () { attiva(voci[0]); });
+    galleria.addEventListener('click', function (e) {
+      var fig = e.target.closest('figure');
+      if (fig && galleria.contains(fig)) attiva(fig);
+    });
+    galleria.addEventListener('focusin', function (e) {
+      var fig = e.target.closest('figure');
+      if (fig && galleria.contains(fig)) attiva(fig);
+    });
+  });
 })();

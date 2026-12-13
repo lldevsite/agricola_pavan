@@ -82,31 +82,17 @@
   </button>
 </section>
 
-<section class="striscia" aria-label="Informazioni utili">
-  <div class="contenitore striscia__riga">
-    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><strong>Via Matteotti 36</strong><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Garbagna Novarese (NO)</a></div></div>
-    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><strong>Lun-ven 9-12:30, 15-19</strong><span>Sabato: chiama per info</span></div></div>
-    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><strong><a class="striscia__tel" href="tel:+393483648609">348 364 8609</a></strong><span>Ordini anche per telefono</span></div></div>
-    <div class="striscia__voce"><svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg><div><strong>Spedizioni</strong><span>Corriere o Poste, 5-10 giorni</span></div></div>
-  </div>
-</section>
-
-<section class="sezione" aria-labelledby="t-galleria">
+<section class="sezione sezione--scaffale" aria-labelledby="t-scaffale">
   <div class="contenitore">
-    <div class="sezione__testa">
+    <div class="sezione__testa scaffale__testa">
       <div>
-        <h2 id="t-galleria">Un anno in risaia</h2>
-        <p>Dalla risaia allagata alla mietitura, fino agli scaffali del negozio. Sono i nostri campi, a sud di Novara.</p>
+        <p class="scaffale__occhietto">Vendita diretta · Garbagna Novarese</p>
+        <h2 id="t-scaffale">Dal nostro scaffale</h2>
+        <p>Riso coltivato, essiccato e confezionato nella nostra azienda. Scegli il formato, aggiungi al carrello e te lo spediamo direttamente da casa nostra.</p>
       </div>
-      <a class="link-freccia" href="azienda.html"><span>Conosci l'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      <a class="btn btn--bordo" href="shop.html">Vedi tutto lo shop <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
     </div>
-    <div class="galleria">
-      <figure><img src="assets/img/risaia-allagata.jpg" alt="Risaia allagata in primavera, con le Alpi innevate all'orizzonte" loading="lazy"><figcaption><b>Primavera</b>Le risaie si allagano</figcaption></figure>
-      <figure><img src="assets/img/risaia-verde.jpg" alt="Piantine di riso verdi fitte, accanto a un argine di terra" loading="lazy"><figcaption><b>Estate</b>Il riso cresce</figcaption></figure>
-      <figure><img src="assets/img/spighe-mature.jpg" alt="Spighe di riso mature e dorate sotto il cielo azzurro" loading="lazy"><figcaption><b>Fine estate</b>Le spighe maturano</figcaption></figure>
-      <figure><img src="assets/img/mietitura.jpg" alt="Mietitrebbia al lavoro nel campo di riso, con un trattore e un rimorchio rosso" loading="lazy"><figcaption><b>Autunno</b>La mietitura</figcaption></figure>
-      <figure><img src="assets/img/negozio-scaffali.jpg" alt="Interno del negozio aziendale con scaffali di legno pieni di confezioni" loading="lazy"><figcaption><b>Tutto l'anno</b>In negozio</figcaption></figure>
-    </div>
+    <div class="prodotti prodotti--riga" data-prodotti="4"></div>
   </div>
 </section>
 
@@ -169,34 +155,49 @@
   </div>
 </section>
 
-<section class="sezione" id="razza77" style="padding-top:0" aria-labelledby="t-razza">
+<section class="sezione sezione--dopo" aria-labelledby="t-galleria">
   <div class="contenitore">
-    <div class="racconto">
-      <div class="racconto__testo">
-        <h2 id="t-razza">Razza 77, un riso che stava sparendo</h2>
-        <p>È una varietà italiana seminata per la prima volta alla fine degli anni Trenta. Insieme ad altre aziende del basso novarese l'abbiamo riportata nei campi, e da questo lavoro è nata la Comunità Slow Food del riso Razza 77.</p>
-        <p>La coltiviamo, la essicchiamo e la confezioniamo qui, come tutto il nostro riso.</p>
-        <a class="link-freccia" href="https://www.razza77.it" target="_blank" rel="noopener"><span>Il progetto su razza77.it</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+    <div class="sezione__testa">
+      <div>
+        <h2 id="t-galleria">Un anno in risaia</h2>
+        <p>Dalla risaia allagata alla mietitura, fino agli scaffali del negozio. Sono i nostri campi, a sud di Novara.</p>
       </div>
-      <div class="racconto__foto">
-        <figure><img src="assets/img/spighe-verdi.jpg" alt="Spighe di riso verdi in controluce" loading="lazy"><figcaption><b>In campo</b>Spighe in estate</figcaption></figure>
-        <figure><img src="assets/img/razza77-chicchi.jpg" alt="Confezione di riso Razza 77 appoggiata su un mucchio di chicchi" loading="lazy"><figcaption><b>Il chicco</b>Riso italiano</figcaption></figure>
-        <figure><img src="assets/img/razza77-scatola.jpg" alt="Scatola di Razza 77, il riso, 500 grammi" loading="lazy"><figcaption><b>La scatola</b>500 g</figcaption></figure>
-      </div>
+      <a class="link-freccia" href="azienda.html"><span>Conosci l'azienda</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+    </div>
+    <div class="galleria" data-galleria>
+      <figure class="is-attiva" tabindex="0"><img src="assets/img/risaia-allagata.jpg" alt="Risaia allagata in primavera, con le Alpi innevate all'orizzonte" loading="lazy"><figcaption><b>Primavera</b><span>Le risaie si allagano</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/risaia-verde.jpg" alt="Piantine di riso verdi fitte, accanto a un argine di terra" loading="lazy"><figcaption><b>Estate</b><span>Il riso cresce</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/spighe-mature.jpg" alt="Spighe di riso mature e dorate sotto il cielo azzurro" loading="lazy"><figcaption><b>Fine estate</b><span>Le spighe maturano</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/mietitura.jpg" alt="Mietitrebbia al lavoro nel campo di riso, con un trattore e un rimorchio rosso" loading="lazy"><figcaption><b>Autunno</b><span>La mietitura</span></figcaption></figure>
+      <figure tabindex="0"><img src="assets/img/negozio-scaffali.jpg" alt="Interno del negozio aziendale con scaffali di legno pieni di confezioni" loading="lazy"><figcaption><b>Tutto l'anno</b><span>In negozio</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sezione sezione--fascia" aria-labelledby="t-scaffale">
+<section class="sezione sezione--razza" id="razza77" aria-labelledby="t-razza">
   <div class="contenitore">
-    <div class="sezione__testa">
-      <div>
-        <h2 id="t-scaffale">Dal nostro scaffale</h2>
-        <p>Ordina online, lo prepariamo e lo spediamo noi.</p>
+    <div class="razza">
+      <div class="razza__testo">
+        <span class="razza__badge"><svg class="icona" aria-hidden="true"><use href="#i-spiga"/></svg>Comunità Slow Food</span>
+        <h2 id="t-razza">Razza 77, un riso che stava sparendo</h2>
+        <p>È una varietà italiana seminata per la prima volta alla fine degli anni Trenta. Insieme ad altre aziende del basso novarese l'abbiamo riportata nei campi, e da questo lavoro è nata la Comunità Slow Food del riso Razza 77.</p>
+        <p>La coltiviamo, la essicchiamo e la confezioniamo qui, come tutto il nostro riso.</p>
+        <dl class="razza__fatti">
+          <div><dt>Origine</dt><dd>Fine anni '30</dd></div>
+          <div><dt>Territorio</dt><dd>Basso novarese</dd></div>
+          <div><dt>Filiera</dt><dd>100% nostra</dd></div>
+        </dl>
+        <div class="razza__azioni">
+          <a class="btn" href="shop.html">Scopri nello shop <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+          <a class="link-freccia" href="https://www.razza77.it" target="_blank" rel="noopener"><span>Il progetto su razza77.it</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+        </div>
       </div>
-      <a class="link-freccia" href="shop.html"><span>Tutti i prodotti</span><svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      <div class="razza__foto">
+        <figure><img src="assets/img/razza77-chicchi.jpg" alt="Confezione di riso Razza 77 appoggiata su un mucchio di chicchi" loading="lazy"><figcaption><b>Il chicco</b>Riso italiano</figcaption></figure>
+        <figure><img src="assets/img/spighe-verdi.jpg" alt="Spighe di riso verdi in controluce" loading="lazy"><figcaption><b>In campo</b>Spighe in estate</figcaption></figure>
+        <figure><img src="assets/img/razza77-scatola.jpg" alt="Scatola di Razza 77, il riso, 500 grammi" loading="lazy"><figcaption><b>La scatola</b>500 g</figcaption></figure>
+      </div>
     </div>
-    <div class="prodotti prodotti--riga" data-prodotti="4"></div>
   </div>
 </section>
 

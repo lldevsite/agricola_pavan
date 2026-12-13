@@ -206,9 +206,11 @@ var METAFIELD_SCHEDA = [
       '</div>' +
       '<div class="scheda__corpo">' +
         '<h3 class="scheda__titolo"><a href="' + url + '">' + esc(p.title) + '</a></h3>' +
-        scelta +
-        '<div class="scheda__piede">' +
+        '<div class="scheda__riga">' +
+          scelta +
           '<p class="prezzo" data-prezzo>' + prezzoHTML(v, complesso) + '</p>' +
+        '</div>' +
+        '<div class="scheda__piede">' +
           '<div class="scheda__compra">' + compra + '</div>' +
         '</div>' +
       '</div>' +
