@@ -13,6 +13,13 @@ var SHOPIFY = {
 var COLLEZIONE_ID = '704387055959';  // collezione mostrata in Home e nello Shop
 var FORMATO_PREZZO = '%E2%82%AC%7B%7Bamount_with_comma_separator%7D%7D'; // €10,00
 var TITOLO_SITO = 'Azienda Agricola Pavan';
+// Metafield di categoria mostrati accanto alla descrizione, nell'ordine indicato.
+// key = identificatore del metafield su Shopify (namespace "shopify"), nome = etichetta in pagina.
+var METAFIELD_SCHEDA = [
+  { key: 'dietary-preferences', nome: 'Preferenze alimentari' },
+  { key: 'allergen-information', nome: 'Allergeni' },
+  { key: 'storage-requirements', nome: 'Conservazione' }
+];
 // =================================================
 
 (function () {
@@ -22,6 +29,8 @@ var TITOLO_SITO = 'Azienda Agricola Pavan';
   if (!window.ShopifyBuy || !ShopifyBuy.UI) {
     document.querySelectorAll('[data-prodotti]').forEach(function (g) { mostraAvviso(g, 'errore'); });
     document.querySelectorAll('[data-carrello]').forEach(function (b) { b.disabled = true; b.title = 'Carrello non disponibile'; });
+    var pd = document.getElementById('prodotto-singolo');
+    if (pd) { pd.removeAttribute('aria-busy'); mostraAvviso(pd, 'errore'); }
     return;
   }
 
@@ -299,19 +308,334 @@ var TITOLO_SITO = 'Azienda Agricola Pavan';
   document.querySelectorAll('[data-prodotti]').forEach(montaGriglia);
 
   // ---------- Pagina prodotto ----------
-  function mostraDisponibilita(component) {
-    var scheda = component.view && component.view.wrapper;
-    if (!scheda || !component.model) return;
-    var esaurito = !component.model.availableForSale;
-    scheda.classList.toggle('is-esaurito', esaurito);
-    if (!esaurito) return;
-    var box = scheda.querySelector('.main-image-wrapper') || scheda.querySelector('.shopify-buy__product-img-wrapper');
-    if (box && !box.querySelector('.badge-esaurito')) {
-      var badge = document.createElement('span');
-      badge.className = 'badge-esaurito';
-      badge.textContent = 'Esaurito';
-      box.appendChild(badge);
+  // Scheda disegnata da noi con i dati di Shopify (client.product.fetch):
+  // galleria, formati, quantità, subtotale e, sotto, la descrizione divisa in sezioni.
+
+  // Tiene solo testo e pochi tag innocui della descrizione scritta su Shopify
+  var TAG_AMMESSI = { P: 'p', UL: 'ul', OL: 'ol', LI: 'li', B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', BR: 'br',
+    H1: 'h3', H2: 'h3', H3: 'h3', H4: 'h4', H5: 'h4', H6: 'h4',
+    TABLE: 'table', THEAD: 'thead', TBODY: 'tbody', TR: 'tr', TH: 'th', TD: 'td' };
+  function pulisci(nodo, dest) {
+    nodo.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) { dest.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1) return;
+      var tag = TAG_AMMESSI[n.tagName];
+      if (!tag) { pulisci(n, dest); return; }
+      // <li><p>…</p></li> di Shopify: il <p> dentro la voce non serve
+      if (tag === 'p' && dest.tagName === 'LI') { pulisci(n, dest); return; }
+      var el = document.createElement(tag);
+      dest.appendChild(el);
+      pulisci(n, el);
+    });
+    return dest;
+  }
+  // ---- La descrizione, riga per riga ----
+  // Regola concordata: la prima riga è il sottotitolo; poi un'introduzione;
+  // poi sezioni, ognuna con una riga-titolo seguita da righe "Voce: valore".
+  // Conta solo il testo delle righe, non la formattazione usata su Shopify.
+  var BLOCCHI = { P: 1, LI: 1, H3: 1, H4: 1, UL: 1, OL: 1, TR: 1, TABLE: 1, THEAD: 1, TBODY: 1, DIV: 1 };
+  function righeDi(radice) {
+    var righe = [], cur = document.createElement('span');
+    function chiudi() {
+      if (cur.textContent.replace(/\s+/g, '')) righe.push({ html: cur.innerHTML.trim(), testo: cur.textContent.replace(/\s+/g, ' ').trim() });
+      cur = document.createElement('span');
     }
+    (function giro(nodo, dentro) {
+      nodo.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) { dentro.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        if (n.tagName === 'BR') { chiudi(); dentro = cur; return; }
+        if (BLOCCHI[n.tagName]) { chiudi(); giro(n, cur); chiudi(); dentro = cur; return; }
+        if (n.tagName === 'TD' || n.tagName === 'TH') { dentro.appendChild(document.createTextNode(' ')); giro(n, dentro); return; }
+        var el = n.cloneNode(false);
+        dentro.appendChild(el);
+        giro(n, el);
+      });
+    })(radice, cur);
+    chiudi();
+    return righe;
+  }
+  var VOCE = /^([^:]{1,48}?)\s*:\s*(\S.*)$/;
+  function eTitolo(riga, dopo) {
+    var t = riga.testo.replace(/\s*:\s*$/, '');
+    return t.length <= 80 && !VOCE.test(t) && !/[.!?]$/.test(t) && !!dopo && VOCE.test(dopo.testo);
+  }
+  function leggiDescrizione(html) {
+    var radice = pulisci(new DOMParser().parseFromString(html || '', 'text/html').body, document.createElement('div'));
+    var righe = righeDi(radice);
+    var out = { sottotitolo: righe.length ? righe.shift().testo : '', intro: [], sezioni: [] };
+    var sez = null;
+    righe.forEach(function (r, i) {
+      if (eTitolo(r, righe[i + 1])) {
+        sez = { titolo: r.testo.replace(/\s*:\s*$/, ''), righe: [] };
+        out.sezioni.push(sez);
+      } else if (sez) {
+        sez.righe.push(r);
+      } else {
+        out.intro.push(r);
+      }
+    });
+    return out;
+  }
+  function htmlSezione(sez) {
+    var corpo = '', voci = [];
+    function versaVoci() {
+      if (!voci.length) return;
+      corpo += '<dl class="pd-voci">' + voci.join('') + '</dl>';
+      voci = [];
+    }
+    sez.righe.forEach(function (r) {
+      var m = VOCE.exec(r.testo);
+      if (!m) { versaVoci(); corpo += '<p>' + r.html + '</p>'; return; }
+      var valore = m[2];
+      var dicui = /\(\s*(di cui[^:]*):\s*([^)]*)\)/i.exec(valore);
+      if (dicui) valore = valore.replace(dicui[0], '').trim();
+      voci.push('<div><dt>' + esc(m[1]) + '</dt><dd>' + esc(valore) + '</dd></div>');
+      if (dicui) voci.push('<div class="pd-voci__dicui"><dt>' + esc(dicui[1]) + '</dt><dd>' + esc(dicui[2].trim()) + '</dd></div>');
+    });
+    versaVoci();
+    return corpo;
+  }
+
+  function nomeOpzione(s) {
+    s = String(s || '');
+    if (/^(peso|formato|size|taglia|title)$/i.test(s)) return 'Formato';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  // "500g" → 0.5 (kg); serve per il prezzo al chilo
+  function chili(v) {
+    var m = /(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i.exec(v && v.title || '');
+    if (!m) return null;
+    var n = parseFloat(m[1].replace(',', '.'));
+    return m[2].toLowerCase() === 'kg' ? n : n / 1000;
+  }
+  function fotoGrande(src, w) {
+    if (!src) return '';
+    return src + (src.indexOf('?') === -1 ? '?' : '&') + 'width=' + (w || 1200);
+  }
+
+  var ICONE_PD = {
+    piantina: '<svg class="icona" aria-hidden="true"><use href="#i-piantina"/></svg>',
+    furgone: '<svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg>',
+    carrello: '<svg class="icona" aria-hidden="true"><use href="#i-carrello"/></svg>'
+  };
+
+  // Metafield di categoria (Storefront API diretta: il Buy Button non li legge).
+  // I valori sono metaobject: servono il permesso unauthenticated_read_metaobjects
+  // sul token. Senza, Shopify restituisce references vuoti e il riquadro resta nascosto.
+  function caricaScheda(nodo, idProdotto) {
+    var box = nodo.querySelector('[data-scheda]');
+    if (!box || !METAFIELD_SCHEDA.length || !window.fetch) return;
+    var gid = String(idProdotto).indexOf('gid://') === 0 ? String(idProdotto) : 'gid://shopify/Product/' + idNumerico(idProdotto);
+    var query = 'query SchedaProdotto($id: ID!) { product(id: $id) { metafields(identifiers: [' +
+      METAFIELD_SCHEDA.map(function (m) { return '{namespace: "' + (m.namespace || 'shopify') + '", key: "' + m.key + '"}'; }).join(',') +
+      ']) { key type value reference { ...Voce } references(first: 25) { nodes { ...Voce } } } } }' +
+      ' fragment Voce on Metaobject { label: field(key: "label") { value } name: field(key: "name") { value } }';
+
+    fetch('https://' + SHOPIFY.domain + '/api/2025-01/graphql.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': SHOPIFY.storefrontAccessToken },
+      body: JSON.stringify({ query: query, variables: { id: gid } })
+    }).then(function (r) { return r.json(); }).then(function (json) {
+      var campi = (json && json.data && json.data.product && json.data.product.metafields) || [];
+      var righe = [];
+      campi.forEach(function (m, i) {
+        var valori = valoriMetafield(m);
+        if (valori.length) righe.push('<div><dt>' + esc(METAFIELD_SCHEDA[i].nome) + '</dt><dd>' + valori.map(esc).join(', ') + '</dd></div>');
+      });
+      if (!righe.length) return;
+      box.querySelector('dl').innerHTML = righe.join('');
+      box.hidden = false;
+      nodo.querySelector('[data-dettagli]').hidden = false;
+    }).catch(function (err) { console.warn('Metafield non disponibili', err); });
+  }
+  function valoriMetafield(m) {
+    if (!m) return [];
+    var nomeVoce = function (n) { return n && ((n.label && n.label.value) || (n.name && n.name.value)) || ''; };
+    if (/metaobject_reference/.test(m.type)) {
+      var nodi = m.references ? m.references.nodes : (m.reference ? [m.reference] : []);
+      return nodi.map(nomeVoce).filter(Boolean);
+    }
+    if (/reference/.test(m.type)) return [];
+    if (m.type === 'boolean') return [m.value === 'true' ? 'Sì' : 'No'];
+    if (m.type.indexOf('list.') === 0) { try { return JSON.parse(m.value).map(String).filter(Boolean); } catch (e) { return []; } }
+    return m.value ? [m.value] : [];
+  }
+
+  function montaProdotto(nodo, p) {
+    var varianti = p.variants || [];
+    var opzioni = (p.options || []).filter(function (o) { return !(o.name === 'Title' && o.values.length === 1); });
+    var foto = p.images || [];
+    var descr = leggiDescrizione(p.descriptionHtml);
+    var tutteEsaurite = !varianti.some(disponibile);
+    var unaOpzione = opzioni.length === 1;
+
+    var scelta = {};
+    var primaDisponibile = varianti.filter(disponibile)[0] || varianti[0];
+    (primaDisponibile && primaDisponibile.selectedOptions || []).forEach(function (o) { scelta[o.name] = o.value; });
+    var quantita = 1;
+
+    function varianteScelta() {
+      return varianti.filter(function (v) {
+        return (v.selectedOptions || []).every(function (o) { return !(o.name in scelta) || scelta[o.name] === o.value; });
+      })[0] || null;
+    }
+    function variantePer(nome, valore) {
+      return varianti.filter(function (v) {
+        return (v.selectedOptions || []).every(function (o) { return o.name === nome ? o.value === valore : (!(o.name in scelta) || scelta[o.name] === o.value); });
+      })[0] || null;
+    }
+    function valoreOpzione(x) { return typeof x === 'object' ? x.value : x; }
+
+    // ---- markup ----
+    var galleria = '<div class="pd-galleria">' +
+      '<div class="pd-foto' + (foto.length ? '' : ' pd-foto--vuota') + '" data-foto>' +
+        (tutteEsaurite ? '<span class="etichetta etichetta--esaurito">Esaurito</span>' : (p.productType ? '<span class="etichetta">' + esc(p.productType) + '</span>' : '')) +
+        (foto.length ? '<img src="' + esc(fotoGrande(foto[0].src)) + '" alt="' + esc(foto[0].altText || p.title) + '" data-foto-grande>' : ICONE.foto) +
+      '</div>' +
+      (foto.length > 1 ? '<div class="pd-miniature" role="group" aria-label="Foto del prodotto">' + foto.map(function (f, i) {
+        return '<button type="button" class="pd-miniatura" data-miniatura="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Foto ' + (i + 1) + ' di ' + foto.length + '">' +
+          '<img src="' + esc(fotoGrande(f.src, 320)) + '" alt="" decoding="async"></button>';
+      }).join('') + '</div>' : '') +
+    '</div>';
+
+    var scelte = opzioni.map(function (o, k) {
+      return '<fieldset class="pd-scelta">' +
+        '<legend>' + esc(nomeOpzione(o.name)) + '</legend>' +
+        '<div class="pd-formati">' + o.values.map(function (x) {
+          var val = valoreOpzione(x);
+          var v = variantePer(o.name, val);
+          var idCampo = 'opz-' + k + '-' + val.replace(/\W+/g, '');
+          var prezzoV = unaOpzione && v ? formatta(importo(v.price)) : '';
+          return '<input type="radio" class="nascosto" name="opz-' + k + '" id="' + idCampo + '" value="' + esc(val) + '" data-opzione="' + esc(o.name) + '"' +
+              (scelta[o.name] === val ? ' checked' : '') + (v && !disponibile(v) ? ' data-esaurita' : '') + '>' +
+            '<label class="pd-formato" for="' + idCampo + '"><span>' + esc(val) + '</span>' +
+              (prezzoV ? '<small>' + prezzoV + '</small>' : '') + '</label>';
+        }).join('') + '</div>' +
+      '</fieldset>';
+    }).join('');
+
+    var info = '<div class="pd-info">' +
+      '<h1 class="pd-titolo">' + esc(p.title) + '</h1>' +
+      (descr.sottotitolo ? '<p class="pd-apertura">' + esc(descr.sottotitolo) + '</p>' : '') +
+      '<p class="pd-prezzo"><span data-prezzo></span><s data-confronto hidden></s><small data-al-kg></small></p>' +
+      scelte +
+      '<div class="pd-quantita-riga">' +
+        '<span class="pd-etichetta" id="pd-q-label">Quantità</span>' +
+        '<div class="pd-quantita" role="group" aria-labelledby="pd-q-label">' +
+          '<button type="button" data-meno aria-label="Una confezione in meno"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
+          '<input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantità" data-quantita>' +
+          '<button type="button" data-piu aria-label="Una confezione in più"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>' +
+        '</div>' +
+        '<p class="pd-subtotale">Subtotale <strong data-subtotale></strong></p>' +
+      '</div>' +
+      '<button type="button" class="btn pd-compra" data-compra>' + ICONE_PD.carrello + '<span data-compra-testo>Aggiungi al carrello</span></button>' +
+      '<p class="pd-esito" data-esito role="status"></p>' +
+      '<ul class="pd-fatti">' +
+        '<li>' + ICONE_PD.piantina + '<span>Dalla famiglia Pavan, Garbagna Novarese</span></li>' +
+        '<li>' + ICONE_PD.furgone + '<span>Consegna in 5-10 giorni lavorativi</span></li>' +
+      '</ul>' +
+    '</div>';
+
+    // ---- descrizione: introduzione e sezioni, in colonne bilanciate ----
+    var blocchi = [];
+    if (descr.intro.length) blocchi.push('<div class="pd-blocco pd-testo"><h2 class="pd-blocco__titolo">Descrizione</h2>' +
+      descr.intro.map(function (r) { return '<p>' + r.html + '</p>'; }).join('') + '</div>');
+    descr.sezioni.forEach(function (sz) {
+      blocchi.push('<div class="pd-blocco"><h2 class="pd-blocco__titolo">' + esc(sz.titolo) + '</h2>' + htmlSezione(sz) + '</div>');
+    });
+    var dettagli = '<section class="pd-dettagli" aria-label="Dettagli del prodotto"' + (blocchi.length ? '' : ' hidden') + ' data-dettagli>' +
+      blocchi.join('') +
+      '<div class="pd-blocco" hidden data-scheda><h2 class="pd-blocco__titolo">Altre informazioni</h2><dl class="pd-voci"></dl></div>' +
+    '</section>';
+
+    nodo.innerHTML = '<div class="pd' + (tutteEsaurite ? ' is-esaurito' : '') + '">' + galleria + info + '</div>' + dettagli;
+
+    // ---- comportamento ----
+    var $ = function (s) { return nodo.querySelector(s); };
+    var imgGrande = $('[data-foto-grande]');
+    var campoQ = $('[data-quantita]');
+    var btnCompra = $('[data-compra]');
+    var testoCompra = $('[data-compra-testo]');
+    var esito = $('[data-esito]');
+
+    // foto piccole (es. un'etichetta da 240px): intere, al centro, senza sgranarle
+    if (imgGrande) {
+      var misura = function () { imgGrande.parentNode.classList.toggle('is-piccola', imgGrande.naturalWidth > 0 && imgGrande.naturalWidth < 700); };
+      imgGrande.addEventListener('load', misura);
+      if (imgGrande.complete) misura();
+    }
+    function mostraFoto(i) {
+      if (!imgGrande || !foto[i]) return;
+      imgGrande.src = fotoGrande(foto[i].src);
+      imgGrande.alt = foto[i].altText || p.title;
+      nodo.querySelectorAll('[data-miniatura]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.miniatura === i)); });
+    }
+    nodo.querySelectorAll('[data-miniatura]').forEach(function (b) {
+      b.addEventListener('click', function () { mostraFoto(+b.dataset.miniatura); });
+    });
+
+    function aggiornaPrezzo() {
+      var v = varianteScelta();
+      var pr = importo(v && v.price);
+      var cf = importo(v && v.compareAtPrice);
+      $('[data-prezzo]').textContent = formatta(pr);
+      var s = $('[data-confronto]');
+      s.hidden = !(cf && pr && cf.valore > pr.valore);
+      if (!s.hidden) s.textContent = formatta(cf);
+      var kg = chili(v);
+      $('[data-al-kg]').textContent = kg && kg !== 1 && pr ? formatta({ valore: pr.valore / kg, valuta: pr.valuta }) + ' al kg' : (v && v.title !== 'Default Title' ? 'confezione da ' + v.title : '');
+      $('[data-subtotale]').textContent = pr ? formatta({ valore: pr.valore * quantita, valuta: pr.valuta }) : '';
+
+      var ok = v && disponibile(v);
+      btnCompra.disabled = !ok;
+      testoCompra.textContent = ok ? 'Aggiungi al carrello' : (tutteEsaurite ? 'Esaurito' : 'Formato esaurito');
+
+      // la foto del formato scelto, se Shopify ne ha una
+      if (v && v.image && imgGrande) {
+        var idx = foto.map(function (f) { return f.src.split('?')[0]; }).indexOf(v.image.src.split('?')[0]);
+        if (idx > -1) mostraFoto(idx);
+      }
+    }
+
+    nodo.querySelectorAll('[data-opzione]').forEach(function (r) {
+      r.addEventListener('change', function () { scelta[r.dataset.opzione] = r.value; esito.textContent = ''; aggiornaPrezzo(); });
+    });
+
+    function impostaQ(n) {
+      quantita = Math.min(99, Math.max(1, parseInt(n, 10) || 1));
+      campoQ.value = quantita;
+      $('[data-meno]').disabled = quantita <= 1;
+      $('[data-piu]').disabled = quantita >= 99;
+      aggiornaPrezzo();
+    }
+    $('[data-meno]').addEventListener('click', function () { impostaQ(quantita - 1); });
+    $('[data-piu]').addEventListener('click', function () { impostaQ(quantita + 1); });
+    campoQ.addEventListener('change', function () { impostaQ(campoQ.value); });
+
+    btnCompra.addEventListener('click', function (e) {
+      e.stopPropagation(); // il carrello di Shopify si chiude a ogni click sul documento
+      var v = varianteScelta();
+      if (!v || btnCompra.classList.contains('is-attesa')) return;
+      btnCompra.classList.add('is-attesa');
+      esito.textContent = '';
+      carrelloPronto.then(function (cart) {
+        return cart.addVariantToCart(v, quantita, false).then(function () { return cart; });
+      }).then(function (cart) {
+        btnCompra.classList.remove('is-attesa');
+        var nome = p.title + (v.title !== 'Default Title' ? ', ' + v.title : '');
+        esito.textContent = (quantita > 1 ? quantita + ' × ' : '') + nome + ' nel carrello.';
+        cart.open();
+      }).catch(function (err) {
+        console.error(err);
+        btnCompra.classList.remove('is-attesa');
+        esito.textContent = 'Non siamo riusciti ad aggiungerlo al carrello. Riprova o chiamaci al 348 364 8609.';
+        esito.classList.add('is-errore');
+      });
+    });
+
+    impostaQ(1);
+    caricaScheda(nodo, p.id);
   }
 
   var dettaglio = document.getElementById('prodotto-singolo');
@@ -322,47 +646,23 @@ var TITOLO_SITO = 'Azienda Agricola Pavan';
       return;
     }
     var nomeBriciole = document.querySelector('[data-nome-prodotto]');
-    var trovato = false;
+    var nonTrovato = function () {
+      dettaglio.removeAttribute('aria-busy');
+      dettaglio.innerHTML = '<div class="avviso"><strong>Prodotto non trovato</strong>Forse non è più in vendita online.' +
+        '<br><a class="btn btn--bordo" href="shop.html">Torna allo shop</a></div>';
+    };
 
-    uiPronta.then(function (ui) {
-      return ui.createComponent('product', {
-        id: id,
-        node: dettaglio,
-        moneyFormat: FORMATO_PREZZO,
-        options: conOpzioni({
-          product: {
-            iframe: false,
-            layout: 'horizontal',
-            width: '100%',
-            buttonDestination: 'cart',
-            contents: {
-              img: false, imgWithCarousel: true,
-              button: false, buttonWithQuantity: true,
-              quantityIncrement: true, quantityDecrement: true,
-              description: true
-            },
-            events: {
-              afterRender: function (c) {
-                trovato = true;
-                mostraDisponibilita(c);
-                if (c.model && c.model.title) {
-                  document.title = c.model.title + ' | ' + TITOLO_SITO;
-                  if (nomeBriciole) nomeBriciole.textContent = c.model.title;
-                }
-              }
-            },
-            text: { button: 'Aggiungi al carrello', outOfStock: 'Esaurito', unavailable: 'Non disponibile' }
-          }
-        })
-      });
-    }).then(function () {
-      // il componente segnala gli errori solo in console: se dopo qualche secondo
-      // il prodotto non è stato disegnato, lo diciamo a chi guarda
-      setTimeout(function () {
-        if (trovato) return;
-        dettaglio.innerHTML = '<div class="avviso"><strong>Prodotto non trovato</strong>Forse non è più in vendita online.' +
-          '<br><a class="btn btn--bordo" href="shop.html">Torna allo shop</a></div>';
-      }, 6000);
+    client.product.fetch('gid://shopify/Product/' + id).then(function (p) {
+      if (!p) { nonTrovato(); return; }
+      dettaglio.removeAttribute('aria-busy');
+      montaProdotto(dettaglio, p);
+      document.title = p.title + ' | ' + TITOLO_SITO;
+      if (nomeBriciole) nomeBriciole.textContent = p.title;
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && p.description) meta.content = p.description.slice(0, 155);
+    }).catch(function (err) {
+      console.error(err);
+      nonTrovato();
     });
   }
 })();

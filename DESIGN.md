@@ -298,6 +298,13 @@ The shop's unit. `carta` ground, 1px `linea` border, 10px radius, overflow hidde
 - **Loading:** skeleton cards with a shimmering `fondo-2` gradient.
 - **Sold out:** photo grayscale at 60% opacity.
 
+### Product page
+Built by us from Shopify data (`client.product.fetch`), not the Buy Button product component.
+- **Layout:** two columns (1.15fr gallery / 1fr info), stacked under 900px. No panel around it: it sits on `fondo`.
+- **Gallery:** 5:4 photo on `fondo-2`, 10px radius; images under 700px wide are shown whole (contain, multiply) instead of being enlarged. Thumbnails 4:3, 4px radius, selected one ringed in `verde`.
+- **Info:** Castoro name, then the description's first line, whole, as a Castoro lede; price 2rem 700 with per-kg or pack size beside it, format chips (radio inputs; selected = `verde` 2px ring and `verde` text, never a green fill, because choosing is not committing), quantity stepper, subtotal, full-width primary button that adds and opens the cart, two facts with line icons above a hairline.
+- **Description:** the Shopify description is read line by line, whatever its markup (paragraphs, line breaks, lists). Line 1 is the subtitle. Lines before the first section become "Descrizione". A section starts at a short line with no "Voce: valore" shape and no final period, followed by a "Voce: valore" line; its lines become hairline-ruled rows (label in `inchiostro-2`, value in `inchiostro`), with "(di cui …: …)" split into an indented sub-row. Blocks flow in two balanced CSS columns under a hairline (one column under 900px). Category metafields from `METAFIELD_SCHEDA` (`js/shop.js`) add an "Altre informazioni" block when they can be read.
+
 ### Inputs / Fields
 - **Style:** white ground, 1px light green-grey border, 4px radius, 12px 14px padding, body font at 1rem. Labels above in 600 0.875rem.
 - **Focus:** border turns `verde` with a 3px `verde` halo at 18% opacity; no outline.
