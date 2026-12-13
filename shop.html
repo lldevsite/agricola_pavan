@@ -33,6 +33,8 @@
   <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10.5 6.5L8 18.5z"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6l-12 12"/></symbol>
 </svg>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
@@ -62,24 +64,31 @@
 <p class="nascosto" id="annuncio-carrello" aria-live="polite"></p>
 
 <main id="contenuto">
-<section class="shop-testa">
+<section class="sezione sezione--catalogo" aria-labelledby="t-shop">
   <div class="contenitore">
-    <h1>Shop</h1>
-    <p>Il riso e i prodotti della nostra azienda. Spediamo con corriere o Poste in 5-10 giorni lavorativi; il costo della spedizione si vede al pagamento.</p>
-  </div>
-</section>
-<section class="sezione" style="padding-top:0" aria-label="Prodotti">
-  <div class="contenitore">
+    <h1 class="nascosto" id="t-shop">Shop</h1>
     <div class="shop-barra">
-      <div class="filtri" data-filtri-box aria-label="Filtra per tipo"></div>
-      <span class="shop-conta" data-conta-prodotti aria-live="polite"></span>
+      <div class="filtri" data-filtri-box aria-label="Filtra i prodotti"></div>
+      <div class="shop-strumenti">
+        <form class="shop-cerca" role="search" data-cerca-form>
+          <label class="nascosto" for="shop-cerca">Cerca prodotti</label>
+          <svg class="icona" aria-hidden="true"><use href="#i-cerca"/></svg>
+          <input id="shop-cerca" type="search" data-cerca placeholder="Cerca prodotti…" enterkeyhint="search" autocomplete="off">
+          <button class="shop-cerca__pulisci" type="button" data-cerca-pulisci aria-label="Cancella ricerca" hidden>
+            <svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>
+          </button>
+        </form>
+        <span class="shop-conta" data-conta-prodotti aria-live="polite"></span>
+        <label class="nascosto" for="shop-ordina">Ordina prodotti</label>
+        <select class="shop-ordina" id="shop-ordina" data-ordina>
+          <option value="default">In evidenza</option>
+          <option value="prezzo-asc">Prezzo crescente</option>
+          <option value="prezzo-desc">Prezzo decrescente</option>
+          <option value="nome">Nome A–Z</option>
+        </select>
+      </div>
     </div>
     <div class="prodotti" data-prodotti="tutti" data-filtri></div>
-    <div class="shop-servizi">
-      <div><svg class="icona" aria-hidden="true"><use href="#i-furgone"/></svg><div><strong>Spedizione</strong><p>Corriere o Poste, 5-10 giorni lavorativi.</p></div></div>
-      <div><svg class="icona" aria-hidden="true"><use href="#i-negozio"/></svg><div><strong>In negozio c'è di più</strong><p>Via Matteotti 36, Garbagna Novarese. <a href="negozio.html#dove">Orari</a></p></div></div>
-      <div><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><strong>Domande su un ordine?</strong><p><a href="tel:+393483648609">348 364 8609</a> o <a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></p></div></div>
-    </div>
   </div>
 </section>
 </main>
