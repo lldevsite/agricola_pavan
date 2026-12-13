@@ -173,7 +173,7 @@ components:
 
 The site walks one family's chain in the order it happens: campo, riseria, negozio, tavola. The visual system is a farm-direct marketplace on a cool rice-white ground: full-bleed photographs of their own fields and shop, deep paddy green for every action, a regular-weight book serif for headings that reads like a printed label, and a plain grotesk for the practical facts. Density is moderate and generous at section level (72-120px between sections), tight inside the working parts (shop grid, cart, info strips).
 
-The world is photographic first. Pages open on a dark-scrimmed image or video with white type over the left third; everything below sits on the pale ground, alternating with a slightly greener band (`fondo-2`) so the reader feels the sections change without rules or boxes. Graphic devices are few and repeated: thin line icons, circles (category photos, step markers, add-to-cart), a horizontal "binario" line that joins the four steps of the chain, and one solid green band before a dark-green footer.
+The world is photographic first. Pages open on a dark-scrimmed image or video with white type over the left third; everything below sits on the pale ground, alternating with a slightly greener band (`fondo-2`) so the reader feels the sections change without rules or boxes. Graphic devices are few and repeated: thin line icons, circles (step markers, icon buttons), a horizontal "binario" line that joins the four steps of the chain, and one solid green band before a dark-green footer.
 
 It rejects the generic agriturismo page: no sunset stock, no gold-gradient luxury, no vague "tradizione" ornaments. Every image is meant to be the family's own field, riseria, shop or boxes.
 
@@ -184,7 +184,7 @@ It rejects the generic agriturismo page: no sunset stock, no gold-gradient luxur
 - Hanken Grotesk for body, labels, prices and UI.
 - Thin line icons (1.25-1.5 stroke, round caps), always inline SVG.
 - Circles as the recurring silhouette; small, quiet radii everywhere else.
-- Soft, ambient shadows only on things you can pick up (category photos, product cards on hover).
+- Soft, ambient shadows only on things you can pick up (product cards on hover).
 
 ## Colors
 
@@ -249,7 +249,7 @@ Page rhythm: full-bleed opening (home: video at min(100svh, 920px); inner pages:
 Recurring grids:
 - **Gallery:** 1.4fr / 1fr / 1fr with the first image spanning two 280px rows; 12px gaps.
 - **Chain steps:** four equal columns joined by a 2px line at marker height.
-- **Categories:** six circular photos in a row; 3 at 1080px, 2 at 600px.
+- **Cosa trovi da noi (mosaico):** a square-cornered photo mosaic, the one place photos have no radius (user request, Dec 2026). Desktop: 4 columns (1.25fr 1fr 1fr 1.25fr), two rows of 200-260px, 10px gaps; Riso and Preparati are tall tiles at the ends, the other four fill the middle. Each tile: cover photo, the Photo Scrim from the bottom (.82 to 0 at 64%), Castoro name and a small detail bottom-left in white, a white arrow that slides in on hover/focus while the photo zooms to 1.05. Under 900px: 2 columns, Riso and Preparati full width, no arrow. No circular photos (rejected by the user).
 - **Products:** auto-fill min 240px, 20px gaps; a 4-up row variant on the home page; 2-up with 12px gaps on phones.
 - **Chapter:** 4fr sticky title column / 8fr prose column on inner pages.
 - **Story panel:** 5fr text / 7fr photos (or inverted), photos as a 3-up portrait strip.
@@ -259,21 +259,19 @@ Breakpoints at 1080px (grids reduce), 900px (header collapses to menu button, al
 
 ## Elevation & Depth
 
-Mostly flat with tonal layering: `fondo` page, `fondo-2` bands and panels, `carta` raised surfaces bounded by a 1px `linea` border. Shadows are soft, low-opacity and green-black, and they mean "this can be picked up": they sit under circular category photos and appear on product cards only on hover, paired with a small lift. Overlays (mobile menu, cart drawer) get one larger ambient shadow.
+Mostly flat with tonal layering: `fondo` page, `fondo-2` bands and panels, `carta` raised surfaces bounded by a 1px `linea` border. Shadows are soft, low-opacity and green-black, and they mean "this can be picked up": they appear on product cards only on hover, paired with a small lift. Overlays (mobile menu, cart drawer) get one larger ambient shadow.
 
 ### Shadow Vocabulary
-- **Category rest** (`box-shadow: 0 10px 24px -14px rgba(29, 38, 24, .55)`): circular category photos at rest.
-- **Category lift** (`box-shadow: 0 18px 30px -16px rgba(29, 38, 24, .6)`): same, on hover, with translateY(-4px).
 - **Card lift** (`box-shadow: 0 16px 32px -20px rgba(29, 38, 24, .45)`): product card on hover, with translateY(-3px).
 - **Menu drop** (`box-shadow: 0 24px 40px -24px rgba(18, 26, 12, .4)`): mobile menu panel.
 - **Drawer** (`box-shadow: -16px 0 48px rgba(18, 26, 12, .18)`): cart drawer.
 
 ### Named Rules
-**The Lift Means Pick-Up Rule.** Only products and category entries lift. Panels, strips, forms and text blocks stay flat and are separated by tone or a hairline.
+**The Lift Means Pick-Up Rule.** Only product cards lift. Panels, strips, forms and text blocks stay flat and are separated by tone or a hairline.
 
 ## Shapes
 
-Quiet, small radii: 4px (`s`) on buttons, inputs, tags, thumbnails; 10px (`m`) on photos, product cards, ruled grids; 18px (`l`) on large panels (story panel, "dove ci trovi", contact form, product box). Pills (999px) for filter chips, anchor chips on photo covers and the cart count. The circle is the signature silhouette: category photos, step markers, the add-to-cart button, icon buttons and carousel arrows. Borders are always 1px `linea` hairlines, except the 2px `verde` ring on step markers. Photos are cropped with object-fit: cover and never framed or outlined.
+Quiet, small radii: 4px (`s`) on buttons, inputs, tags, thumbnails; 10px (`m`) on photos, product cards, ruled grids; 18px (`l`) on large panels (story panel, "dove ci trovi", contact form, product box). Pills (999px) for filter chips, anchor chips on photo covers and the cart count. The circle is the signature silhouette for controls and markers, never for photos: step markers, the add-to-cart button, icon buttons and carousel arrows. Borders are always 1px `linea` hairlines, except the 2px `verde` ring on step markers. Photos are cropped with object-fit: cover and never framed or outlined.
 
 ## Components
 
@@ -332,7 +330,7 @@ Four steps in a row, each with a 64px circle marker (2px `verde` ring, `verde` l
 - **Do** keep the ground cool: `fondo` (#f9fbf4) for pages, `fondo-2` (#d9efc0) for alternating bands, `carta` (#ffffff) for raised surfaces.
 - **Do** set every Castoro heading at weight 400; carry emphasis with size, color or position.
 - **Do** draw icons as inline SVG line art (24px viewBox, 1.25-1.5 stroke, round caps and joins, `currentColor`).
-- **Do** use circles for categories, step markers and add-to-cart; 4/10/18px radii for everything else.
+- **Do** use circles for step markers and icon buttons, never to crop photos; 4/10/18px radii for everything else.
 - **Do** separate sections by alternating `fondo` / `fondo-2`, and separate items inside a panel with 1px `linea` hairlines.
 - **Do** put white type over photographs only on the dark green-black scrim, text on the left third or bottom.
 - **Do** keep address, hours and phone visible within one scroll on every page (info strip, green band, "dove ci trovi").
@@ -342,6 +340,6 @@ Four steps in a row, each with a 64px circle marker (2px `verde` ring, `verde` l
 - **Don't** warm the page ground to cream or beige; straw (`paglia-chiaro`) is for one highlighted cell, not a surface.
 - **Don't** set Castoro bold or italic, or use it for prices, numbers or form controls.
 - **Don't** add a second action color, gradients on buttons, or gold/metallic treatments.
-- **Don't** use hard offset shadows or shadows on flat panels; only pick-up items (products, categories) lift.
+- **Don't** use hard offset shadows or shadows on flat panels; only product cards lift.
 - **Don't** use emoji, icon fonts or filled glyph icons.
 - **Don't** use stock sunset or generic countryside imagery; photos are the family's own fields, riseria, shop and boxes.
