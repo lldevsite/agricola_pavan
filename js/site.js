@@ -89,7 +89,7 @@
       voci.forEach(function (v) {
         if (v.isIntersecting) { filiera.classList.add('is-on'); io.disconnect(); }
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
     io.observe(filiera);
   });
 
