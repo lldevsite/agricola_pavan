@@ -4260,6 +4260,71 @@ input[data-esaurita] + .pd-formato {
     }
 }
 
+/* Mobile: schede in orizzontale, una per riga (foto a sinistra, dati a destra) */
+@media (max-width: 600px) {
+    .prodotti,
+    .prodotti--riga,
+    .sezione--catalogo .prodotti,
+    .sezione--scaffale .prodotti--riga:has(> .scheda:nth-child(2)) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .scheda,
+    .sezione--scaffale .scheda,
+    .sezione--scaffale
+        .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
+        .scheda {
+        display: grid;
+        grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+        gap: 0 14px;
+        align-items: start;
+        padding: 14px 0;
+        border-top: 1px solid var(--linea);
+    }
+    .scheda:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+    .scheda__titolo a::after {
+        inset: 14px 0;
+    }
+    .scheda:first-child .scheda__titolo a::after {
+        inset: 0 0 14px;
+    }
+    .scheda__corpo,
+    .sezione--scaffale .scheda__corpo,
+    .sezione--scaffale
+        .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
+        .scheda__corpo {
+        align-self: stretch;
+        padding: 2px 0 0;
+    }
+    .scheda__titolo,
+    .sezione--scaffale .scheda__titolo,
+    .sezione--scaffale
+        .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
+        .scheda__titolo {
+        font-size: 1.125rem;
+    }
+    .scheda__riga {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 8px;
+    }
+    .scheda__piede {
+        padding-top: 12px;
+    }
+    .sezione--scaffale
+        .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
+        .scheda__compra {
+        max-width: none;
+    }
+    .etichetta {
+        font-size: 0.625rem;
+        padding: 3px 7px;
+    }
+}
+
 @media (max-width: 360px) {
     .apertura__azioni .btn {
         padding: 0 8px;
