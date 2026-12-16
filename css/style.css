@@ -919,20 +919,37 @@ body:not(:has(.testata--sopra)) main {
     list-style: none;
 }
 .passo {
+    --pad: clamp(20px, 2.4vw, 32px);
+    --pl: var(--pad);
+    --stacco: 10px;
     position: relative;
     display: grid;
     grid-template-rows: auto 1fr;
     gap: 18px;
-    padding: 4px clamp(20px, 2.4vw, 32px);
+    padding: 4px var(--pad) 4px var(--pl);
 }
 .passo:first-child {
-    padding-left: 0;
+    --pl: 0px;
 }
 .passo:last-child {
     padding-right: 0;
 }
-.passo:not(:first-child) {
-    border-left: 1px solid var(--linea);
+/* linea che collega un cerchio al successivo: ::before è la traccia grigia,
+   ::after la parte colorata che si riempie (vedi "accensione" sotto) */
+.passo:not(:last-child)::before,
+.passo:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(4px + var(--dot) / 2 - 1px);
+    left: calc(var(--pl) + var(--dot) + var(--stacco));
+    right: calc(var(--stacco) - var(--pad));
+    height: 2px;
+    border-radius: 2px;
+    background: var(--linea);
+}
+.passo:not(:last-child)::after {
+    background: var(--accento);
+    transform-origin: left center;
 }
 .passo__segno {
     position: relative;
@@ -995,6 +1012,15 @@ body:not(:has(.testata--sopra)) main {
 .filiera.is-armed .passo__scheda {
     opacity: 0;
     transform: translateY(14px);
+}
+/* linea spenta: si riempie dopo che il suo cerchio si è acceso */
+.filiera.is-armed .passo::after {
+    transform: scaleX(0);
+}
+.filiera.is-armed.is-on .passo::after {
+    transform: none;
+    transition: transform var(--tempo) linear;
+    transition-delay: calc(var(--i) * var(--tempo));
 }
 /* accensione, una tappa dopo l'altra (--i è l'indice della tappa) */
 .filiera.is-armed.is-on .passo__segno {
@@ -3694,20 +3720,33 @@ input[data-esaurita] + .pd-formato {
         grid-template-columns: minmax(0, 1fr);
     }
     .passo {
+        --pt: 24px;
         grid-template-columns: var(--dot) minmax(0, 1fr);
         grid-template-rows: none;
         gap: 16px 18px;
-        padding: 24px 0;
+        padding: var(--pt) 0 24px;
     }
     .passo:first-child {
-        padding-top: 0;
+        --pt: 0px;
     }
     .passo:last-child {
         padding-bottom: 0;
     }
-    .passo:not(:first-child) {
-        border-left: 0;
-        border-top: 1px solid var(--linea);
+    /* in verticale la linea scende dal cerchio a quello sotto */
+    .passo:not(:last-child)::before,
+    .passo:not(:last-child)::after {
+        top: calc(var(--pt) + var(--dot) + var(--stacco));
+        bottom: calc(var(--stacco) - 24px);
+        left: calc(var(--dot) / 2 - 1px);
+        right: auto;
+        width: 2px;
+        height: auto;
+    }
+    .passo:not(:last-child)::after {
+        transform-origin: center top;
+    }
+    .filiera.is-armed .passo::after {
+        transform: scaleY(0);
     }
     .passo__segno {
         justify-self: start;
