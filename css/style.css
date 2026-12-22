@@ -2463,11 +2463,27 @@ body:not(:has(.testata--sopra)) main {
     display: flex;
     flex-direction: column;
 }
+.dove__palco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 750 / 420;
+    overflow: hidden;
+    background: var(--carta);
+}
 .dove__svg {
     display: block;
     width: 100%;
-    height: auto;
-    touch-action: pan-y;
+    height: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+.dove__svg.is-trascina {
+    cursor: grabbing;
+}
+.dove__svg.is-trascina .dove__pin {
+    pointer-events: none;
 }
 .dove__parcella {
     stroke: rgba(21, 128, 61, 0.22);
@@ -2523,7 +2539,15 @@ body:not(:has(.testata--sopra)) main {
 .dove__acqua-linee {
     fill: none;
     stroke: #cfdce2;
-    stroke-width: 0.7;
+    stroke-width: 0.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__acqua-principale {
+    fill: none;
+    stroke: #bdd0d8;
+    stroke-width: 1.05;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -2556,6 +2580,22 @@ body:not(:has(.testata--sopra)) main {
     stroke: #9ca3af;
     stroke-width: 0.8;
     stroke-dasharray: 3.5 3;
+    vector-effect: non-scaling-stroke;
+}
+.dove__strade-secondarie {
+    fill: none;
+    stroke: #737373;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__strade-tangenziale {
+    fill: none;
+    stroke: #a3a3a3;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
 }
 .dove__strade-principali-fondo {
@@ -2598,7 +2638,7 @@ body:not(:has(.testata--sopra)) main {
 }
 .dove__pin-anello {
     fill: rgba(22, 163, 74, 0);
-    stroke: rgba(21, 128, 61, 0.32);
+    stroke: rgba(17, 17, 17, 0.24);
     stroke-width: 0.85;
     vector-effect: non-scaling-stroke;
     transform-box: fill-box;
@@ -2609,20 +2649,20 @@ body:not(:has(.testata--sopra)) main {
         fill 0.22s var(--esci);
 }
 .dove__pin-punto {
-    fill: var(--azione);
+    fill: var(--inchiostro-2);
     stroke: var(--carta);
-    stroke-width: 1.4;
+    stroke-width: 1.5;
     paint-order: stroke;
     transition: fill 0.22s var(--esci);
 }
 .dove__pin-corpo {
-    filter: drop-shadow(0 2px 4px rgba(17, 17, 17, 0.1));
+    filter: drop-shadow(0 2px 5px rgba(17, 17, 17, 0.1));
     transition:
         transform 0.28s var(--esci),
         filter 0.28s var(--esci);
 }
 .dove__pin-stelo {
-    stroke: var(--azione);
+    stroke: rgba(17, 17, 17, 0.35);
     stroke-width: 1.1;
     stroke-linecap: butt;
     vector-effect: non-scaling-stroke;
@@ -2632,18 +2672,18 @@ body:not(:has(.testata--sopra)) main {
 }
 .dove__toponimo {
     font-family: var(--titoli);
-    font-size: 9px;
+    font-size: calc(11px * var(--mappa-k, 1));
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     fill: var(--inchiostro);
     paint-order: stroke;
     stroke: var(--carta);
-    stroke-width: 3px;
+    stroke-width: calc(3.5px * var(--mappa-k, 1));
     stroke-linejoin: round;
 }
 .dove__toponimo--minor {
-    font-size: 7.8px;
+    font-size: calc(9.2px * var(--mappa-k, 1));
     fill: var(--inchiostro-2);
 }
 .dove__pin-targa {
@@ -2653,7 +2693,7 @@ body:not(:has(.testata--sopra)) main {
 }
 .dove__pin-bordo {
     fill: none;
-    stroke: var(--azione);
+    stroke: rgba(17, 17, 17, 0.28);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
@@ -2662,11 +2702,11 @@ body:not(:has(.testata--sopra)) main {
         stroke-width 0.22s var(--esci);
 }
 .dove__pin-vano {
-    fill: rgba(22, 163, 74, 0.08);
+    fill: rgba(17, 17, 17, 0.04);
     transition: fill 0.22s var(--esci);
 }
 .dove__pin-div {
-    stroke: rgba(21, 128, 61, 0.28);
+    stroke: rgba(17, 17, 17, 0.14);
     stroke-width: 0.75;
     vector-effect: non-scaling-stroke;
     transition: stroke 0.22s var(--esci);
@@ -2682,15 +2722,15 @@ body:not(:has(.testata--sopra)) main {
 .dove__pin-testo {
     fill: var(--inchiostro);
     font-family: var(--testo);
-    font-size: 7.6px;
+    font-size: 9.8px;
     font-weight: 600;
     letter-spacing: 0.02em;
     transition: fill 0.22s var(--esci);
 }
 .dove__pin-freccia {
     fill: none;
-    stroke: var(--azione);
-    stroke-width: 1.15;
+    stroke: var(--inchiostro-2);
+    stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -2698,88 +2738,214 @@ body:not(:has(.testata--sopra)) main {
         stroke 0.22s var(--esci),
         transform 0.28s var(--esci);
 }
-.dove__pin:hover .dove__pin-corpo,
-.dove__pin:focus-visible .dove__pin-corpo {
-    transform: translateY(-1.5px);
+
+/* Pin soggetto: POI principale della pagina corrente */
+.dove__pin--soggetto .dove__pin-anello {
+    transform: scale(1.38);
+    stroke: var(--azione);
+    fill: rgba(22, 163, 74, 0.14);
+}
+.dove__pin--soggetto .dove__pin-punto {
+    fill: var(--azione);
+}
+.dove__pin--soggetto .dove__pin-corpo {
+    filter: drop-shadow(0 5px 12px rgba(21, 128, 61, 0.26));
+}
+.dove__pin--soggetto .dove__pin-stelo {
+    stroke: var(--azione);
+    stroke-width: 1.6;
+}
+.dove__pin--soggetto .dove__pin-targa {
+    fill: var(--azione);
+}
+.dove__pin--soggetto .dove__pin-bordo {
+    stroke: var(--azione);
+}
+.dove__pin--soggetto .dove__pin-vano {
+    fill: rgba(255, 255, 255, 0.14);
+}
+.dove__pin--soggetto .dove__pin-div {
+    stroke: rgba(255, 255, 255, 0.32);
+}
+.dove__pin--soggetto .dove__pin-icona,
+.dove__pin--soggetto .dove__pin-freccia {
+    stroke: var(--carta);
+}
+.dove__pin--soggetto .dove__pin-testo {
+    fill: var(--carta);
+}
+
+/* Hover e focus su pin secondari */
+.dove__pin--secondario:hover .dove__pin-corpo,
+.dove__pin--secondario:focus-visible .dove__pin-corpo {
+    transform: translateY(-1.8px);
     filter: drop-shadow(0 5px 10px rgba(21, 128, 61, 0.22));
 }
-.dove__pin:hover .dove__pin-stelo,
-.dove__pin:focus-visible .dove__pin-stelo {
+.dove__pin--secondario:hover .dove__pin-stelo,
+.dove__pin--secondario:focus-visible .dove__pin-stelo {
     stroke: var(--azione-hover);
     stroke-width: 1.5;
 }
-.dove__pin:hover .dove__pin-anello,
-.dove__pin:focus-visible .dove__pin-anello {
+.dove__pin--secondario:hover .dove__pin-anello,
+.dove__pin--secondario:focus-visible .dove__pin-anello {
     transform: scale(1.32);
     stroke: var(--azione);
     fill: rgba(22, 163, 74, 0.12);
 }
-.dove__pin:hover .dove__pin-punto,
-.dove__pin:focus-visible .dove__pin-punto {
+.dove__pin--secondario:hover .dove__pin-punto,
+.dove__pin--secondario:focus-visible .dove__pin-punto {
     fill: var(--azione-hover);
 }
-.dove__pin:hover .dove__pin-targa,
-.dove__pin:focus-visible .dove__pin-targa {
+.dove__pin--secondario:hover .dove__pin-targa,
+.dove__pin--secondario:focus-visible .dove__pin-targa {
     fill: var(--azione);
 }
-.dove__pin:hover .dove__pin-bordo,
-.dove__pin:focus-visible .dove__pin-bordo {
+.dove__pin--secondario:hover .dove__pin-bordo,
+.dove__pin--secondario:focus-visible .dove__pin-bordo {
     stroke: var(--azione);
+}
+.dove__pin--secondario:hover .dove__pin-vano,
+.dove__pin--secondario:focus-visible .dove__pin-vano {
+    fill: rgba(255, 255, 255, 0.14);
+}
+.dove__pin--secondario:hover .dove__pin-div,
+.dove__pin--secondario:focus-visible .dove__pin-div {
+    stroke: rgba(255, 255, 255, 0.32);
+}
+.dove__pin--secondario:hover .dove__pin-icona,
+.dove__pin--secondario:focus-visible .dove__pin-icona,
+.dove__pin--secondario:hover .dove__pin-freccia,
+.dove__pin--secondario:focus-visible .dove__pin-freccia {
+    stroke: var(--carta);
+}
+.dove__pin--secondario:hover .dove__pin-testo,
+.dove__pin--secondario:focus-visible .dove__pin-testo {
+    fill: var(--carta);
+}
+
+/* Hover e focus sul pin soggetto */
+.dove__pin--soggetto:hover .dove__pin-corpo,
+.dove__pin--soggetto:focus-visible .dove__pin-corpo {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 7px 15px rgba(21, 128, 61, 0.32));
+}
+.dove__pin--soggetto:hover .dove__pin-targa,
+.dove__pin--soggetto:focus-visible .dove__pin-targa {
+    fill: var(--azione-hover);
+}
+.dove__pin--soggetto:hover .dove__pin-bordo,
+.dove__pin--soggetto:focus-visible .dove__pin-bordo {
+    stroke: var(--azione-hover);
+}
+.dove__pin--soggetto:hover .dove__pin-stelo,
+.dove__pin--soggetto:focus-visible .dove__pin-stelo {
+    stroke: var(--azione-hover);
+    stroke-width: 1.8;
+}
+.dove__pin--soggetto:hover .dove__pin-anello,
+.dove__pin--soggetto:focus-visible .dove__pin-anello {
+    transform: scale(1.52);
+}
+.dove__pin--soggetto:hover .dove__pin-punto,
+.dove__pin--soggetto:focus-visible .dove__pin-punto {
+    fill: var(--azione-hover);
+}
+
+.dove__pin:hover .dove__pin-freccia,
+.dove__pin:focus-visible .dove__pin-freccia {
+    transform: translate(1.8px, -1.8px);
 }
 .dove__pin:focus-visible .dove__pin-bordo {
     stroke: var(--inchiostro);
-    stroke-width: 1.5;
+    stroke-width: 1.6;
 }
-.dove__pin:hover .dove__pin-vano,
-.dove__pin:focus-visible .dove__pin-vano {
-    fill: rgba(255, 255, 255, 0.14);
+.dove__hud-nord {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    color: var(--inchiostro);
 }
-.dove__pin:hover .dove__pin-div,
-.dove__pin:focus-visible .dove__pin-div {
-    stroke: rgba(255, 255, 255, 0.32);
-}
-.dove__pin:hover .dove__pin-icona,
-.dove__pin:focus-visible .dove__pin-icona,
-.dove__pin:hover .dove__pin-freccia,
-.dove__pin:focus-visible .dove__pin-freccia {
-    stroke: var(--carta);
-}
-.dove__pin:hover .dove__pin-freccia,
-.dove__pin:focus-visible .dove__pin-freccia {
-    transform: translate(1.4px, -1.4px);
-}
-.dove__pin:hover .dove__pin-testo,
-.dove__pin:focus-visible .dove__pin-testo {
-    fill: var(--carta);
-}
-.dove__nord polygon {
+.dove__hud-nord polygon {
     fill: var(--inchiostro);
 }
-.dove__nord .dove__nord-sud {
+.dove__hud-nord .dove__hud-nord-sud {
     fill: #c8c8c8;
 }
-.dove__nord text {
+.dove__hud-nord text {
     font-family: var(--titoli);
-    font-size: 7.2px;
+    font-size: 9px;
     letter-spacing: 0.14em;
     fill: var(--inchiostro-2);
 }
-.dove__scala line {
-    stroke: var(--inchiostro-2);
-    stroke-width: 0.75;
-    vector-effect: non-scaling-stroke;
+.dove__hud-scala {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    pointer-events: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 5px 8px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: var(--r-s);
 }
-.dove__scala text {
-    font-family: var(--testo);
-    font-size: 6.4px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    fill: var(--inchiostro-2);
-}
-.dove__scala .dove__coord {
+.dove__hud-km {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--inchiostro-2);
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
-    fill: #777777;
+}
+.dove__hud-barra {
+    height: 4px;
+    border: 1px solid var(--inchiostro-2);
+    border-top: 0;
+    transition: width 0.12s linear;
+}
+.dove__controlli {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.dove__controlli button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--linea-forte);
+    border-radius: var(--r-s);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(4px);
+    color: var(--inchiostro);
+    font: 500 1.125rem/1 var(--testo);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.08);
+    transition:
+        background-color 0.2s var(--esci),
+        border-color 0.2s var(--esci),
+        color 0.2s var(--esci),
+        opacity 0.2s;
+}
+.dove__controlli button:hover:not(:disabled) {
+    background: var(--azione);
+    border-color: var(--azione);
+    color: var(--su-azione);
+}
+.dove__controlli button:disabled {
+    opacity: 0.38;
+    cursor: default;
 }
 .dove__legenda {
     display: flex;
@@ -2802,12 +2968,25 @@ body:not(:has(.testata--sopra)) main {
     flex-wrap: wrap;
     gap: 10px 16px;
 }
-.dove__legenda-voci > span {
+.dove__legenda-voci > span,
+.dove__legenda-voci > a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--inchiostro);
+    color: var(--inchiostro-2);
     font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s var(--esci);
+}
+.dove__legenda-voci > a:hover {
+    color: var(--accento-testo);
+}
+.dove__legenda-voci > a:hover .dove__legenda-punto--sec {
+    background: var(--azione);
+}
+.dove__legenda-voci > .dove__legenda-voce--attiva {
+    color: var(--azione);
+    font-weight: 700;
 }
 .dove__legenda-punto {
     width: 7px;
@@ -2816,6 +2995,10 @@ body:not(:has(.testata--sopra)) main {
     transform: rotate(45deg);
     background: var(--azione);
     flex: none;
+    transition: background-color 0.2s var(--esci);
+}
+.dove__legenda-punto--sec {
+    background: rgba(17, 17, 17, 0.35);
 }
 .dove__legenda-campo {
     width: 14px;
@@ -4276,28 +4459,18 @@ input[data-esaurita] + .pd-formato {
     .dove__azioni {
         margin-top: 22px;
     }
-    .dove__toponimo {
-        font-size: 10px;
+    .dove__palco {
+        aspect-ratio: 280 / 250;
+        min-height: 290px;
     }
-    .dove__toponimo--minor {
-        font-size: 8.8px;
-    }
-    .dove__scala .dove__coord {
-        display: none;
-    }
-    .dove__pin-corpo {
-        transform-box: fill-box;
-        transform-origin: 50% 100%;
-        transform: scale(1.14);
-    }
-    .dove__pin:hover .dove__pin-corpo,
-    .dove__pin:focus-visible .dove__pin-corpo {
-        transform: translateY(-1.5px) scale(1.14);
+    .dove__controlli button {
+        width: 38px;
+        height: 38px;
     }
     .dove__legenda {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: 10px;
         padding: 12px 14px;
         font-size: 0.75rem;
     }
