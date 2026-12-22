@@ -198,4 +198,127 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
     voci.forEach(function (v) { io.observe(v); });
   });
+
+  // Mappa territoriale: lente luminosa che rivela campi e rogge al passaggio
+  document.querySelectorAll('[data-mappa-luce]').forEach(function (svg) {
+    var vbDesktop = svg.getAttribute('viewBox');
+    var vbMobile = svg.getAttribute('data-vb-mobile');
+    var mobili = Array.prototype.slice.call(svg.querySelectorAll('[data-pos-mobile]')).map(function (el) {
+      return { el: el, desk: el.getAttribute('transform') || '', mob: el.getAttribute('data-pos-mobile') };
+    });
+    if (vbDesktop && vbMobile && window.matchMedia) {
+      var mqMappa = window.matchMedia('(max-width: 600px)');
+      var applicaMappa = function (e) {
+        var isMob = e.matches;
+        svg.setAttribute('viewBox', isMob ? vbMobile : vbDesktop);
+        mobili.forEach(function (m) {
+          m.el.setAttribute('transform', isMob ? m.mob : m.desk);
+        });
+      };
+      applicaMappa(mqMappa);
+      if (mqMappa.addEventListener) mqMappa.addEventListener('change', applicaMappa);
+      else if (mqMappa.addListener) mqMappa.addListener(applicaMappa);
+    }
+
+    var cerchio = svg.querySelector('.dove__lente-cerchio');
+    if (!cerchio || riduci) return;
+    var tx = -200, ty = -200, cx = -200, cy = -200;
+    var tr = 95, cr = 95, raf = 0;
+
+    var toSvg = function (clientX, clientY) {
+      var ctm = svg.getScreenCTM && svg.getScreenCTM();
+      if (ctm) {
+        var pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        var p = pt.matrixTransform(ctm.inverse());
+        return { x: p.x, y: p.y };
+      }
+      var r = svg.getBoundingClientRect();
+      var vb = svg.viewBox.baseVal;
+      return {
+        x: vb.x + ((clientX - r.left) / r.width) * vb.width,
+        y: vb.y + ((clientY - r.top) / r.height) * vb.height
+      };
+    };
+
+    var passo = function () {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      cr += (tr - cr) * 0.16;
+      cerchio.setAttribute('cx', cx.toFixed(1));
+      cerchio.setAttribute('cy', cy.toFixed(1));
+      cerchio.setAttribute('r', cr.toFixed(1));
+      if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25 || Math.abs(tr - cr) > 0.25) {
+        raf = requestAnimationFrame(passo);
+      } else {
+        raf = 0;
+      }
+    };
+
+    var avvia = function () {
+      if (!raf) raf = requestAnimationFrame(passo);
+    };
+
+    svg.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (svg.classList.contains('is-focus-pin')) return;
+      var p = toSvg(e.clientX, e.clientY);
+      if (!svg.classList.contains('is-attiva')) { cx = p.x; cy = p.y; }
+      tx = p.x; ty = p.y;
+      tr = 95;
+      svg.classList.add('is-attiva');
+      avvia();
+    });
+
+    svg.addEventListener('pointerleave', function () {
+      svg.classList.remove('is-attiva', 'is-focus-pin');
+      tr = 95;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    });
+
+    svg.querySelectorAll('.dove__pin').forEach(function (pin) {
+      var attivaPin = function () {
+        var px = parseFloat(pin.getAttribute('data-pin-x'));
+        var py = parseFloat(pin.getAttribute('data-pin-y'));
+        if (!isNaN(px) && !isNaN(py)) {
+          if (!svg.classList.contains('is-attiva') && !svg.classList.contains('is-focus-pin')) {
+            cx = px; cy = py;
+          }
+          tx = px; ty = py; tr = 128;
+        }
+        svg.classList.add('is-focus-pin');
+        avvia();
+      };
+      var lasciaPin = function () {
+        svg.classList.remove('is-focus-pin');
+        tr = 95;
+        avvia();
+      };
+      pin.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') attivaPin(); });
+      pin.addEventListener('focusin', attivaPin);
+      pin.addEventListener('pointerleave', lasciaPin);
+      pin.addEventListener('focusout', lasciaPin);
+      if (!pin.classList.contains('dove__pin--link')) {
+        pin.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (svg.classList.contains('is-focus-pin')) {
+            svg.classList.remove('is-focus-pin', 'is-attiva');
+            tr = 95;
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          } else {
+            attivaPin();
+          }
+        });
+      }
+    });
+
+    svg.addEventListener('click', function (e) {
+      if (!e.target.closest('.dove__pin') && svg.classList.contains('is-focus-pin')) {
+        svg.classList.remove('is-focus-pin', 'is-attiva');
+        tr = 95;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+    });
+  });
 })();

@@ -2455,6 +2455,381 @@ body:not(:has(.testata--sopra)) main {
     display: block;
     filter: saturate(0.75) contrast(0.98);
 }
+.dove__mappa--svg,
+.pagina-toc__corpo .dove__mappa--svg {
+    min-height: 0;
+    background: var(--carta);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+.dove__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+}
+.dove__parcella {
+    stroke: rgba(21, 128, 61, 0.22);
+    stroke-width: 0.65;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__parcella--a {
+    fill: rgba(22, 163, 74, 0.065);
+}
+.dove__parcella--b {
+    fill: rgba(22, 163, 74, 0.11);
+}
+.dove__parcella--solchi {
+    fill: url(#dove-solchi-base);
+}
+.dove__campi-luce {
+    opacity: 0;
+    transition: opacity 0.35s var(--esci);
+    pointer-events: none;
+}
+.dove__svg.is-attiva .dove__campi-luce,
+.dove__svg.is-focus-pin .dove__campi-luce {
+    opacity: 1;
+}
+.dove__parcella-viva {
+    stroke: rgba(21, 128, 61, 0.72);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__parcella-viva--a {
+    fill: rgba(22, 163, 74, 0.18);
+}
+.dove__parcella-viva--b {
+    fill: rgba(22, 163, 74, 0.27);
+}
+.dove__parcella-viva--solchi {
+    fill: url(#dove-solchi-vivo);
+}
+.dove__canali-vivi {
+    fill: none;
+    stroke: rgba(22, 163, 74, 0.72);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__acqua-aree {
+    fill: #eef3f5;
+    stroke: none;
+}
+.dove__acqua-linee {
+    fill: none;
+    stroke: #cfdce2;
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__sentieri {
+    fill: none;
+    stroke: #d4d4d4;
+    stroke-width: 0.55;
+    stroke-dasharray: 2 2.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__edifici-osm {
+    fill: #efefef;
+    stroke: #d8d8d8;
+    stroke-width: 0.4;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__strade-locali {
+    fill: none;
+    stroke: #525252;
+    stroke-width: 0.72;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__ferrovia {
+    fill: none;
+    stroke: #9ca3af;
+    stroke-width: 0.8;
+    stroke-dasharray: 3.5 3;
+    vector-effect: non-scaling-stroke;
+}
+.dove__strade-principali-fondo {
+    fill: none;
+    stroke: var(--carta);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__strade-principali {
+    fill: none;
+    stroke: var(--inchiostro);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.dove__rotta {
+    fill: none;
+    stroke: rgba(21, 128, 61, 0.36);
+    stroke-width: 1.15;
+    stroke-dasharray: 2 4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transition:
+        stroke 0.3s var(--esci),
+        stroke-width 0.3s var(--esci);
+}
+.dove__svg.is-focus-pin .dove__rotta {
+    stroke: var(--azione);
+    stroke-width: 1.5;
+}
+.dove__pin {
+    cursor: default;
+    outline: none;
+}
+.dove__pin--link {
+    cursor: pointer;
+}
+.dove__pin-anello {
+    fill: rgba(22, 163, 74, 0);
+    stroke: rgba(21, 128, 61, 0.32);
+    stroke-width: 0.85;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+        transform 0.28s var(--esci),
+        stroke 0.22s var(--esci),
+        fill 0.22s var(--esci);
+}
+.dove__pin-punto {
+    fill: var(--azione);
+    stroke: var(--carta);
+    stroke-width: 1.4;
+    paint-order: stroke;
+    transition: fill 0.22s var(--esci);
+}
+.dove__pin-corpo {
+    filter: drop-shadow(0 2px 4px rgba(17, 17, 17, 0.1));
+    transition:
+        transform 0.28s var(--esci),
+        filter 0.28s var(--esci);
+}
+.dove__pin-stelo {
+    stroke: var(--azione);
+    stroke-width: 1.1;
+    stroke-linecap: butt;
+    vector-effect: non-scaling-stroke;
+    transition:
+        stroke 0.22s var(--esci),
+        stroke-width 0.22s var(--esci);
+}
+.dove__toponimo {
+    font-family: var(--titoli);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--inchiostro);
+    paint-order: stroke;
+    stroke: var(--carta);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+.dove__toponimo--minor {
+    font-size: 7.8px;
+    fill: var(--inchiostro-2);
+}
+.dove__pin-targa {
+    fill: var(--carta);
+    stroke: none;
+    transition: fill 0.22s var(--esci);
+}
+.dove__pin-bordo {
+    fill: none;
+    stroke: var(--azione);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+    transition:
+        stroke 0.22s var(--esci),
+        stroke-width 0.22s var(--esci);
+}
+.dove__pin-vano {
+    fill: rgba(22, 163, 74, 0.08);
+    transition: fill 0.22s var(--esci);
+}
+.dove__pin-div {
+    stroke: rgba(21, 128, 61, 0.28);
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.22s var(--esci);
+}
+.dove__pin-icona {
+    fill: none;
+    stroke: var(--accento);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.22s var(--esci);
+}
+.dove__pin-testo {
+    fill: var(--inchiostro);
+    font-family: var(--testo);
+    font-size: 7.6px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: fill 0.22s var(--esci);
+}
+.dove__pin-freccia {
+    fill: none;
+    stroke: var(--azione);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition:
+        stroke 0.22s var(--esci),
+        transform 0.28s var(--esci);
+}
+.dove__pin:hover .dove__pin-corpo,
+.dove__pin:focus-visible .dove__pin-corpo {
+    transform: translateY(-1.5px);
+    filter: drop-shadow(0 5px 10px rgba(21, 128, 61, 0.22));
+}
+.dove__pin:hover .dove__pin-stelo,
+.dove__pin:focus-visible .dove__pin-stelo {
+    stroke: var(--azione-hover);
+    stroke-width: 1.5;
+}
+.dove__pin:hover .dove__pin-anello,
+.dove__pin:focus-visible .dove__pin-anello {
+    transform: scale(1.32);
+    stroke: var(--azione);
+    fill: rgba(22, 163, 74, 0.12);
+}
+.dove__pin:hover .dove__pin-punto,
+.dove__pin:focus-visible .dove__pin-punto {
+    fill: var(--azione-hover);
+}
+.dove__pin:hover .dove__pin-targa,
+.dove__pin:focus-visible .dove__pin-targa {
+    fill: var(--azione);
+}
+.dove__pin:hover .dove__pin-bordo,
+.dove__pin:focus-visible .dove__pin-bordo {
+    stroke: var(--azione);
+}
+.dove__pin:focus-visible .dove__pin-bordo {
+    stroke: var(--inchiostro);
+    stroke-width: 1.5;
+}
+.dove__pin:hover .dove__pin-vano,
+.dove__pin:focus-visible .dove__pin-vano {
+    fill: rgba(255, 255, 255, 0.14);
+}
+.dove__pin:hover .dove__pin-div,
+.dove__pin:focus-visible .dove__pin-div {
+    stroke: rgba(255, 255, 255, 0.32);
+}
+.dove__pin:hover .dove__pin-icona,
+.dove__pin:focus-visible .dove__pin-icona,
+.dove__pin:hover .dove__pin-freccia,
+.dove__pin:focus-visible .dove__pin-freccia {
+    stroke: var(--carta);
+}
+.dove__pin:hover .dove__pin-freccia,
+.dove__pin:focus-visible .dove__pin-freccia {
+    transform: translate(1.4px, -1.4px);
+}
+.dove__pin:hover .dove__pin-testo,
+.dove__pin:focus-visible .dove__pin-testo {
+    fill: var(--carta);
+}
+.dove__nord polygon {
+    fill: var(--inchiostro);
+}
+.dove__nord .dove__nord-sud {
+    fill: #c8c8c8;
+}
+.dove__nord text {
+    font-family: var(--titoli);
+    font-size: 7.2px;
+    letter-spacing: 0.14em;
+    fill: var(--inchiostro-2);
+}
+.dove__scala line {
+    stroke: var(--inchiostro-2);
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+}
+.dove__scala text {
+    font-family: var(--testo);
+    font-size: 6.4px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    fill: var(--inchiostro-2);
+}
+.dove__scala .dove__coord {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    fill: #777777;
+}
+.dove__legenda {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 11px 18px;
+    border-top: 1px solid var(--linea);
+    background: var(--carta);
+    font-size: 0.8125rem;
+    color: var(--inchiostro-2);
+}
+.dove__legenda-luogo {
+    letter-spacing: 0.01em;
+}
+.dove__legenda-voci {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+.dove__legenda-voci > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--inchiostro);
+    font-weight: 500;
+}
+.dove__legenda-punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 0;
+    transform: rotate(45deg);
+    background: var(--azione);
+    flex: none;
+}
+.dove__legenda-campo {
+    width: 14px;
+    height: 10px;
+    border: 1px solid var(--azione);
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(22, 163, 74, 0.16),
+        rgba(22, 163, 74, 0.16) 2px,
+        rgba(21, 128, 61, 0.36) 2px,
+        rgba(21, 128, 61, 0.36) 3px
+    );
+    flex: none;
+}
 
 /* mercatini */
 .mercatini {
@@ -3831,6 +4206,9 @@ input[data-esaurita] + .pd-formato {
     .dove__mappa iframe {
         min-height: 320px;
     }
+    .dove__mappa--svg {
+        min-height: 0;
+    }
     .contatti {
         grid-template-columns: 1fr;
     }
@@ -3889,6 +4267,48 @@ input[data-esaurita] + .pd-formato {
 }
 
 @media (max-width: 600px) {
+    .pagina-toc__corpo .dove {
+        border-radius: var(--r-m);
+    }
+    .pagina-toc__corpo .dove__info {
+        padding: 20px 18px;
+    }
+    .dove__azioni {
+        margin-top: 22px;
+    }
+    .dove__toponimo {
+        font-size: 10px;
+    }
+    .dove__toponimo--minor {
+        font-size: 8.8px;
+    }
+    .dove__scala .dove__coord {
+        display: none;
+    }
+    .dove__pin-corpo {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        transform: scale(1.14);
+    }
+    .dove__pin:hover .dove__pin-corpo,
+    .dove__pin:focus-visible .dove__pin-corpo {
+        transform: translateY(-1.5px) scale(1.14);
+    }
+    .dove__legenda {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px;
+        font-size: 0.75rem;
+    }
+    .dove__legenda-voci {
+        order: -1;
+        gap: 8px 14px;
+    }
+    .dove__legenda-luogo {
+        font-size: 0.6875rem;
+        color: var(--inchiostro-3);
+    }
     .pd-voci {
         grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
         gap: 18px 20px;
@@ -4302,11 +4722,33 @@ input[data-esaurita] + .pd-formato {
     }
 }
 
+@media (max-width: 480px) {
+    .dove__azioni .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}
+
 @media (max-width: 360px) {
     .apertura__azioni .btn {
         padding: 0 8px;
         font-size: 0.6875rem;
         gap: 5px;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .dove__parcella {
+        stroke: rgba(21, 128, 61, 0.36);
+    }
+    .dove__parcella--a {
+        fill: rgba(22, 163, 74, 0.11);
+    }
+    .dove__parcella--b {
+        fill: rgba(22, 163, 74, 0.18);
+    }
+    .dove__rotta {
+        stroke: rgba(21, 128, 61, 0.5);
     }
 }
 
