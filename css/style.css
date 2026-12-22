@@ -744,11 +744,29 @@ body:not(:has(.testata--sopra)) main {
     }
 }
 
-/* telefoni bassi: orizzonte più su, così il testo non copre la mietitrebbia */
-@media (max-width: 760px) and (max-height: 740px) and (orientation: portrait) {
+/* telefoni bassi, compreso l'iPhone con le barre di Safari aperte (circa 393x695):
+   l'orizzonte sta il più in basso possibile, per lasciare spazio al titolo.
+   310px = testo, pulsanti e social più la mietitrebbia; il video è alto quanto
+   basta per arrivare in fondo, così le ruote restano sopra il testo */
+@media (max-width: 760px) and (max-height: 780px) and (orientation: portrait) {
     .apertura {
-        --orizzonte: calc(var(--alta) * 0.445);
-        --video-h: calc(var(--alta) * 0.915);
+        --orizzonte: max(var(--alta) * 0.445, var(--alta) - 310px);
+        --video-h: calc((var(--alta) - var(--orizzonte)) * 1.65);
+    }
+    .apertura__testo {
+        padding-bottom: 4px;
+    }
+    .apertura__invito {
+        gap: 12px;
+    }
+    .apertura p {
+        line-height: 1.35;
+    }
+    .apertura__azioni .btn {
+        min-height: 44px;
+    }
+    .apertura__fondo {
+        margin-top: 2px;
     }
 }
 
