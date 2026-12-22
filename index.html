@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/logo-pavan.png">
   <link rel="preload" href="assets/fonts/castoro-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/open-sauce-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -39,7 +39,7 @@
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8z"/></symbol>
 </svg>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testata testata--sopra">
+<header class="testata testata--sopra testata--cielo">
   <div class="contenitore testata__riga">
     <a class="marchio" href="index.html">
       <img class="marchio__scuro" src="assets/img/logo-pavan.png" alt="Pavan, azienda agricola dal 1962" width="640" height="436">
@@ -72,19 +72,24 @@
       <source src="assets/video/apertura.mp4" type="video/mp4">
     </video>
   </div>
+  <!-- Il titolo sta nel cielo del video e viene tagliato all'orizzonte (vedi "Apertura" in css/style.css) -->
+  <div class="apertura__cielo">
+    <h1><span class="apertura__riga"><span>Dal riso</span> <span>rosso</span></span> <span class="apertura__riga"><span>al riso</span> <span>bianco</span></span></h1>
+  </div>
   <div class="contenitore apertura__testo">
-    <h1>Dal riso rosso al riso bianco</h1>
-    <p>Seminiamo il riso nei nostri campi, lo essicchiamo nella nostra riseria e lo vendiamo nel nostro negozio. Lo fa la stessa famiglia da quattro generazioni.</p>
+    <div class="apertura__invito">
+      <p>Seminiamo il riso nei nostri campi, lo essicchiamo nella nostra riseria e lo vendiamo nel nostro negozio. Lo fa la stessa famiglia da quattro generazioni.</p>
+      <div class="apertura__azioni">
+        <a class="btn" href="shop.html">Vai allo shop <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+        <a class="btn btn--chiaro apertura__scendi" href="#t-scaffale">Scopri di più <svg class="icona" aria-hidden="true"><use href="#i-giu"/></svg></a>
+      </div>
+    </div>
     <div class="apertura__fondo">
       <div class="apertura__social" aria-label="Seguici sui social">
         <!-- Sostituire gli href con i profili ufficiali dell'Azienda Agricola Pavan -->
         <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg></a>
         <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg class="icona" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
         <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icona" aria-hidden="true"><use href="#i-facebook"/></svg></a>
-      </div>
-      <div class="apertura__azioni">
-        <a class="btn" href="shop.html">Vai allo shop <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
-        <a class="btn btn--chiaro apertura__scendi" href="#t-scaffale">Scopri di più <svg class="icona" aria-hidden="true"><use href="#i-giu"/></svg></a>
       </div>
       <button class="icona-btn apertura__video-btn" type="button" aria-pressed="false" aria-label="Metti in pausa il video">
         <svg class="icona icona-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icona icona-play" aria-hidden="true"><use href="#i-play"/></svg>
@@ -228,7 +233,8 @@
       <h2 id="t-contatti">Contatti</h2>
       <p class="contatti__intro">Per un ordine, per le bomboniere o solo per sapere quando passare: chiamaci o scrivici.</p>
       <ul class="recapiti contatti__lista">
-        <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Azienda e negozio</b><span>Via Giacomo Matteotti 36, 28070 Garbagna Novarese (NO)</span></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Negozio</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Via Giacomo Matteotti 36, 28070 Garbagna Novarese (NO)</a></div></li>
+        <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Riseria</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Mulino+2,+28060+Orfengo,+Casalino+NO" target="_blank" rel="noopener">Via Mulino 2, 28060 Orfengo, Casalino (NO)</a></div></li>
         <li><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><b>Telefono</b><a href="tel:+393483648609">348 364 8609</a></div></li>
         <li><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></div></li>
         <li><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><b>Orari del negozio</b>
@@ -238,10 +244,6 @@
             </table></div></li>
         <li><svg class="icona" aria-hidden="true"><use href="#i-calendario"/></svg><div><b>Ai mercatini</b><span>Da settembre a maggio a Torino, Savona, Arona, Saronno e Chiavari. <a href="negozio.html#mercatini">Vedi il calendario</a></span></div></li>
       </ul>
-      <div class="dove__azioni">
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Indicazioni stradali <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
-        <a class="btn btn--bordo" href="tel:+393483648609">Chiama</a>
-      </div>
     </div>
     <form class="modulo" data-modulo-email novalidate>
       <h3>Scrivici</h3>

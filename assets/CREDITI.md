@@ -20,3 +20,7 @@ gratuita di Wix (prefisso 11062b), non è una foto dell'azienda. Sostituirla qua
 
 Gli autori sono citati nel piè di pagina (riseria) e nella didascalia della riseria.
 Quando l'azienda fornisce video e foto proprie, sostituire questi file e togliere i crediti.
+
+## Font (ripresi dalla confezione del riso)
+- Open Sauce One: lo stesso della confezione. SIL Open Font License 1.1.
+- Satisfy (non è quello della confezione): corsivo delle scritte sopra i titoli. Apache License 2.0.
