@@ -3874,6 +3874,10 @@ input[data-esaurita] + .pd-formato {
 }
 
 @media (max-width: 760px) {
+    /* La mietitrebbia sta poco a sinistra del centro del video: qui la riporta al centro */
+    .apertura__media video {
+        object-position: 43% center;
+    }
     .apertura__fondo {
         display: flex;
         flex-wrap: wrap;
