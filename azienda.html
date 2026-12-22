@@ -131,23 +131,15 @@
         <div class="dove">
           <div class="dove__info">
             <ul class="recapiti">
-              <li><svg class="icona" aria-hidden="true"><use href="#i-posizione"/></svg><div><b>Indirizzo del punto vendita</b><span>Via Giacomo Matteotti 36<br>28070 Garbagna Novarese (NO)</span></div></li>
-              <li><svg class="icona" aria-hidden="true"><use href="#i-orologio"/></svg><div><b>Orari del negozio</b>
-                <table class="orari">
-                  <tr><th scope="row">Lun-ven</th><td>9-12:30 e 15-19</td></tr>
-                  <tr><th scope="row">Sabato</th><td>chiama per info</td></tr>
-                </table></div></li>
               <li><svg class="icona" aria-hidden="true"><use href="#i-telefono"/></svg><div><b>Telefono</b><a href="tel:+393483648609">348 364 8609</a></div></li>
               <li><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg><div><b>Email</b><a href="mailto:risopavan@gmail.com">risopavan@gmail.com</a></div></li>
             </ul>
             <div class="dove__azioni">
-              <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO" target="_blank" rel="noopener">Indicazioni stradali <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
-              <a class="btn btn--bordo" href="tel:+393483648609">Chiama</a>
+              <a class="btn" href="shop.html">Vai allo shop online <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+              <a class="btn btn--bordo" href="negozio.html">Scopri il negozio</a>
             </div>
           </div>
-          <div class="dove__mappa">
-            <iframe src="https://www.google.com/maps?q=Via+Giacomo+Matteotti+36,+28070+Garbagna+Novarese+NO&output=embed" title="Mappa: Via Giacomo Matteotti 36, Garbagna Novarese" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
+          <div class="dove__mappa dove__mappa--svg" data-mappa-territorio="azienda"></div>
         </div>
       </section>
     </div>
@@ -193,6 +185,7 @@
   </div>
 </footer>
 
+<script src="js/mappa.js"></script>
 <script src="js/site.js"></script>
 <script src="https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js"></script>
 <script src="js/shop.js"></script>
