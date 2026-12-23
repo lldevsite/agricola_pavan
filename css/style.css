@@ -561,6 +561,7 @@ body:not(:has(.testata--sopra)) main {
     position: absolute;
     inset: 0 0 auto;
     height: var(--orizzonte);
+    padding-inline: var(--margine);
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -607,6 +608,16 @@ body:not(:has(.testata--sopra)) main {
     opacity: 0.92;
 }
 .apertura__parola {
+    display: inline-flex;
+    align-items: flex-end;
+    column-gap: 0.22em;
+}
+.apertura__voce {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.apertura__termine {
     position: relative;
     z-index: 0;
     display: block;
@@ -683,11 +694,32 @@ body:not(:has(.testata--sopra)) main {
     transform: translateY(3px);
 }
 
+@media (max-width: 900px) {
+    .apertura {
+        --corpo: min(clamp(2.4rem, 9.4vw, 6rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 16px - var(--alta) * 0.03) / 2.12);
+    }
+    .apertura__riga--prima {
+        padding-left: 0;
+    }
+    .apertura__riga--seconda {
+        padding-left: 0.5em;
+    }
+}
+
 @media (max-width: 760px) {
     .apertura {
         --orizzonte: calc(var(--alta) * 0.535);
         --video-h: max(56.25vw, var(--alta) * 0.8);
         --alzata: calc(var(--video-h) * 0.045);
+    }
+    .apertura::after {
+        inset: 52% 0 0;
+        background: linear-gradient(
+            0deg,
+            rgba(var(--scuro-ombra), 0.66) 0%,
+            rgba(var(--scuro-ombra), 0.36) 58%,
+            rgba(var(--scuro-ombra), 0) 100%
+        );
     }
     .apertura__invito {
         flex-direction: column;
@@ -698,38 +730,27 @@ body:not(:has(.testata--sopra)) main {
         font-size: 1rem;
         line-height: 1.45;
     }
+    .apertura__azioni {
+        width: 100%;
+    }
     .apertura__azioni .btn {
         flex: 1;
         justify-content: center;
-        padding: 0 10px;
+        min-height: 44px;
+        padding: 0 12px;
         gap: 8px;
         font-size: 0.8125rem;
         letter-spacing: 0.03em;
         white-space: nowrap;
     }
     .apertura__fondo {
-        margin-top: 6px;
-    }
-}
-
-@media (max-width: 900px) {
-    .apertura {
-        --corpo: min(clamp(2.4rem, 10vw, 6rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 16px - var(--alta) * 0.03) / 2.12);
-    }
-    .apertura__riga--prima {
-        padding-left: 0;
-    }
-    .apertura__riga--seconda {
-        padding-left: 0.5em;
+        margin-top: 8px;
     }
 }
 
 @media (max-width: 600px) {
     .apertura {
-        --corpo: min(clamp(2rem, 11vw, 4.25rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 12px - var(--alta) * 0.02) / 2.12);
-    }
-    .apertura__riga--prima {
-        padding-left: 0;
+        --corpo: min(clamp(1.85rem, 10.2vw, 4rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 12px - var(--alta) * 0.02) / 2.12);
     }
     .apertura__riga--seconda {
         padding-left: 0.35em;
@@ -737,6 +758,33 @@ body:not(:has(.testata--sopra)) main {
     .apertura__raccordo {
         font-size: 0.5em;
         margin-bottom: -0.36em;
+    }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+    .apertura {
+        --corpo: min(19.5vw, (var(--orizzonte) - var(--alzata) - var(--testata) - 14px - var(--alta) * 0.02) / 4.45);
+    }
+    .apertura__riga--prima {
+        padding-left: 0;
+    }
+    .apertura__riga--seconda {
+        padding-left: 0.42em;
+        margin-top: 0.22em;
+    }
+    .apertura__raccordo {
+        font-size: 0.48em;
+        margin: 0 0 -0.34em 0.04em;
+    }
+    .apertura__parola {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .apertura__termine {
+        line-height: 0.84;
+    }
+    .apertura__voce + .apertura__voce .apertura__raccordo {
+        margin-top: 0.22em;
     }
 }
 
@@ -767,13 +815,25 @@ body:not(:has(.testata--sopra)) main {
         gap: 12px;
     }
     .apertura p {
+        font-size: 0.9375rem;
         line-height: 1.35;
-    }
-    .apertura__azioni .btn {
-        min-height: 44px;
     }
     .apertura__fondo {
         margin-top: 2px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .apertura {
+        --alta: max(100svh, 440px);
+        --piede: 120px;
+        --orizzonte: calc(var(--alta) * 0.48);
+    }
+    .apertura p {
+        display: none;
+    }
+    .apertura__fondo {
+        margin-top: 4px;
     }
 }
 
@@ -4607,21 +4667,6 @@ input[data-esaurita] + .pd-formato {
     }
     .varieta {
         grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 760px) {
-    .apertura__fondo {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-    }
-    .apertura__azioni {
-        order: -1;
-        width: 100%;
-        justify-content: center;
     }
 }
 
