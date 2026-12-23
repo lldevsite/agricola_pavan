@@ -1,7 +1,7 @@
 /* =========================================================
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
-   Open Sauce One per titoli e testo, Buffalo per il corsivo
+   Open Sauce One per titoli e testo, Satisfy per il corsivo
    (occhielli di sezione e accenti nella hero).
    ========================================================= */
 
@@ -32,16 +32,6 @@
     font-weight: 700;
     font-display: swap;
     src: url("../assets/fonts/open-sauce-one-700.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Buffalo";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src:
-        url("../assets/fonts/buffalo.woff2") format("woff2"),
-        url("../assets/fonts/buffalo.otf") format("opentype"),
-        url("../assets/fonts/buffalo.ttf") format("truetype");
 }
 @font-face {
     font-family: "Satisfy";
@@ -82,7 +72,7 @@
 
     --titoli: "Open Sauce One", "Segoe UI", sans-serif;
     --testo: "Open Sauce One", "Segoe UI", sans-serif;
-    --a-mano: "Buffalo", "Satisfy", cursive;
+    --a-mano: "Satisfy", cursive;
 
     --r-s: 4px;
     --r-m: 10px;
