@@ -50,6 +50,18 @@
   // Modulo contatti: prepara una email già scritta (il sito non ha un server)
   var modulo = document.querySelector('[data-modulo-email]');
   if (modulo) {
+    // Oggetto preselezionato: dalle altre pagine con ?oggetto=..., in questa con data-oggetto sul link
+    var scegliOggetto = function (chiave) {
+      var select = modulo.elements.oggetto;
+      var esiste = Array.prototype.some.call(select.options, function (o) { return o.value === chiave; });
+      if (esiste) select.value = chiave;
+    };
+    scegliOggetto(new URLSearchParams(window.location.search).get('oggetto'));
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-oggetto]');
+      if (link) scegliOggetto(link.dataset.oggetto);
+    });
+
     var errore = function (campo, testo) {
       var box = document.getElementById(campo.id + '-errore');
       campo.setAttribute('aria-invalid', testo ? 'true' : 'false');
@@ -58,7 +70,7 @@
     modulo.addEventListener('submit', function (e) {
       e.preventDefault();
       var nome = modulo.elements.nome, email = modulo.elements.email, msg = modulo.elements.messaggio;
-      var tel = modulo.elements.telefono, arg = modulo.elements.argomento;
+      var tel = modulo.elements.telefono, scelta = modulo.elements.oggetto.selectedOptions[0];
       var primo = null;
       errore(nome, nome.value.trim() ? '' : 'Scrivi il tuo nome.');
       if (!nome.value.trim()) primo = primo || nome;
@@ -69,7 +81,7 @@
       if (!msg.value.trim()) primo = primo || msg;
       if (primo) { primo.focus(); return; }
 
-      var oggetto = (arg && arg.value ? arg.value : 'Informazioni') + ' - ' + nome.value.trim();
+      var oggetto = (scelta ? scelta.text : 'Richiesta generale') + ' - ' + nome.value.trim();
       var corpo = msg.value.trim() + '\n\n' + nome.value.trim() + '\n' + email.value.trim() + (tel && tel.value.trim() ? '\nTel. ' + tel.value.trim() : '');
       window.location.href = 'mailto:risopavan@gmail.com?subject=' + encodeURIComponent(oggetto) + '&body=' + encodeURIComponent(corpo);
     });

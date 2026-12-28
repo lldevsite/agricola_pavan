@@ -297,6 +297,13 @@ p {
     background: var(--inchiostro);
     color: var(--carta);
 }
+.btn--bianco {
+    background: #ffffff;
+    color: var(--azione-hover);
+}
+.btn--bianco:hover {
+    background: rgba(255, 255, 255, 0.88);
+}
 .link-freccia {
     display: inline-flex;
     align-items: center;
@@ -1540,6 +1547,51 @@ body:not(:has(.testata--sopra)) main {
     line-height: 1.2;
     letter-spacing: -0.01em;
     color: #fff;
+}
+
+/* ---------- Banner confezioni regalo (home e shop) ---------- */
+.regalo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    overflow: hidden;
+    border-radius: var(--r-l);
+    background: var(--azione-hover);
+    color: #ffffff;
+}
+.regalo__foto {
+    position: relative;
+    min-height: 480px;
+}
+.regalo__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 80%;
+}
+.regalo__testo {
+    align-self: center;
+    padding: clamp(28px, 4.5vw, 60px);
+}
+.regalo .occhietto {
+    color: inherit;
+}
+.regalo__testo p {
+    margin-top: 16px;
+    max-width: 50ch;
+}
+.regalo__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.regalo__testo .regalo__nota {
+    font-size: 0.875rem;
+}
+.regalo :focus-visible {
+    outline-color: #ffffff;
 }
 
 /* ---------- Schede prodotto ---------- */
@@ -4443,8 +4495,13 @@ input[data-esaurita] + .pd-formato {
     }
     .racconto,
     .racconto--invertito,
-    .razza {
+    .razza,
+    .regalo {
         grid-template-columns: 1fr;
+    }
+    .regalo__foto {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
     }
     .racconto--invertito .racconto__testo {
         order: 0;
@@ -4924,6 +4981,17 @@ input[data-esaurita] + .pd-formato {
     }
     .due-campi {
         grid-template-columns: 1fr;
+    }
+    .regalo .occhietto {
+        font-size: 1.5rem;
+    }
+    .regalo__azioni .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+        padding-inline: 12px;
+        font-size: 0.8125rem;
+        line-height: 1.25;
+        letter-spacing: 0.03em;
     }
     .pagina-toc__corpo .dove__info .recapiti {
         grid-template-columns: 1fr;
