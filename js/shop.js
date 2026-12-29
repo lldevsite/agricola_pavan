@@ -746,23 +746,22 @@ var METAFIELD_SCHEDA = [
         (foto.length ? '<img src="' + esc(fotoGrande(foto[0].src)) + '" alt="' + esc(foto[0].altText || p.title) + '" data-foto-grande>' : ICONE.foto) +
       '</div>' +
       (foto.length > 1 ? '<div class="pd-miniature" role="group" aria-label="Foto del prodotto">' + foto.map(function (f, i) {
-        return '<button type="button" class="pd-miniatura" data-miniatura="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Foto ' + (i + 1) + ' di ' + foto.length + '">' +
+        return '<button type="button" class="pd-miniatura' + (f.width && f.width < 700 ? ' pd-miniatura--piccola' : '') + '" data-miniatura="' + i + '" aria-pressed="' + (i === 0) + '" aria-label="Foto ' + (i + 1) + ' di ' + foto.length + '">' +
           '<img src="' + esc(fotoGrande(f.src, 320)) + '" alt="" decoding="async"></button>';
       }).join('') + '</div>' : '') +
     '</div>';
 
     var scelte = opzioni.map(function (o, k) {
       return '<fieldset class="pd-scelta">' +
-        '<legend>' + esc(nomeOpzione(o.name)) + '</legend>' +
+        // con un'opzione sola "1kg / 500g" si spiega da sé: la scritta resta per chi usa un lettore di schermo
+        '<legend' + (unaOpzione ? ' class="nascosto"' : '') + '>' + esc(nomeOpzione(o.name)) + '</legend>' +
         '<div class="pd-formati">' + o.values.map(function (x) {
           var val = valoreOpzione(x);
           var v = variantePer(o.name, val);
           var idCampo = 'opz-' + k + '-' + val.replace(/\W+/g, '');
-          var prezzoV = unaOpzione && v ? formatta(importo(v.price)) : '';
           return '<input type="radio" class="nascosto" name="opz-' + k + '" id="' + idCampo + '" value="' + esc(val) + '" data-opzione="' + esc(o.name) + '"' +
               (scelta[o.name] === val ? ' checked' : '') + (v && !disponibile(v) ? ' data-esaurita' : '') + '>' +
-            '<label class="pd-formato" for="' + idCampo + '"><span>' + esc(val) + '</span>' +
-              (prezzoV ? '<small>' + prezzoV + '</small>' : '') + '</label>';
+            '<label class="pd-formato" for="' + idCampo + '">' + esc(val) + '</label>';
         }).join('') + '</div>' +
       '</fieldset>';
     }).join('');
@@ -770,19 +769,21 @@ var METAFIELD_SCHEDA = [
     var info = '<div class="pd-info">' +
       '<h1 class="pd-titolo">' + esc(p.title) + '</h1>' +
       (descr.sottotitolo ? '<p class="pd-apertura">' + esc(descr.sottotitolo) + '</p>' : '') +
-      '<p class="pd-prezzo"><span data-prezzo></span><s data-confronto hidden></s><small data-al-kg></small></p>' +
-      scelte +
-      '<div class="pd-quantita-riga">' +
-        '<span class="pd-etichetta" id="pd-q-label">Quantità</span>' +
-        '<div class="pd-quantita" role="group" aria-labelledby="pd-q-label">' +
-          '<button type="button" data-meno aria-label="Una confezione in meno"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
-          '<input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantità" data-quantita>' +
-          '<button type="button" data-piu aria-label="Una confezione in più"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>' +
+      // tutto l'acquisto in un riquadro: formato e prezzo, poi quantità e pulsante
+      '<div class="pd-acquisto">' +
+        '<div class="pd-riga">' + scelte +
+          '<p class="pd-prezzo"><span><b data-prezzo></b><s data-confronto hidden></s></span><small data-al-kg></small></p>' +
         '</div>' +
-        '<p class="pd-subtotale">Subtotale <strong data-subtotale></strong></p>' +
+        '<div class="pd-barra">' +
+          '<div class="pd-quantita" role="group" aria-label="Quantità">' +
+            '<button type="button" data-meno aria-label="Una confezione in meno"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>' +
+            '<input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantità" data-quantita>' +
+            '<button type="button" data-piu aria-label="Una confezione in più"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>' +
+          '</div>' +
+          '<button type="button" class="btn pd-compra" data-compra>' + ICONE_PD.carrello + '<span data-compra-testo></span><span class="pd-compra__totale" data-totale hidden></span></button>' +
+        '</div>' +
+        '<p class="pd-esito" data-esito role="status"></p>' +
       '</div>' +
-      '<button type="button" class="btn pd-compra" data-compra>' + ICONE_PD.carrello + '<span data-compra-testo>Aggiungi al carrello</span></button>' +
-      '<p class="pd-esito" data-esito role="status"></p>' +
       '<ul class="pd-fatti">' +
         '<li>' + ICONE_PD.piantina + '<span>Dalla famiglia Pavan, Garbagna Novarese</span></li>' +
         '<li>' + ICONE_PD.furgone + '<span>Consegna in 5-10 giorni lavorativi</span></li>' +
@@ -845,12 +846,15 @@ var METAFIELD_SCHEDA = [
       s.hidden = !(cf && pr && cf.valore > pr.valore);
       if (!s.hidden) s.textContent = formatta(cf);
       var kg = chili(v);
-      $('[data-al-kg]').textContent = kg && kg !== 1 && pr ? formatta({ valore: pr.valore / kg, valuta: pr.valuta }) + ' al kg' : (v && v.title !== 'Default Title' ? 'confezione da ' + v.title : '');
-      $('[data-subtotale]').textContent = pr ? formatta({ valore: pr.valore * quantita, valuta: pr.valuta }) : '';
+      $('[data-al-kg]').textContent = kg && kg !== 1 && pr ? formatta({ valore: pr.valore / kg, valuta: pr.valuta }) + ' al kg' : '';
 
       var ok = v && disponibile(v);
       btnCompra.disabled = !ok;
-      testoCompra.textContent = ok ? 'Aggiungi al carrello' : (tutteEsaurite ? 'Esaurito' : 'Formato esaurito');
+      testoCompra.innerHTML = ok ? 'Aggiungi<span class="pd-compra__lungo"> al carrello</span>' : (tutteEsaurite ? 'Esaurito' : 'Formato esaurito');
+      // il totale serve solo da due confezioni in su: con una è il prezzo scritto sopra
+      var totale = $('[data-totale]');
+      totale.hidden = !(ok && pr && quantita > 1);
+      totale.textContent = totale.hidden ? '' : formatta({ valore: pr.valore * quantita, valuta: pr.valuta });
 
       // la foto del formato scelto, se Shopify ne ha una
       if (v && v.image && imgGrande) {

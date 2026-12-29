@@ -2,8 +2,8 @@
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
    Open Sauce One per titoli e testo, Satisfy per il corsivo
-   (titoli di azienda, riseria e negozio, occhielli della home,
-   accenti nella frase della hero).
+   (titoli di azienda, riseria e negozio, nomi dei prodotti,
+   occhielli della home, accenti nella frase della hero).
    ========================================================= */
 
 @font-face {
@@ -1683,10 +1683,9 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 0;
-    background: var(--fondo);
-    border: 0;
-    border-radius: 0;
+    padding: 14px;
+    background: var(--fondo-2);
+    border-radius: var(--r-l);
     container-type: inline-size;
 }
 .scheda[hidden] {
@@ -1697,21 +1696,35 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .scheda__foto {
     position: relative;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--r-m);
-    background: var(--fondo-foto);
-    overflow: hidden;
+    aspect-ratio: 1 / 0.86;
+    max-height: 270px;
 }
+/* ombra d'appoggio sotto la scatola */
+.scheda__foto:not(.scheda__foto--vuota)::before {
+    content: "";
+    position: absolute;
+    inset: auto 14% -9px;
+    height: 22px;
+    background: radial-gradient(
+        closest-side,
+        rgba(var(--scuro-ombra), 0.24),
+        rgba(var(--scuro-ombra), 0)
+    );
+}
+/* le foto hanno il fondo bianco: "multiply" lo fa sparire sul grigio della scheda */
 .scheda__foto img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    left: 9%;
+    bottom: 0;
+    width: 82%;
+    height: 94%;
     object-fit: contain;
-    padding: 6%;
+    object-position: 50% 100%;
     mix-blend-mode: multiply;
-    transition: transform 0.8s var(--esci);
+    transition: transform 0.6s var(--esci);
 }
 .scheda:hover .scheda__foto img {
-    transform: scale(1.04);
+    transform: translateY(-6px);
 }
 .scheda__foto--vuota {
     display: grid;
@@ -1725,8 +1738,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .etichetta {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 0;
+    left: 0;
     z-index: 1;
     padding: 4px 10px;
     border: 1px solid var(--linea);
@@ -1751,14 +1764,14 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 14px 2px 0;
+    padding-top: 22px;
 }
 .scheda__titolo {
-    font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.125rem;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    padding-inline: 4px;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: 1.9375rem;
+    line-height: 1.15;
 }
 .scheda__titolo a {
     text-decoration: none;
@@ -1768,7 +1781,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--r-m);
+    border-radius: var(--r-l);
 }
 .scheda__sotto {
     display: -webkit-box;
@@ -1786,8 +1799,9 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 10px;
+    gap: 6px 10px;
     margin-top: 10px;
+    padding-inline: 4px;
 }
 .scheda__formati {
     position: relative;
@@ -1800,10 +1814,10 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .scheda__formati button {
     min-height: 30px;
     padding: 0 10px;
-    border: 1px solid var(--linea);
+    border: 1px solid transparent;
     border-radius: var(--r-s);
-    background: var(--carta);
-    color: var(--inchiostro);
+    background: transparent;
+    color: var(--inchiostro-2);
     font: 600 0.8125rem var(--testo);
     cursor: pointer;
     transition:
@@ -1812,13 +1826,12 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
         color 0.2s;
 }
 .scheda__formati button:hover {
-    border-color: var(--inchiostro);
+    color: var(--inchiostro);
 }
 .scheda__formati button[aria-pressed="true"] {
-    background: var(--inchiostro);
+    background: var(--carta);
     border-color: var(--inchiostro);
-    box-shadow: none;
-    color: var(--carta);
+    color: var(--inchiostro);
 }
 .scheda__formati button:disabled {
     color: var(--inchiostro-3);
@@ -1829,25 +1842,26 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     margin-top: auto;
     padding-top: 14px;
 }
+/* quantità e pulsante stanno nella stessa barra bianca */
 .scheda__compra {
     position: relative;
     z-index: 2;
     display: flex;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--carta);
 }
 .mini-q {
     display: inline-flex;
     align-items: center;
     height: 40px;
-    border: 1px solid var(--linea);
-    border-radius: var(--r-s);
-    background: var(--carta);
 }
 .mini-q button {
     display: grid;
     place-items: center;
-    width: 28px;
+    width: 30px;
     height: 100%;
     padding: 0;
     border: 0;
@@ -1942,6 +1956,12 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .scheda--scheletro {
     pointer-events: none;
 }
+.scheda--scheletro .scheda__foto {
+    border-radius: var(--r-m);
+}
+.scheda--scheletro .scheda__foto::before {
+    content: none;
+}
 .scheda--scheletro .scheda__foto,
 .scheda--scheletro .riga-finta {
     background: linear-gradient(
@@ -1967,38 +1987,6 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 /* ---------- Scaffale in home (vetrina) ---------- */
 .sezione--scaffale {
     padding-block: clamp(56px, 7vw, 96px) var(--sezione);
-}
-.sezione--scaffale .scheda:hover .scheda__foto img {
-    transform: scale(1.05);
-}
-.sezione--scaffale .scheda__corpo {
-    padding: 16px 2px 0;
-    gap: 8px;
-}
-.sezione--scaffale .scheda__titolo {
-    font-size: 1.3125rem;
-}
-.sezione--scaffale .scheda__riga {
-    margin-top: 4px;
-}
-.sezione--scaffale .scheda__piede {
-    margin-top: auto;
-    padding-top: 14px;
-}
-.sezione--scaffale .scheda__riga .prezzo {
-    font-size: 1.25rem;
-}
-.sezione--scaffale .scheda__compra {
-    width: 100%;
-}
-.sezione--scaffale .mini-q {
-    height: 44px;
-}
-.sezione--scaffale .scheda__btn {
-    flex: 1;
-    min-height: 44px;
-    justify-content: center;
-    font-size: 0.8125rem;
 }
 .sezione--scaffale
     .prodotti--riga:has(> .scheda:nth-child(3)):not(:has(> .scheda:nth-child(4))) {
@@ -2231,7 +2219,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .sezione--catalogo .prodotti {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(32px, 3.6vw, 44px) clamp(18px, 2vw, 24px);
+    gap: clamp(18px, 2vw, 24px);
 }
 
 /* ---------- Pagine interne: chi siamo / cosa facciamo / dove ---------- */
@@ -3584,7 +3572,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 
 .pd {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: start;
 }
@@ -3592,7 +3580,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .pd-foto {
     position: relative;
     aspect-ratio: 5 / 4;
-    border-radius: var(--r-m);
+    border-radius: var(--r-l);
     overflow: hidden;
     background: var(--fondo-foto);
 }
@@ -3601,9 +3589,25 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     height: 100%;
     object-fit: cover;
 }
+/* foto piccole su fondo bianco: intere e appoggiate, come nelle card dello shop */
+.pd-foto.is-piccola::before {
+    content: "";
+    position: absolute;
+    inset: auto 20% 11%;
+    height: 6%;
+    background: radial-gradient(
+        closest-side,
+        rgba(var(--scuro-ombra), 0.24),
+        rgba(var(--scuro-ombra), 0)
+    );
+}
 .pd-foto.is-piccola img {
+    position: absolute;
+    left: 0;
+    bottom: 14%;
+    height: 70%;
     object-fit: contain;
-    padding: 12%;
+    object-position: 50% 100%;
     mix-blend-mode: multiply;
 }
 .pd-foto--vuota {
@@ -3616,166 +3620,166 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     height: 48px;
     stroke-width: 1;
 }
+.pd-foto .etichetta {
+    top: 14px;
+    left: 14px;
+}
 .pd.is-esaurito .pd-foto img {
     filter: grayscale(1);
     opacity: 0.6;
 }
 .pd-miniature {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(76px, 112px));
-    gap: 12px;
-    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
 }
 .pd-miniatura {
-    aspect-ratio: 4 / 3;
+    width: 72px;
+    aspect-ratio: 1;
     padding: 0;
     overflow: hidden;
     cursor: pointer;
-    border: 1px solid var(--linea);
-    border-radius: var(--r-s);
+    border: 1px solid transparent;
+    border-radius: var(--r-m);
     background: var(--fondo-foto);
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
+    transition: border-color 0.2s;
 }
 .pd-miniatura img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.72;
-    transition: opacity 0.25s;
 }
-.pd-miniatura:hover img,
-.pd-miniatura[aria-pressed="true"] img {
-    opacity: 1;
+.pd-miniatura--piccola img {
+    padding: 9px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+.pd-miniatura:hover {
+    border-color: var(--linea-forte);
 }
 .pd-miniatura[aria-pressed="true"] {
     border-color: var(--inchiostro);
-    box-shadow: 0 0 0 1px var(--inchiostro);
 }
 
-.pd-info {
-    padding-top: 4px;
-}
 .pd-titolo {
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
-    letter-spacing: -0.015em;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(3rem, 5vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: 0;
 }
 .pd-apertura {
-    margin-top: 14px;
-    max-width: 44ch;
-    font-family: var(--titoli);
-    font-weight: 500;
-    font-size: 1.1875rem;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    color: var(--inchiostro-2);
-}
-.pd-prezzo {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    margin-top: 28px;
-    font-variant-numeric: tabular-nums;
-}
-.pd-prezzo > span {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.01em;
-}
-.pd-prezzo s {
-    color: var(--inchiostro-2);
+    margin-top: 12px;
+    max-width: 46ch;
     font-size: 1.125rem;
-}
-.pd-prezzo small {
+    line-height: 1.5;
     color: var(--inchiostro-2);
-    font-size: 0.9375rem;
 }
 
+/* riquadro d'acquisto: formato e prezzo su una riga, quantità e pulsante sull'altra */
+.pd-acquisto {
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: var(--r-l);
+    background: var(--fondo-2);
+}
+.pd-riga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    min-height: 54px;
+}
 .pd-scelta {
-    margin: 28px 0 0;
+    margin: 0;
     padding: 0;
     border: 0;
     min-width: 0;
 }
-.pd-scelta legend,
-.pd-etichetta {
+.pd-scelta legend:not(.nascosto) {
+    margin-bottom: 8px;
     padding: 0;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--inchiostro-2);
 }
-.pd-scelta legend {
-    margin-bottom: 10px;
-}
 .pd-formati {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 .pd-formato {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    min-height: 48px;
-    padding: 12px 18px;
+    display: inline-grid;
+    place-items: center;
+    min-width: 68px;
+    min-height: 44px;
+    padding: 0 16px;
     cursor: pointer;
     border: 1px solid var(--linea);
     border-radius: var(--r-s);
     background: var(--carta);
+    color: var(--inchiostro-2);
     font-size: 0.9375rem;
-    line-height: 1.4;
+    font-weight: 600;
     transition:
         border-color 0.2s,
-        box-shadow 0.2s,
         color 0.2s;
 }
-.pd-formato span {
-    font-weight: 600;
-}
-.pd-formato small {
-    color: var(--inchiostro-2);
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-}
 .pd-formato:hover {
-    border-color: var(--inchiostro);
+    color: var(--inchiostro);
 }
 input:checked + .pd-formato {
     border-color: var(--inchiostro);
-    box-shadow: inset 0 0 0 1px var(--inchiostro);
-    background: var(--carta);
-}
-input:checked + .pd-formato span {
     color: var(--inchiostro);
 }
 input:focus-visible + .pd-formato {
     outline: 2px solid var(--accento);
     outline-offset: 3px;
 }
-input[data-esaurita] + .pd-formato span {
+input[data-esaurita] + .pd-formato {
     text-decoration: line-through;
     text-decoration-thickness: 1px;
 }
-input[data-esaurita] + .pd-formato {
+.pd-prezzo {
+    display: grid;
+    justify-items: end;
+    gap: 5px;
+    margin-left: auto;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.pd-prezzo b {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.pd-prezzo s {
+    margin-left: 10px;
     color: var(--inchiostro-2);
+    font-size: 1rem;
+}
+.pd-prezzo small {
+    color: var(--inchiostro-2);
+    font-size: 0.8125rem;
+}
+.pd-prezzo small:empty {
+    display: none;
 }
 
-.pd-quantita-riga {
+.pd-barra {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    margin-top: 28px;
+    gap: 5px;
+    margin-top: 14px;
+    padding: 5px;
+    border-radius: var(--r-m);
+    background: var(--carta);
 }
 .pd-quantita {
     display: inline-flex;
-    height: 44px;
-    border: 1px solid var(--linea);
-    border-radius: var(--r-s);
-    background: var(--carta);
+    flex: none;
+    height: 50px;
 }
 .pd-quantita button {
     display: grid;
@@ -3803,8 +3807,10 @@ input[data-esaurita] + .pd-formato {
     stroke-width: 1.75;
 }
 .pd-quantita input {
-    width: 44px;
+    width: 34px;
+    padding: 0;
     border: 0;
+    border-radius: var(--r-s);
     background: transparent;
     text-align: center;
     color: var(--inchiostro);
@@ -3821,26 +3827,24 @@ input[data-esaurita] + .pd-formato {
     outline: 2px solid var(--accento);
     outline-offset: -2px;
 }
-.pd-subtotale {
-    margin-left: auto;
-    font-size: 0.9375rem;
-    color: var(--inchiostro-2);
-}
-.pd-subtotale strong {
-    margin-left: 6px;
-    color: var(--inchiostro);
-    font-size: 1.0625rem;
-    font-variant-numeric: tabular-nums;
-}
-
 .pd-compra {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     justify-content: center;
-    min-height: 54px;
-    margin-top: 24px;
+    min-height: 50px;
+    padding: 0 14px;
+    white-space: nowrap;
 }
 .pd-compra:hover .icona {
     transform: none;
+}
+.pd-compra__totale {
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    font-variant-numeric: tabular-nums;
+}
+.pd-compra__totale[hidden] {
+    display: none;
 }
 .pd-compra.is-attesa {
     cursor: progress;
@@ -3848,11 +3852,12 @@ input[data-esaurita] + .pd-formato {
 }
 .pd-compra:disabled {
     background: var(--fondo-2);
+    border-color: var(--linea);
     color: var(--inchiostro-2);
     cursor: not-allowed;
 }
 .pd-esito {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 0.875rem;
     color: var(--accento-testo);
 }
@@ -3865,11 +3870,10 @@ input[data-esaurita] + .pd-formato {
 .pd-fatti {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
-    margin: 24px 0 0;
-    padding: 20px 0 0;
+    gap: 8px 24px;
+    margin: 18px 0 0;
+    padding: 0;
     list-style: none;
-    border-top: 1px solid var(--linea);
     font-size: 0.875rem;
     color: var(--inchiostro-2);
 }
@@ -3887,27 +3891,28 @@ input[data-esaurita] + .pd-formato {
 /* la descrizione: una riga per sezione, titolo a sinistra e contenuto a destra,
    divise da linee sottili, senza sfondo */
 .pd-dettagli {
-    margin-top: clamp(56px, 7vw, 88px);
+    margin-top: clamp(40px, 6vw, 72px);
     border-top: 1px solid var(--linea);
 }
 #prodotto-singolo {
-    padding-bottom: clamp(64px, 8vw, 104px);
+    padding-bottom: clamp(56px, 8vw, 96px);
 }
 .pd-blocco {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    grid-template-columns: 320px minmax(0, 1fr);
     column-gap: clamp(24px, 4vw, 56px);
     align-items: start;
-    padding: clamp(24px, 3vw, 36px) 56px clamp(24px, 3vw, 36px) 0;
+    padding: 24px 56px 24px 0;
     border-bottom: 1px solid var(--linea);
 }
 .pd-blocco[hidden] {
     display: none;
 }
 .pd-blocco__titolo {
-    font-size: 1.375rem;
-    line-height: 1.25;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
 }
 .pd-blocco__titolo button {
     padding: 0;
@@ -3915,6 +3920,7 @@ input[data-esaurita] + .pd-formato {
     background: none;
     color: inherit;
     font: inherit;
+    letter-spacing: inherit;
     text-align: left;
     cursor: pointer;
     transition: color 0.2s;
@@ -3932,29 +3938,21 @@ input[data-esaurita] + .pd-formato {
 }
 .pd-blocco__segno {
     position: absolute;
-    top: clamp(20px, 3vw, 32px);
+    top: 25px;
     right: 0;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--linea);
-    border-radius: 50%;
-    background: var(--carta);
-    color: var(--inchiostro);
+    color: var(--inchiostro-2);
     transition:
         transform 0.35s var(--esci),
-        border-color 0.2s,
         color 0.2s;
 }
 .pd-blocco:hover .pd-blocco__segno {
-    border-color: var(--accento);
     color: var(--accento-testo);
 }
 .pd-blocco__segno .icona {
-    width: 18px;
-    height: 18px;
-    stroke-width: 1.75;
+    display: block;
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
 }
 .pd-blocco.is-aperto .pd-blocco__segno {
     transform: rotate(180deg);
@@ -3974,12 +3972,6 @@ input[data-esaurita] + .pd-formato {
 .pd-testo {
     max-width: 68ch;
 }
-.pd-testo p {
-    margin: 0 0 1em;
-}
-.pd-testo p:last-child {
-    margin-bottom: 0;
-}
 .pd-testo b {
     font-weight: 600;
 }
@@ -3994,35 +3986,49 @@ input[data-esaurita] + .pd-formato {
     margin-bottom: 0;
 }
 
-/* voci: griglia di celle, etichetta piccola sopra e valore sotto */
+/* voci: come una tabella, etichetta a sinistra e valore a destra */
 .pd-voci {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 22px 32px;
+    max-width: 620px;
     margin: 0 0 1.4em;
+    font-size: 0.9375rem;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
 }
+.pd-voci > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 10px 0;
+    border-top: 1px solid var(--linea);
+}
+.pd-voci > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.pd-voci > div:last-child {
+    padding-bottom: 0;
+}
 .pd-voci dt {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--inchiostro-2);
 }
 .pd-voci dd {
-    margin: 6px 0 0;
+    margin: 0;
     font-weight: 600;
+    text-align: right;
 }
 .pd-voci > .pd-voci__lunga {
-    grid-column: 1 / -1;
+    display: block;
 }
 .pd-voci__lunga dd {
-    max-width: 68ch;
+    margin-top: 2px;
     font-weight: 400;
+    text-align: left;
+}
+.pd-voci > .pd-voci__dicui {
+    padding-left: 16px;
 }
 .pd-voci__dicui dd {
     font-weight: 400;
-    color: var(--inchiostro-2);
 }
 
 .pd--scheletro .pd-foto,
@@ -4371,7 +4377,7 @@ input[data-esaurita] + .pd-formato {
     }
     .sezione--catalogo .prodotti {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 32px 20px;
+        gap: 20px;
     }
     .piede__griglia {
         grid-template-columns: 1fr 1fr;
@@ -4393,7 +4399,16 @@ input[data-esaurita] + .pd-formato {
         margin-inline: calc(var(--margine) / 2);
     }
     .pd {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+    .pd-foto {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 420px;
+    }
+    .pd-acquisto {
+        margin-top: 22px;
     }
     .mosaico {
         grid-template-columns: 1fr 1fr;
@@ -4419,11 +4434,19 @@ input[data-esaurita] + .pd-formato {
     .mosaico__testo small {
         font-size: 0.75rem;
     }
+    /* la freccia toglie spazio solo al titolo, il testo sotto è a tutta larghezza */
     .pd-blocco {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px 0;
+    }
+    .pd-blocco__titolo {
+        padding-right: 40px;
+    }
+    .pd-blocco__segno {
+        top: 19px;
     }
     .pd-blocco.is-aperto .pd-blocco__dentro {
-        padding-top: 16px;
+        padding-top: 12px;
     }
     :root {
         --testata: 68px;
@@ -4735,7 +4758,7 @@ input[data-esaurita] + .pd-formato {
     }
     .sezione--catalogo .prodotti {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 16px;
+        gap: 16px;
     }
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
@@ -4793,13 +4816,39 @@ input[data-esaurita] + .pd-formato {
         font-size: 0.6875rem;
         color: var(--inchiostro-3);
     }
-    .pd-voci {
-        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-        gap: 18px 20px;
+    /* percorso: su telefono basta il ritorno allo shop */
+    .briciole {
+        padding-block: 14px;
     }
-    .pd-subtotale {
-        margin-left: 0;
-        width: 100%;
+    .briciole > a:first-child,
+    .briciole > a ~ a ~ .icona,
+    .briciole > [aria-current] {
+        display: none;
+    }
+    .briciole > .icona {
+        transform: rotate(180deg);
+    }
+    .pd-apertura {
+        margin-top: 8px;
+        font-size: 1.0625rem;
+        line-height: 1.45;
+    }
+    .pd-miniatura {
+        width: 60px;
+    }
+    .pd-acquisto {
+        padding: 14px;
+    }
+    .pd-blocco__titolo {
+        font-size: 1.0625rem;
+    }
+    /* sul pulsante resta "Aggiungi", come nelle card; "al carrello" lo legge solo il lettore di schermo */
+    .pd-compra__lungo {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
     body {
         font-size: 1rem;
@@ -4904,33 +4953,6 @@ input[data-esaurita] + .pd-formato {
         .prodotti--riga:has(> .scheda:nth-child(2)) {
         grid-template-columns: 1fr 1fr;
         max-width: none;
-    }
-    .scheda,
-    .sezione--scaffale .scheda {
-        padding: 0;
-    }
-    .scheda__corpo,
-    .sezione--scaffale .scheda__corpo {
-        padding: 10px 0 0;
-    }
-    .scheda__titolo,
-    .sezione--scaffale .scheda__titolo {
-        font-size: 1.0625rem;
-    }
-    .etichetta {
-        top: 6px;
-        left: 6px;
-    }
-    .scheda__riga .prezzo,
-    .sezione--scaffale .scheda__riga .prezzo {
-        font-size: 1.0625rem;
-    }
-    .sezione--scaffale .mini-q {
-        height: 40px;
-    }
-    .sezione--scaffale .scheda__btn {
-        min-height: 40px;
-        padding: 0 8px;
     }
     .scheda .scheda__btn {
         min-width: 0;
@@ -5113,52 +5135,43 @@ input[data-esaurita] + .pd-formato {
     .sezione--catalogo .prodotti,
     .sezione--scaffale .prodotti--riga:has(> .scheda:nth-child(2)) {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0;
+        gap: 12px;
     }
     .scheda,
-    .sezione--scaffale .scheda,
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
         .scheda {
         display: grid;
-        grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
         gap: 0 14px;
-        align-items: start;
-        padding: 14px 0;
-        border-top: 1px solid var(--linea);
+        align-items: center;
+        padding: 14px;
     }
-    .scheda:first-child {
-        border-top: 0;
-        padding-top: 0;
+    .scheda__foto {
+        aspect-ratio: 1 / 1;
     }
-    .scheda__titolo a::after {
-        inset: 14px 0;
-    }
-    .scheda:first-child .scheda__titolo a::after {
-        inset: 0 0 14px;
+    .scheda__foto img {
+        left: 0;
+        width: 100%;
+        height: 100%;
     }
     .scheda__corpo,
-    .sezione--scaffale .scheda__corpo,
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
         .scheda__corpo {
-        align-self: stretch;
-        padding: 2px 0 0;
+        padding: 0;
     }
     .scheda__titolo,
-    .sezione--scaffale .scheda__titolo,
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
         .scheda__titolo {
-        font-size: 1.125rem;
+        font-size: 1.6875rem;
     }
     .scheda__riga {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 8px;
+        margin-top: 6px;
     }
     .scheda__piede {
-        padding-top: 12px;
+        padding-top: 10px;
     }
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
@@ -5168,6 +5181,44 @@ input[data-esaurita] + .pd-formato {
     .etichetta {
         font-size: 0.625rem;
         padding: 3px 7px;
+    }
+}
+
+/* telefoni stretti: il pulsante tiene solo la scritta */
+@media (max-width: 380px) {
+    .scheda {
+        grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+        gap: 0 12px;
+        padding: 12px;
+    }
+    .mini-q button {
+        width: 25px;
+    }
+    .scheda__btn .icona {
+        display: none;
+    }
+    .pd-quantita button {
+        width: 36px;
+    }
+    .pd-compra {
+        gap: 8px;
+        padding: 0 8px;
+        font-size: 0.75rem;
+    }
+    .pd-compra__totale {
+        padding-left: 8px;
+    }
+    /* quando c'è il totale, l'icona gli lascia il posto */
+    .pd-compra:has(.pd-compra__totale:not([hidden])) .icona {
+        display: none;
+    }
+}
+@media (max-width: 340px) {
+    .pd-barra {
+        flex-direction: column;
+    }
+    .pd-quantita {
+        justify-content: space-between;
     }
 }
 

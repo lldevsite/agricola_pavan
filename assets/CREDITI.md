@@ -25,5 +25,5 @@ Quando l'azienda fornisce video e foto proprie, sostituire questi file e toglier
 
 ## Font (ripresi dalla confezione del riso)
 - Open Sauce One: lo stesso della confezione. SIL Open Font License 1.1.
-- Satisfy (non è quello della confezione): corsivo dei titoli di azienda, riseria e negozio, delle scritte
-  sopra i titoli della home e di "dal / in / al" nella hero. Apache License 2.0.
+- Satisfy (non è quello della confezione): corsivo dei titoli di azienda, riseria e negozio, dei nomi
+  dei prodotti, delle scritte sopra i titoli della home e di "dal / in / al" nella hero. Apache License 2.0.
