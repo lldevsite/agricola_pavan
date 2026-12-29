@@ -3,6 +3,8 @@
 ## Archivio Azienda Agricola Pavan
 Tutte le foto in `assets/img/` tranne quelle elencate sotto vengono dal vecchio sito Wix
 (smuolo.wixsite.com/aziendapavan), ridimensionate per il web. Logo: "Logo per web 1980.png".
+Il logo grande nella hero della home è lo stesso file (originale da 8000 px) ricalcato in vettoriale:
+i tracciati SVG sono dentro `index.html`.
 
 `spighe-verdi.jpg` è l'immagine "Risaia" della pagina prodotti Wix: proviene dalla libreria
 gratuita di Wix (prefisso 11062b), non è una foto dell'azienda. Sostituirla quando possibile.
@@ -23,4 +25,5 @@ Quando l'azienda fornisce video e foto proprie, sostituire questi file e toglier
 
 ## Font (ripresi dalla confezione del riso)
 - Open Sauce One: lo stesso della confezione. SIL Open Font License 1.1.
-- Satisfy (non è quello della confezione): corsivo delle scritte sopra i titoli. Apache License 2.0.
+- Satisfy (non è quello della confezione): corsivo dei titoli di azienda, riseria e negozio, delle scritte
+  sopra i titoli della home e di "dal / in / al" nella hero. Apache License 2.0.

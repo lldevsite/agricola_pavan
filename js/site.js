@@ -2,9 +2,17 @@
 (function () {
   var testata = document.querySelector('.testata');
 
-  // Testata: diventa piena quando si scorre la pagina
+  // Testata: diventa piena quando si scorre la pagina. In home aspetta che il logo grande
+  // sia tramontato dietro il campo (vedi "Apertura" in css/style.css); dove quell'effetto
+  // non c'è, il logo scorre via subito e la testata si comporta come nelle altre pagine
   if (testata && testata.classList.contains('testata--sopra')) {
-    var aggiorna = function () { testata.classList.toggle('is-scrollata', window.scrollY > 40); };
+    var cielo = document.querySelector('.apertura__cielo');
+    var tramonta = cielo && window.CSS && CSS.supports('animation-timeline', 'scroll()') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var aggiorna = function () {
+      var soglia = tramonta ? cielo.offsetHeight - testata.offsetHeight - 64 : 40;
+      testata.classList.toggle('is-scrollata', window.scrollY > soglia);
+    };
     aggiorna();
     window.addEventListener('scroll', aggiorna, { passive: true });
   }

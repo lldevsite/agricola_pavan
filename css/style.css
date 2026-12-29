@@ -2,7 +2,8 @@
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
    Open Sauce One per titoli e testo, Satisfy per il corsivo
-   (occhielli di sezione e accenti nella hero).
+   (titoli di azienda, riseria e negozio, occhielli della home,
+   accenti nella frase della hero).
    ========================================================= */
 
 @font-face {
@@ -33,11 +34,13 @@
     font-display: swap;
     src: url("../assets/fonts/open-sauce-one-700.woff2") format("woff2");
 }
+/* block e non swap: il corsivo di riserva su Windows è Comic Sans, e nei titoli
+   si vedrebbe per un attimo a ogni caricamento */
 @font-face {
     font-family: "Satisfy";
     font-style: normal;
     font-weight: 400;
-    font-display: swap;
+    font-display: block;
     src: url("../assets/fonts/satisfy-latin.woff2") format("woff2");
 }
 
@@ -199,8 +202,7 @@ p {
     text-align: center;
 }
 /* corsivo sopra i titoli di sezione */
-.occhietto,
-.blocco-storia__num {
+.occhietto {
     display: block;
     margin: 0;
     color: var(--accento-testo);
@@ -505,29 +507,33 @@ body:not(:has(.testata--sopra)) main {
 }
 
 /* ---------- Apertura (home) ----------
-   Il titolo sta nel cielo e spunta da dietro l'orizzonte della risaia.
+   Il logo sta nel cielo e spunta da dietro l'orizzonte della risaia.
    Tutto parte da --orizzonte: il video è posizionato perché il suo orizzonte
-   (--linea-foto) cada lì, e il titolo viene tagliato sulla stessa linea.
+   (--linea-foto) cada lì, e il logo viene tagliato sulla stessa linea.
    Se si cambia video, aggiornare --linea-foto e i colori del cielo. */
 .apertura {
     --alta: max(100svh, 560px);
     --video-h: max(56.25vw, var(--alta) * 0.88);
-    /* spazio occupato in basso da testo, pulsanti e social */
-    --piede: 180px;
+    /* spazio occupato in basso da frase, pulsanti e social */
+    --piede: 150px;
     /* il secondo valore tiene le ruote della mietitrebbia sopra il testo */
     --orizzonte: min(
-        var(--alta) * 0.54,
+        var(--alta) * 0.6,
         var(--alta) - var(--piede) - var(--video-h) * 0.21
     );
-    /* quanto il titolo sta sopra l'orizzonte: gli alberi più alti del video
-       devono coprirne solo il piede */
-    --alzata: calc(var(--video-h) * 0.022);
-    --corpo: min(clamp(2.8rem, 9.2vw, 8.75rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 22px - var(--alta) * 0.045) / 2.12);
+    /* quanto il logo sta sopra l'orizzonte: "azienda agricola dal 1962" è scura
+       come gli alberi del video, quindi deve stare sopra le loro cime */
+    --alzata: calc(var(--video-h) * 0.064);
+    /* il punto più alto a cui può arrivare il logo */
+    --cima: calc(var(--testata) + 18px);
+    /* larghezza del logo: riempie il cielo tra --cima e gli alberi
+       (1.343 sono le sue proporzioni, 2685 / 1999), senza superare --logo-max */
+    --logo-max: 86vw;
+    --logo: min(var(--logo-max), (var(--orizzonte) - var(--alzata) - var(--cima)) * 1.343);
     --cielo-alto: #e3e4ea;
     --cielo: #dcdde4;
     /* altezza dell'orizzonte dentro il video, da 0 (cima) a 1 (fondo) */
     --linea-foto: 0.39;
-    --titolo: var(--azione);
     position: relative;
     isolation: isolate;
     height: var(--alta);
@@ -555,8 +561,8 @@ body:not(:has(.testata--sopra)) main {
     object-position: 44% center;
     filter: saturate(1.22) contrast(1.04);
 }
-/* "darken" tiene il colore più scuro tra titolo e video: sul cielo vince il
-   verde, sugli alberi vincono gli alberi, che così restano davanti */
+/* "darken" tiene il colore più scuro tra logo e video: sul cielo vince il
+   logo, sugli alberi vincono gli alberi, che così restano davanti */
 .apertura__cielo {
     position: absolute;
     inset: 0 0 auto;
@@ -568,60 +574,21 @@ body:not(:has(.testata--sopra)) main {
     overflow: hidden;
     mix-blend-mode: darken;
 }
-.apertura h1 {
-    width: fit-content;
-    color: var(--titolo);
-    font-family: var(--testo);
-    font-weight: 700;
-    font-size: var(--corpo);
-    line-height: 0.9;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
-    text-align: left;
-    white-space: nowrap;
-    margin-bottom: calc(var(--alzata) + 0.03em);
+.apertura__logo {
+    flex: none;
+    width: var(--logo);
+    margin-bottom: var(--alzata);
 }
-.apertura__riga {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+/* colori originali del logo */
+.apertura__fascia {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: #211d1e;
+    fill-rule: evenodd;
 }
-.apertura__riga--prima {
-    padding-left: 0;
-}
-.apertura__riga--seconda {
-    padding-left: 0.75em;
-    margin-top: 0.08em;
-}
-.apertura__raccordo {
-    position: relative;
-    z-index: 1;
-    margin: 0 0 -0.38em 0.04em;
-    color: var(--inchiostro);
-    font-family: var(--a-mano);
-    font-style: normal;
-    font-weight: 400;
-    font-size: 0.46em;
-    text-transform: none;
-    letter-spacing: 0.01em;
-    line-height: 0.9;
-    opacity: 0.92;
-}
-.apertura__parola {
-    display: inline-flex;
-    align-items: flex-end;
-    column-gap: 0.22em;
-}
-.apertura__voce {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-.apertura__termine {
-    position: relative;
-    z-index: 0;
-    display: block;
-    line-height: 0.86;
+.apertura__fascia--alberi {
+    fill: #8db558;
 }
 .apertura::after {
     content: "";
@@ -642,14 +609,28 @@ body:not(:has(.testata--sopra)) main {
 }
 .apertura__invito {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 24px 48px;
 }
-.apertura p {
-    max-width: 50ch;
-    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-    line-height: 1.5;
+.apertura__motto {
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+/* se non sta su una riga va a capo tra le due metà della frase */
+.apertura__verso {
+    display: inline-block;
+}
+.apertura__raccordo {
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: 1.12em;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
 }
 .apertura__azioni {
     display: flex;
@@ -694,15 +675,10 @@ body:not(:has(.testata--sopra)) main {
     transform: translateY(3px);
 }
 
-@media (max-width: 900px) {
-    .apertura {
-        --corpo: min(clamp(2.4rem, 9.4vw, 6rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 16px - var(--alta) * 0.03) / 2.12);
-    }
-    .apertura__riga--prima {
-        padding-left: 0;
-    }
-    .apertura__riga--seconda {
-        padding-left: 0.5em;
+/* tablet in verticale: la frase va su due righe, quindi può essere più grande */
+@media (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
+    .apertura__motto {
+        font-size: clamp(1.75rem, 3.7vw, 2rem);
     }
 }
 
@@ -710,10 +686,13 @@ body:not(:has(.testata--sopra)) main {
     .apertura {
         --orizzonte: calc(var(--alta) * 0.535);
         --video-h: max(56.25vw, var(--alta) * 0.8);
-        --alzata: calc(var(--video-h) * 0.025);
+        --logo-max: 68vw;
     }
-    .apertura__cielo {
-        padding-inline: 12px;
+    /* sui telefoni il logo non riempie il cielo: sta a metà tra --cima e gli alberi */
+    .apertura__logo {
+        margin-bottom: calc(
+            (var(--orizzonte) + var(--alzata) - var(--cima) - var(--logo) / 1.343) / 2
+        );
     }
     .apertura::after {
         inset: 52% 0 0;
@@ -732,10 +711,8 @@ body:not(:has(.testata--sopra)) main {
         align-items: stretch;
         gap: 16px;
     }
-    .apertura p {
-        font-size: 0.9375rem;
-        line-height: 1.45;
-        color: rgba(255, 255, 255, 0.94);
+    .apertura__motto {
+        font-size: clamp(1.5rem, 8.4vw, 2.25rem);
     }
     .apertura__azioni {
         display: grid;
@@ -767,78 +744,7 @@ body:not(:has(.testata--sopra)) main {
     }
 }
 
-@media (max-width: 600px) {
-    .apertura {
-        --corpo: min(clamp(1.85rem, 10.2vw, 4rem), (var(--orizzonte) - var(--alzata) - var(--testata) - 12px - var(--alta) * 0.02) / 2.12);
-    }
-    .apertura__riga--seconda {
-        padding-left: 0.35em;
-    }
-    .apertura__raccordo {
-        font-size: 0.5em;
-        margin-bottom: -0.36em;
-    }
-}
-
-@media (max-width: 900px) and (orientation: portrait) {
-    .apertura {
-        --corpo: min(
-            clamp(3.1rem, 19.2vw, 6.25rem),
-            (var(--orizzonte) - var(--alzata) - var(--testata) - 10px - var(--alta) * 0.02) / 3.4
-        );
-    }
-    .apertura h1 {
-        line-height: 0.84;
-        letter-spacing: -0.045em;
-    }
-    .apertura__riga--prima {
-        padding-left: 0;
-    }
-    .apertura__riga--seconda {
-        padding-left: 0.38em;
-        margin-top: 0.14em;
-    }
-    .apertura__parola {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        row-gap: 0;
-    }
-    .apertura__voce {
-        position: relative;
-        display: inline-block;
-    }
-    .apertura__raccordo {
-        position: absolute;
-        right: calc(100% - 0.28em);
-        bottom: 0.24em;
-        z-index: 2;
-        margin: 0;
-        font-size: 0.48em;
-        line-height: 0.9;
-        opacity: 0.96;
-        transform: none;
-    }
-    .apertura__riga--prima .apertura__voce + .apertura__voce .apertura__raccordo {
-        bottom: 0.34em;
-    }
-    .apertura__termine {
-        position: relative;
-        z-index: 1;
-        line-height: 0.8;
-    }
-}
-
 @media (max-width: 400px) and (orientation: portrait) {
-    .apertura {
-        --corpo: min(
-            clamp(2.85rem, 18.8vw, 4.9rem),
-            (var(--orizzonte) - var(--alzata) - var(--testata) - 10px - var(--alta) * 0.02) / 3.4
-        );
-    }
-    .apertura__riga--seconda {
-        padding-left: 0.32em;
-    }
     .apertura__azioni {
         gap: 8px;
     }
@@ -849,24 +755,13 @@ body:not(:has(.testata--sopra)) main {
     }
 }
 
-/* portatili bassi: testo su due righe, così anche qui l'orizzonte può scendere */
-@media (min-width: 1200px) and (max-height: 760px) {
-    .apertura {
-        --piede: 142px;
-    }
-    .apertura p {
-        max-width: 80ch;
-        font-size: 1.0625rem;
-    }
-}
-
 /* telefoni bassi, compreso l'iPhone con le barre di Safari aperte (circa 393x695):
-   l'orizzonte sta il più in basso possibile, per lasciare spazio al titolo.
-   310px = testo, pulsanti e social più la mietitrebbia; il video è alto quanto
+   l'orizzonte sta il più in basso possibile, per lasciare spazio al logo.
+   318px = testo, pulsanti e social più la mietitrebbia; il video è alto quanto
    basta per arrivare in fondo, così le ruote restano sopra il testo */
 @media (max-width: 760px) and (max-height: 780px) and (orientation: portrait) {
     .apertura {
-        --orizzonte: max(var(--alta) * 0.445, var(--alta) - 310px);
+        --orizzonte: max(var(--alta) * 0.445, var(--alta) - 318px);
         --video-h: calc((var(--alta) - var(--orizzonte)) * 1.65);
     }
     .apertura__testo {
@@ -875,73 +770,48 @@ body:not(:has(.testata--sopra)) main {
     .apertura__invito {
         gap: 12px;
     }
-    .apertura p {
-        font-size: 0.9rem;
-        line-height: 1.38;
-    }
     .apertura__fondo {
         margin-top: 4px;
     }
 }
 
+/* telefoni in orizzontale: il cielo è basso, quindi il logo parte dal bordo alto
+   e sta a sinistra, dove la testata è vuota */
 @media (max-height: 500px) and (orientation: landscape) {
     .apertura {
         --alta: max(100svh, 440px);
         --piede: 120px;
         --orizzonte: calc(var(--alta) * 0.48);
-        --corpo: min(
-            clamp(1.9rem, 7.2vw, 3.4rem),
-            (var(--orizzonte) - var(--alzata) - var(--testata) - 14px) / 2.05
-        );
+        --cima: 12px;
     }
-    .apertura__riga--seconda {
-        padding-left: 0.4em;
-        margin-top: 0.08em;
+    .apertura__cielo {
+        justify-content: flex-start;
     }
-    .apertura__parola {
-        flex-direction: row;
-        align-items: baseline;
-        column-gap: 0.28em;
-    }
-    .apertura__voce {
-        display: inline-flex;
-        flex-direction: row;
-        align-items: baseline;
-    }
-    .apertura__raccordo {
-        position: relative;
-        z-index: 2;
-        margin: 0 -0.22em 0 0;
-        font-size: 0.52em;
-        line-height: 0.9;
-        opacity: 0.96;
-        transform: translateY(-0.16em);
-    }
-    .apertura__termine {
-        position: relative;
-        z-index: 1;
-    }
-    .apertura p {
-        display: none;
+    .apertura__motto {
+        font-size: 1.25rem;
     }
     .apertura__fondo {
         margin-top: 4px;
     }
 }
 
-/* Il titolo sorge dall'orizzonte all'arrivo e ci tramonta dietro scorrendo */
+/* Il logo sorge dall'orizzonte all'arrivo, una fascia dopo l'altra: il terreno,
+   su cui spuntano gli alberi, poi il nome, poi la scritta. Scorrendo resta fermo
+   mentre il campo gli sale davanti, finché ci tramonta dietro */
 @media (prefers-reduced-motion: no-preference) {
-    .apertura__riga {
-        animation: sorge 1.5s var(--esci) both;
+    .apertura__fascia {
+        animation: sorge 1.5s var(--esci) calc(var(--n) * 0.14s) both;
     }
-    .apertura__riga + .apertura__riga {
-        animation-delay: 0.14s;
+    .apertura__pianta {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: cresce 1s var(--esci) calc(0.4s + var(--n) * 0.08s) both;
     }
     @supports (animation-timeline: scroll()) {
-        .apertura h1 {
+        .apertura__logo {
             animation: tramonta linear both;
             animation-timeline: scroll(root);
-            animation-range: 0 60vh;
+            animation-range: 0 var(--orizzonte);
         }
     }
 }
@@ -950,9 +820,14 @@ body:not(:has(.testata--sopra)) main {
         transform: translateY(var(--orizzonte));
     }
 }
+@keyframes cresce {
+    from {
+        transform: scale(0);
+    }
+}
 @keyframes tramonta {
     to {
-        transform: translateY(70%);
+        transform: translateY(var(--orizzonte));
     }
 }
 
@@ -975,6 +850,17 @@ body:not(:has(.testata--sopra)) main {
 .testata--cielo.testata--sopra:not(.is-scrollata) .menu a.menu__shop:not(:hover) {
     border-color: var(--inchiostro);
     color: var(--inchiostro);
+}
+/* finché nel cielo c'è il logo grande, quello piccolo non si vede: gli dà il
+   cambio quando la testata diventa piena (vedi js/site.js) */
+.testata--cielo .marchio {
+    transition:
+        opacity 0.3s,
+        visibility 0.3s;
+}
+body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .apertura__video-btn .icona-play {
@@ -1008,10 +894,12 @@ body:not(:has(.testata--sopra)) main {
     content: "";
     position: absolute;
     inset: 0;
+    /* il punto più chiaro sta sopra il titolo: il corsivo ha tratti sottili e
+       sulle zone chiare delle foto si perderebbe */
     background: linear-gradient(
         0deg,
         rgba(var(--scuro-ombra), 0.72) 0%,
-        rgba(var(--scuro-ombra), 0.18) 55%,
+        rgba(var(--scuro-ombra), 0.24) 76%,
         rgba(var(--scuro-ombra), 0.54) 100%
     );
 }
@@ -1020,9 +908,19 @@ body:not(:has(.testata--sopra)) main {
     z-index: 1;
     padding-block: 160px 64px;
 }
+.copertina h1 {
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(4.25rem, 9.5vw, 7.5rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    /* le maiuscole hanno un tratto che esce a sinistra: così la lettera è a filo del testo */
+    margin-left: 0.07em;
+}
 .copertina__testo p {
     max-width: 46ch;
-    margin-top: 16px;
+    /* sotto il corsivo serve spazio per le gambe di "g" e "z" */
+    margin-top: 28px;
     font-size: 1.1875rem;
     color: rgba(255, 255, 255, 0.9);
 }
@@ -2436,8 +2334,24 @@ body:not(:has(.testata--sopra)) main {
     border-bottom: 0;
     padding-bottom: 0;
 }
+/* azienda, riseria e negozio: titolo in corsivo, con sopra una riga in stampatello */
+.blocco-storia__num {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accento-testo);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
 .blocco-storia > h2 {
     margin-bottom: 24px;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 4.6vw, 3.625rem);
+    line-height: 1.25;
+    letter-spacing: 0;
 }
 .blocco-storia__intro {
     margin-top: -12px;
