@@ -1,9 +1,8 @@
 /* =========================================================
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
-   Open Sauce One per titoli e testo, Satisfy per il corsivo
-   (titoli di azienda, riseria e negozio, nomi dei prodotti,
-   occhielli della home, accenti nella frase della hero).
+   Open Sauce One per occhielli, nomi dei prodotti, sottotitoli, testi e controlli;
+   Satisfy per i titoli di pagina e di sezione e per gli accenti nella frase della hero.
    ========================================================= */
 
 @font-face {
@@ -142,21 +141,26 @@ html {
 h1,
 h2,
 h3 {
-    font-family: var(--titoli);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
     margin: 0;
     text-wrap: balance;
 }
+h1,
+h2 {
+    font-family: var(--a-mano);
+    font-weight: 400;
+    letter-spacing: 0;
+}
 h1 {
-    font-size: clamp(2.75rem, 6.2vw, 4.75rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(3rem, 6.2vw, 5.25rem);
+    line-height: 1.1;
 }
 h2 {
-    font-size: clamp(2rem, 3.6vw, 2.875rem);
+    font-size: clamp(2.5rem, 4.6vw, 3.625rem);
+    line-height: 1.22;
 }
 h3 {
+    font-family: var(--titoli);
+    font-weight: 600;
     font-size: 1.375rem;
     line-height: 1.22;
     letter-spacing: -0.015em;
@@ -191,25 +195,30 @@ p {
     margin-bottom: clamp(28px, 3.5vw, 40px);
     flex-wrap: wrap;
 }
+.sezione__testa h2 {
+    margin-bottom: -0.16em;
+}
 .sezione__testa p {
     color: var(--inchiostro-2);
     max-width: 50ch;
-    margin-top: 14px;
+    margin-top: 2px;
 }
 .sezione__testa--centro {
     flex-direction: column;
     align-items: center;
     text-align: center;
 }
-/* corsivo sopra i titoli di sezione */
+/* riga in stampatello sopra i titoli di sezione (coerente con .blocco-storia__num) */
 .occhietto {
     display: block;
-    margin: 0;
+    margin: 0 0 12px;
     color: var(--accento-testo);
-    font-family: var(--a-mano);
-    font-size: 1.8125rem;
-    font-weight: 400;
+    font-family: var(--testo);
+    font-size: 0.875rem;
+    font-weight: 700;
     line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 .occhietto .icona {
     display: none;
@@ -1121,8 +1130,12 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     gap: 0;
     margin-bottom: clamp(28px, 3.5vw, 44px);
 }
+.sezione--filiera .sezione__testa h2 {
+    font-size: clamp(2.25rem, 4.2vw, 3.375rem);
+    line-height: 1.22;
+}
 .sezione--filiera .sezione__testa p {
-    margin-top: 14px;
+    margin-top: 2px;
     max-width: 54ch;
 }
 .filiera {
@@ -1198,7 +1211,12 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     line-height: 1.2;
 }
 .passo__scheda h3 {
-    font-size: 1.25rem;
+    margin: 4px 0 -6px;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(1.625rem, 2.2vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: 0;
 }
 .passo__scheda p {
     color: var(--inchiostro-2);
@@ -1498,10 +1516,18 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     border: 1px solid var(--linea);
     border-radius: var(--r-l);
 }
+.razza__testo h2 {
+    font-size: clamp(2.25rem, 3.8vw, 3.25rem);
+    line-height: 1.2;
+    margin-bottom: -0.16em;
+}
 .razza__testo p {
     margin-top: 16px;
     color: var(--inchiostro-2);
     max-width: 46ch;
+}
+.razza__testo h2 + p {
+    margin-top: 4px;
 }
 .razza__fatti {
     display: grid;
@@ -1648,8 +1674,11 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .regalo__testo {
     padding-block: 40px;
 }
+.regalo__testo h2 {
+    margin-bottom: -0.14em;
+}
 .regalo__testo p {
-    margin-top: 14px;
+    margin-top: 6px;
     max-width: 50ch;
     color: var(--inchiostro-2);
 }
@@ -1768,10 +1797,11 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .scheda__titolo {
     padding-inline: 4px;
-    font-family: var(--a-mano);
-    font-weight: 400;
-    font-size: 1.9375rem;
-    line-height: 1.15;
+    font-family: var(--titoli);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
 }
 .scheda__titolo a {
     text-decoration: none;
@@ -2037,10 +2067,11 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .avviso strong {
     display: block;
-    font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.375rem;
-    letter-spacing: -0.015em;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.125rem);
+    line-height: 1.25;
+    letter-spacing: 0;
     color: var(--inchiostro);
     margin-bottom: 6px;
 }
@@ -2325,7 +2356,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 /* azienda, riseria e negozio: titolo in corsivo, con sopra una riga in stampatello */
 .blocco-storia__num {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
     color: var(--accento-testo);
     font-size: 0.875rem;
     font-weight: 700;
@@ -2334,15 +2365,15 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     text-transform: uppercase;
 }
 .blocco-storia > h2 {
-    margin-bottom: 24px;
+    margin-bottom: -0.06em;
     font-family: var(--a-mano);
     font-weight: 400;
     font-size: clamp(2.75rem, 4.6vw, 3.625rem);
-    line-height: 1.25;
+    line-height: 1.22;
     letter-spacing: 0;
 }
 .blocco-storia__intro {
-    margin-top: -12px;
+    margin-top: 0;
     margin-bottom: 28px;
     color: var(--inchiostro-2);
     max-width: 56ch;
@@ -2684,7 +2715,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     padding: clamp(28px, 4vw, 48px);
 }
 .dove__info h2 {
-    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-size: clamp(2.125rem, 3.2vw, 2.75rem);
 }
 .dove__info > p {
     margin-top: 12px;
@@ -3386,8 +3417,11 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .contatti__lista .orari td {
     font-weight: 500;
 }
+.contatti h2 {
+    margin-bottom: -0.14em;
+}
 .contatti__intro {
-    margin-top: 16px;
+    margin-top: 6px;
     color: var(--inchiostro-2);
     max-width: 44ch;
 }
@@ -3400,12 +3434,16 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     padding: clamp(24px, 4vw, 40px);
 }
 .modulo h3 {
-    font-size: 1.625rem;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(2.125rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: 0;
 }
 .modulo > p {
     color: var(--inchiostro-2);
     font-size: 0.9375rem;
-    margin-top: -8px;
+    margin-top: -14px;
 }
 .campo {
     display: grid;
@@ -3663,11 +3701,11 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 
 .pd-titolo {
-    font-family: var(--a-mano);
-    font-weight: 400;
-    font-size: clamp(3rem, 5vw, 4.25rem);
-    line-height: 1.1;
-    letter-spacing: 0;
+    font-family: var(--titoli);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
 }
 .pd-apertura {
     margin-top: 12px;
@@ -3910,6 +3948,8 @@ input[data-esaurita] + .pd-formato {
     display: none;
 }
 .pd-blocco__titolo {
+    font-family: var(--testo);
+    font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.4;
     letter-spacing: -0.01em;
@@ -4229,10 +4269,11 @@ input[data-esaurita] + .pd-formato {
     border-bottom: 1px solid var(--linea);
 }
 .shopify-buy__cart__title {
-    font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: 0;
     margin: 0;
 }
 .shopify-buy__cart__header .shopify-buy__btn--close {
@@ -5165,7 +5206,7 @@ input[data-esaurita] + .pd-formato {
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
         .scheda__titolo {
-        font-size: 1.6875rem;
+        font-size: 1.125rem;
     }
     .scheda__riga {
         margin-top: 6px;
