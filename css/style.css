@@ -1,37 +1,30 @@
 /* =========================================================
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
-   Open Sauce One per occhielli, nomi dei prodotti, sottotitoli, testi e controlli;
+   Alegreya Sans per occhielli, nomi dei prodotti, sottotitoli, testi e controlli;
    Satisfy per i titoli di pagina e di sezione e per la frase della hero.
    ========================================================= */
 
 @font-face {
-    font-family: "Open Sauce One";
+    font-family: "Alegreya Sans";
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("../assets/fonts/open-sauce-one-400.woff2") format("woff2");
+    src: url("../assets/fonts/alegreya-sans-400.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Open Sauce One";
+    font-family: "Alegreya Sans";
     font-style: normal;
     font-weight: 500;
     font-display: swap;
-    src: url("../assets/fonts/open-sauce-one-500.woff2") format("woff2");
+    src: url("../assets/fonts/alegreya-sans-500.woff2") format("woff2");
 }
 @font-face {
-    font-family: "Open Sauce One";
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url("../assets/fonts/open-sauce-one-600.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Open Sauce One";
+    font-family: "Alegreya Sans";
     font-style: normal;
     font-weight: 700;
     font-display: swap;
-    src: url("../assets/fonts/open-sauce-one-700.woff2") format("woff2");
+    src: url("../assets/fonts/alegreya-sans-700.woff2") format("woff2");
 }
 /* block e non swap: il corsivo di riserva su Windows è Comic Sans, e nei titoli
    si vedrebbe per un attimo a ogni caricamento */
@@ -72,8 +65,8 @@
     --scuro-ombra: 17, 17, 17;
     --errore: #b91c1c;
 
-    --titoli: "Open Sauce One", "Segoe UI", sans-serif;
-    --testo: "Open Sauce One", "Segoe UI", sans-serif;
+    --titoli: "Alegreya Sans", "Segoe UI", sans-serif;
+    --testo: "Alegreya Sans", "Segoe UI", sans-serif;
     --a-mano: "Satisfy", cursive;
 
     --r-s: 4px;
@@ -106,8 +99,9 @@ body {
     background: var(--fondo);
     color: var(--inchiostro);
     font-family: var(--testo);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1.125rem;
+    line-height: 1.58;
+    font-variant-numeric: lining-nums;
     caret-color: var(--accento);
     -webkit-font-smoothing: antialiased;
 }
@@ -160,10 +154,10 @@ h2 {
 }
 h3 {
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.375rem;
+    font-weight: 700;
+    font-size: 1.5rem;
     line-height: 1.22;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
 }
 p {
     margin: 0;
@@ -211,10 +205,10 @@ p {
     margin: 0 0 12px;
     color: var(--accento-testo);
     font-family: var(--testo);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.35;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 .occhietto .icona {
@@ -266,8 +260,8 @@ p {
     border-radius: var(--r-s);
     background: var(--azione);
     color: var(--su-azione);
-    font: 700 0.875rem/1 var(--testo);
-    letter-spacing: 0.06em;
+    font: 700 0.9375rem/1 var(--testo);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
@@ -310,8 +304,8 @@ p {
     align-items: center;
     gap: 8px;
     color: var(--inchiostro);
-    font-weight: 600;
-    font-size: 0.9375rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -376,8 +370,9 @@ p {
 .menu a {
     position: relative;
     text-decoration: none;
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
     font-weight: 500;
+    letter-spacing: 0.01em;
     padding-block: 8px;
 }
 .menu a::after {
@@ -938,7 +933,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     max-width: 46ch;
     /* sotto il corsivo serve spazio per le gambe di "g" e "z" */
     margin-top: 28px;
-    font-size: 1.1875rem;
+    font-size: 1.3125rem;
+    line-height: 1.45;
     color: rgba(255, 255, 255, 0.9);
 }
 .indice-pagina {
@@ -1076,8 +1072,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .galleria figcaption b {
     display: block;
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.65vw, 1.625rem);
     line-height: 1.18;
     letter-spacing: -0.015em;
 }
@@ -1211,9 +1207,9 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     text-align: center;
 }
 .passo__tappa {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accento-testo);
     line-height: 1.2;
@@ -1395,8 +1391,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .mosaico__testo b {
     display: block;
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2vw, 1.6875rem);
     line-height: 1.2;
     letter-spacing: -0.015em;
 }
@@ -1803,10 +1799,10 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .scheda__titolo {
     padding-inline: 4px;
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.1875rem;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 .scheda__titolo a {
     text-decoration: none;
@@ -1965,8 +1961,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .prezzo {
     font-weight: 700;
-    font-size: 1.25rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 1.3125rem;
+    font-variant-numeric: lining-nums tabular-nums;
 }
 .prezzo small {
     font-weight: 400;
@@ -1980,7 +1976,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     font-size: 0.875rem;
 }
 .scheda__riga .prezzo {
-    font-size: 1.1875rem;
+    font-size: 1.25rem;
     line-height: 1.15;
     white-space: nowrap;
 }
@@ -2054,7 +2050,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .sezione--scaffale
     .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
     .scheda__titolo {
-    font-size: 1.625rem;
+    font-size: 1.75rem;
 }
 .sezione--scaffale
     .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
@@ -2119,7 +2115,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     border-radius: 0;
     background: transparent;
     color: var(--inchiostro-2);
-    font: 500 0.875rem var(--testo);
+    font: 500 0.9375rem var(--testo);
     white-space: nowrap;
     cursor: pointer;
     transition: color 0.2s;
@@ -2225,7 +2221,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .shop-conta {
     margin-left: 0;
     flex: none;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--inchiostro-2);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -2240,7 +2236,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
         no-repeat right 0 center / 14px 14px;
     color: var(--inchiostro);
-    font: 500 0.875rem var(--testo);
+    font: 500 0.9375rem var(--testo);
     padding: 4px 20px 4px 16px;
     cursor: pointer;
     transition: color 0.2s;
@@ -2363,10 +2359,10 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     display: block;
     margin-bottom: 12px;
     color: var(--accento-testo);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.35;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 .blocco-storia > h2 {
@@ -2505,8 +2501,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .scaffale-categorie__testo b {
     display: block;
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.1875rem;
+    font-weight: 700;
+    font-size: 1.3125rem;
     line-height: 1.2;
     letter-spacing: -0.015em;
 }
@@ -2549,9 +2545,9 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .prosa p.attacco {
     font-family: var(--titoli);
     font-weight: 500;
-    font-size: 1.375rem;
-    line-height: 1.42;
-    letter-spacing: -0.015em;
+    font-size: 1.5rem;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
     color: var(--inchiostro);
     max-width: 34ch;
 }
@@ -2583,14 +2579,15 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .generazioni b {
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.1875rem;
+    font-weight: 700;
+    font-size: 1.3125rem;
     letter-spacing: -0.015em;
     color: var(--accento-testo);
     line-height: 1.3;
 }
 .generazioni h3 {
-    font-size: 1.125rem;
+    font-weight: 700;
+    font-size: 1.25rem;
 }
 .generazioni p {
     margin-top: 4px;
@@ -2626,8 +2623,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .varieta b {
     display: block;
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: 1.1875rem;
+    font-weight: 700;
+    font-size: 1.3125rem;
     letter-spacing: -0.015em;
 }
 .varieta span {
@@ -3526,7 +3523,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .piede {
     background: var(--footer-fondo);
     color: var(--footer-testo-2);
-    font-size: 0.9375rem;
+    font-size: 1rem;
 }
 .piede__griglia {
     display: grid;
@@ -3545,9 +3542,9 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 }
 .piede h2 {
     font-family: var(--testo);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--footer-testo);
     margin-bottom: 16px;
@@ -3704,16 +3701,16 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 
 .pd-titolo {
     font-family: var(--titoli);
-    font-weight: 600;
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 4.4vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
 }
 .pd-apertura {
     margin-top: 12px;
     max-width: 46ch;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    font-size: 1.25rem;
+    line-height: 1.48;
     color: var(--inchiostro-2);
 }
 
@@ -3788,10 +3785,10 @@ input[data-esaurita] + .pd-formato {
     gap: 5px;
     margin-left: auto;
     line-height: 1;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
 }
 .pd-prezzo b {
-    font-size: 1.875rem;
+    font-size: 2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -3951,8 +3948,8 @@ input[data-esaurita] + .pd-formato {
 }
 .pd-blocco__titolo {
     font-family: var(--testo);
-    font-weight: 600;
-    font-size: 1.125rem;
+    font-weight: 700;
+    font-size: 1.25rem;
     line-height: 1.4;
     letter-spacing: -0.01em;
 }
@@ -4107,12 +4104,11 @@ input[data-esaurita] + .pd-formato {
     display: block;
     width: 100%;
     min-height: 48px;
-    font: 600 0.875rem/1 var(--testo);
-    letter-spacing: 0.06em;
+    font: 700 0.9375rem/1 var(--testo);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--su-azione);
     background: var(--azione);
-    font-weight: 700;
     border: 0;
     border-radius: var(--r-s);
     padding: 12px 18px;
@@ -4873,7 +4869,7 @@ input[data-esaurita] + .pd-formato {
     }
     .pd-apertura {
         margin-top: 8px;
-        font-size: 1.0625rem;
+        font-size: 1.125rem;
         line-height: 1.45;
     }
     .pd-miniatura {
@@ -4883,7 +4879,7 @@ input[data-esaurita] + .pd-formato {
         padding: 14px;
     }
     .pd-blocco__titolo {
-        font-size: 1.0625rem;
+        font-size: 1.125rem;
     }
     /* sul pulsante resta "Aggiungi", come nelle card; "al carrello" lo legge solo il lettore di schermo */
     .pd-compra__lungo {
@@ -4894,10 +4890,10 @@ input[data-esaurita] + .pd-formato {
         clip-path: inset(50%);
     }
     body {
-        font-size: 1rem;
+        font-size: 1.0625rem;
     }
     .copertina__testo p {
-        font-size: 1.0625rem;
+        font-size: 1.125rem;
     }
     .copertina {
         min-height: 460px;
@@ -5208,7 +5204,7 @@ input[data-esaurita] + .pd-formato {
     .sezione--scaffale
         .prodotti--riga:has(> .scheda:only-child:not(.scheda--scheletro))
         .scheda__titolo {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
     }
     .scheda__riga {
         margin-top: 6px;
