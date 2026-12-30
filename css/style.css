@@ -2,7 +2,7 @@
    Azienda Agricola Pavan
    Bianco puro, nero profondo, grigi neutri e verde acceso.
    Open Sauce One per occhielli, nomi dei prodotti, sottotitoli, testi e controlli;
-   Satisfy per i titoli di pagina e di sezione e per gli accenti nella frase della hero.
+   Satisfy per i titoli di pagina e di sezione e per la frase della hero.
    ========================================================= */
 
 @font-face {
@@ -194,9 +194,6 @@ p {
     gap: 24px;
     margin-bottom: clamp(28px, 3.5vw, 40px);
     flex-wrap: wrap;
-}
-.sezione__testa h2 {
-    margin-bottom: -0.16em;
 }
 .sezione__testa p {
     color: var(--inchiostro-2);
@@ -623,23 +620,17 @@ body:not(:has(.testata--sopra)) main {
     gap: 24px 48px;
 }
 .apertura__motto {
-    font-weight: 700;
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    font-family: var(--a-mano);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 2.875rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+    /* compensa la baseline alta di Satisfy per allinearla al centro dei pulsanti */
+    padding-top: 0.12em;
 }
 /* se non sta su una riga va a capo tra le due metà della frase */
 .apertura__verso {
     display: inline-block;
-}
-.apertura__raccordo {
-    font-family: var(--a-mano);
-    font-weight: 400;
-    font-size: 1.12em;
-    line-height: 1;
-    letter-spacing: 0;
-    text-transform: none;
 }
 .apertura__azioni {
     display: flex;
@@ -687,7 +678,7 @@ body:not(:has(.testata--sopra)) main {
 /* tablet in verticale: la frase va su due righe, quindi può essere più grande */
 @media (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
     .apertura__motto {
-        font-size: clamp(1.75rem, 3.7vw, 2rem);
+        font-size: clamp(2.25rem, 4.8vw, 2.75rem);
     }
 }
 
@@ -721,7 +712,9 @@ body:not(:has(.testata--sopra)) main {
         gap: 16px;
     }
     .apertura__motto {
-        font-size: clamp(1.5rem, 8.4vw, 2.25rem);
+        font-size: clamp(1.875rem, 8.6vw, 2.5rem);
+        padding-top: 0;
+        margin-bottom: -0.1em;
     }
     .apertura__azioni {
         display: grid;
@@ -797,7 +790,7 @@ body:not(:has(.testata--sopra)) main {
         justify-content: flex-start;
     }
     .apertura__motto {
-        font-size: 1.25rem;
+        font-size: 1.75rem;
     }
     .apertura__fondo {
         margin-top: 4px;
@@ -805,23 +798,16 @@ body:not(:has(.testata--sopra)) main {
 }
 
 /* Il logo sorge dall'orizzonte all'arrivo, una fascia dopo l'altra: il terreno,
-   su cui spuntano gli alberi, poi il nome, poi la scritta. Scorrendo resta fermo
-   mentre il campo gli sale davanti, finché ci tramonta dietro */
+   su cui spuntano gli alberi, poi il nome, poi la scritta. Scorrendo si sposta
+   e si rimpicciolisce fino a posizionarsi nella testata (vedi js/site.js) */
 @media (prefers-reduced-motion: no-preference) {
-    .apertura__fascia {
+    .apertura__logo .apertura__fascia {
         animation: sorge 1.5s var(--esci) calc(var(--n) * 0.14s) both;
     }
-    .apertura__pianta {
+    .apertura__logo .apertura__pianta {
         transform-box: fill-box;
         transform-origin: 50% 100%;
         animation: cresce 1s var(--esci) calc(0.4s + var(--n) * 0.08s) both;
-    }
-    @supports (animation-timeline: scroll()) {
-        .apertura__logo {
-            animation: tramonta linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 var(--orizzonte);
-        }
     }
 }
 @keyframes sorge {
@@ -834,10 +820,24 @@ body:not(:has(.testata--sopra)) main {
         transform: scale(0);
     }
 }
-@keyframes tramonta {
-    to {
-        transform: translateY(var(--orizzonte));
-    }
+.apertura__logo.is-in-volo {
+    opacity: 0;
+    visibility: hidden;
+}
+.logo-volo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 55;
+    pointer-events: none;
+    transform-origin: 0 0;
+    will-change: transform, opacity;
+    opacity: 0;
+    visibility: hidden;
+}
+body.menu-aperto .logo-volo {
+    opacity: 0 !important;
+    visibility: hidden !important;
 }
 
 /* Testata sopra il cielo chiaro: scritte e logo scuri anche da trasparente */
@@ -866,6 +866,14 @@ body:not(:has(.testata--sopra)) main {
     transition:
         opacity 0.3s,
         visibility 0.3s;
+}
+.testata--volo .marchio {
+    transition: none;
+}
+body.menu-aperto .testata--volo .marchio {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
     opacity: 0;
@@ -1519,7 +1527,7 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .razza__testo h2 {
     font-size: clamp(2.25rem, 3.8vw, 3.25rem);
     line-height: 1.2;
-    margin-bottom: -0.16em;
+    margin-bottom: 0;
 }
 .razza__testo p {
     margin-top: 16px;
@@ -1674,11 +1682,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .regalo__testo {
     padding-block: 40px;
 }
-.regalo__testo h2 {
-    margin-bottom: -0.14em;
-}
 .regalo__testo p {
-    margin-top: 6px;
+    margin-top: 4px;
     max-width: 50ch;
     color: var(--inchiostro-2);
 }
@@ -3417,11 +3422,8 @@ body:not(.menu-aperto) .testata--cielo:not(.is-scrollata) .marchio {
 .contatti__lista .orari td {
     font-weight: 500;
 }
-.contatti h2 {
-    margin-bottom: -0.14em;
-}
 .contatti__intro {
-    margin-top: 6px;
+    margin-top: 4px;
     color: var(--inchiostro-2);
     max-width: 44ch;
 }

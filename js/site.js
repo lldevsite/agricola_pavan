@@ -2,19 +2,110 @@
 (function () {
   var testata = document.querySelector('.testata');
 
-  // Testata: diventa piena quando si scorre la pagina. In home aspetta che il logo grande
-  // sia tramontato dietro il campo (vedi "Apertura" in css/style.css); dove quell'effetto
-  // non c'è, il logo scorre via subito e la testata si comporta come nelle altre pagine
+  // Testata: diventa piena quando si scorre la pagina. In home il logo grande nel cielo
+  // si rimpicciolisce e vola fino a posizionarsi nella testata man mano che si scorre
+  // (con prefers-reduced-motion si comporta come le altre pagine)
   if (testata && testata.classList.contains('testata--sopra')) {
     var cielo = document.querySelector('.apertura__cielo');
-    var tramonta = cielo && window.CSS && CSS.supports('animation-timeline', 'scroll()') &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var aggiorna = function () {
-      var soglia = tramonta ? cielo.offsetHeight - testata.offsetHeight - 64 : 40;
-      testata.classList.toggle('is-scrollata', window.scrollY > soglia);
-    };
-    aggiorna();
-    window.addEventListener('scroll', aggiorna, { passive: true });
+    var heroLogo = document.querySelector('.apertura__logo');
+    var marchio = testata.querySelector('.marchio');
+    var navLogoImg = testata.querySelector('.marchio__scuro');
+    var riduciLogo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (testata.classList.contains('testata--cielo') && cielo && heroLogo && marchio && navLogoImg && !riduciLogo) {
+      testata.classList.add('testata--volo');
+      var volo = document.createElement('div');
+      volo.className = 'logo-volo';
+      volo.setAttribute('aria-hidden', 'true');
+      heroLogo.querySelectorAll(':scope > svg').forEach(function (svg) {
+        volo.appendChild(svg.cloneNode(true));
+      });
+      document.body.appendChild(volo);
+
+      var startW = 0, startH = 0, startCx = 0, startCy = 0, endCx = 0, endCy = 0, endScale = 1, dist = 160;
+      var inCodaLogo = false;
+
+      var misura = function () {
+        var r = heroLogo.getBoundingClientRect();
+        var nr = navLogoImg.getBoundingClientRect();
+        if (!r.width || !r.height || !nr.width || !nr.height) return;
+        startW = r.width;
+        startH = r.height;
+        startCx = r.left + r.width / 2;
+        startCy = r.top + window.scrollY + r.height / 2;
+        endCx = nr.left + nr.width / 2;
+        endCy = nr.top + nr.height / 2;
+        endScale = nr.height / r.height;
+        dist = Math.max(160, Math.round(cielo.offsetHeight - testata.offsetHeight * 0.8));
+        volo.style.width = startW + 'px';
+        volo.style.height = startH + 'px';
+      };
+
+      var aggiornaLogo = function () {
+        if (!startW || !startH) misura();
+        var raw = Math.min(1, Math.max(0, window.scrollY / dist));
+        testata.classList.toggle('is-scrollata', raw >= 0.85);
+
+        if (raw <= 0) {
+          heroLogo.classList.remove('is-in-volo');
+          volo.style.visibility = 'hidden';
+          volo.style.opacity = '0';
+          marchio.style.opacity = '0';
+          marchio.style.visibility = 'hidden';
+          marchio.style.pointerEvents = 'none';
+          return;
+        }
+
+        heroLogo.classList.add('is-in-volo');
+
+        if (raw >= 1) {
+          volo.style.visibility = 'hidden';
+          volo.style.opacity = '0';
+          marchio.style.opacity = '1';
+          marchio.style.visibility = 'visible';
+          marchio.style.pointerEvents = '';
+          return;
+        }
+
+        var t = raw * (1.35 - 0.35 * raw);
+        var scale = Math.pow(endScale, t);
+        var cx = startCx + (endCx - startCx) * t;
+        var cy = startCy + (endCy - startCy) * t;
+        var tx = cx - (startW * scale) / 2;
+        var ty = cy - (startH * scale) / 2;
+        volo.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
+
+        volo.style.visibility = 'visible';
+        volo.style.opacity = '1';
+        marchio.style.opacity = '0';
+        marchio.style.visibility = 'hidden';
+        marchio.style.pointerEvents = 'none';
+      };
+
+      var suScrollLogo = function () {
+        if (inCodaLogo) return;
+        inCodaLogo = true;
+        requestAnimationFrame(function () { inCodaLogo = false; aggiornaLogo(); });
+      };
+
+      var suResizeLogo = function () {
+        misura();
+        aggiornaLogo();
+      };
+
+      misura();
+      aggiornaLogo();
+      window.addEventListener('load', suResizeLogo);
+      window.addEventListener('resize', suResizeLogo, { passive: true });
+      window.addEventListener('orientationchange', suResizeLogo, { passive: true });
+      window.addEventListener('scroll', suScrollLogo, { passive: true });
+    } else {
+      var aggiornaTestata = function () {
+        testata.classList.toggle('is-scrollata', window.scrollY > 40);
+      };
+      aggiornaTestata();
+      window.addEventListener('scroll', aggiornaTestata, { passive: true });
+    }
   }
 
   // Menu su telefono
