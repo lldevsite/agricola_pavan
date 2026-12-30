@@ -309,4 +309,115 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
     voci.forEach(function (v) { io.observe(v); });
   });
+
+  // Selettore anteprima coppie di font per il cliente (4 opzioni, persistenza via localStorage e ?font=1..4)
+  (function () {
+    var opzioni = [
+      { id: '1', titolo: 'Opzione 1', coppia: 'Satisfy + Alegreya Sans' },
+      { id: '2', titolo: 'Opzione 2', coppia: 'Playwrite IT Moderna + Onest' },
+      { id: '3', titolo: 'Opzione 3', coppia: 'Dancing Script + Plus Jakarta' },
+      { id: '4', titolo: 'Opzione 4', coppia: 'Courgette + Figtree' }
+    ];
+    var valida = function (id) {
+      return opzioni.some(function (o) { return o.id === id; }) ? id : null;
+    };
+
+    var iniziale = null;
+    try {
+      iniziale = valida(new URLSearchParams(window.location.search).get('font'));
+    } catch (e) {}
+    if (!iniziale) {
+      try {
+        iniziale = valida(window.localStorage.getItem('pavan-font-opt'));
+      } catch (e) {}
+    }
+    iniziale = iniziale || '1';
+
+    var barra = document.createElement('aside');
+    barra.className = 'font-barra';
+    barra.setAttribute('aria-label', 'Selettore opzioni font');
+
+    var etichetta = document.createElement('span');
+    etichetta.className = 'font-barra__etichetta';
+    etichetta.textContent = 'Font';
+    barra.appendChild(etichetta);
+
+    var gruppo = document.createElement('div');
+    gruppo.className = 'font-barra__opzioni';
+    gruppo.setAttribute('role', 'group');
+    gruppo.setAttribute('aria-label', 'Scegli una coppia di font');
+
+    var bottoni = opzioni.map(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'font-barra__btn';
+      btn.setAttribute('data-font-scelta', opt.id);
+      btn.title = opt.titolo + ': ' + opt.coppia;
+      btn.setAttribute('aria-pressed', 'false');
+      var pref = document.createElement('span');
+      pref.className = 'font-barra__prefisso';
+      pref.textContent = 'Opzione ';
+      btn.appendChild(pref);
+      btn.appendChild(document.createTextNode(opt.id));
+      gruppo.appendChild(btn);
+      return btn;
+    });
+    barra.appendChild(gruppo);
+
+    var info = document.createElement('span');
+    info.className = 'font-barra__info';
+    info.setAttribute('aria-live', 'polite');
+    barra.appendChild(info);
+
+    var chiudiBtn = document.createElement('button');
+    chiudiBtn.type = 'button';
+    chiudiBtn.className = 'font-barra__chiudi';
+    chiudiBtn.title = 'Riduci / mostra barra font';
+    barra.appendChild(chiudiBtn);
+
+    var impostaFont = function (id) {
+      var scelta = valida(id) || '1';
+      if (scelta === '1') {
+        document.documentElement.removeAttribute('data-font-opzione');
+      } else {
+        document.documentElement.setAttribute('data-font-opzione', scelta);
+      }
+      try {
+        window.localStorage.setItem('pavan-font-opt', scelta);
+      } catch (e) {}
+      bottoni.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', String(opzioni[idx].id === scelta));
+      });
+      var opt = opzioni[Number(scelta) - 1];
+      info.textContent = opt ? opt.coppia : '';
+    };
+
+    var ridotta = false;
+    try {
+      ridotta = window.sessionStorage.getItem('pavan-font-barra-ridotta') === '1';
+    } catch (e) {}
+
+    var aggiornaRidotta = function () {
+      barra.classList.toggle('is-ridotta', ridotta);
+      chiudiBtn.textContent = ridotta ? 'Aa' : '×';
+      chiudiBtn.setAttribute('aria-label', ridotta ? 'Mostra barra selezione font' : 'Riduci barra font');
+    };
+
+    gruppo.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-font-scelta]');
+      if (btn) impostaFont(btn.getAttribute('data-font-scelta'));
+    });
+
+    chiudiBtn.addEventListener('click', function () {
+      ridotta = !ridotta;
+      try {
+        window.sessionStorage.setItem('pavan-font-barra-ridotta', ridotta ? '1' : '0');
+      } catch (e) {}
+      aggiornaRidotta();
+    });
+
+    impostaFont(iniziale);
+    aggiornaRidotta();
+    document.body.appendChild(barra);
+  })();
 })();
